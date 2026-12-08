@@ -573,47 +573,45 @@ export default function HomePage() {
       </section>
 
       {/* ── 8. FINAL CTA BANNER ───────────────────────────────────────── */}
-      <section className="relative py-24 overflow-hidden bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB]">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover pointer-events-none select-none motion-reduce:hidden"
-        >
-          <source src="/cta-bg.mp4" type="video/mp4" />
-        </video>
-
-        {/* Crisp tint for white text contrast without blurring the video */}
+      <section className="relative flex items-center justify-center min-h-[340px] sm:min-h-[380px] lg:h-[440px] w-full py-10 overflow-hidden bg-white border-t border-slate-100">
         <div
-          className="absolute inset-0 bg-[#0B1730]/55 pointer-events-none"
+          className="absolute inset-0 pr-6 sm:pr-10 lg:pr-16 xl:pr-24 pointer-events-none select-none motion-reduce:hidden"
           aria-hidden="true"
-        />
+        >
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-contain object-right-bottom"
+          >
+            <source src="/cta-bg.mp4" type="video/mp4" />
+          </video>
+        </div>
 
         <div className="container-pg relative z-10 text-center">
           <FadeUp>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight text-balance">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 leading-tight text-balance [text-shadow:0_2px_14px_rgba(255,255,255,0.95)]">
               Aaj hi join karo —
               <br />
-              <span className="text-blue-100">
+              <span className="text-[#2563EB]">
                 India ke 50,000 plumbers ke saath
               </span>
             </h2>
-            <p className="text-blue-100 text-lg mb-10 max-w-xl mx-auto">
+            <p className="text-slate-700 font-medium text-lg mb-10 max-w-xl mx-auto [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
               Free registration. Instant access to training, certification, tools and 24×7 support.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/auth/register"
-                className="px-10 py-4 rounded-xl bg-white text-[#1E40AF] font-bold text-base hover:bg-blue-50 transition-colors duration-200 cursor-pointer"
+                className="px-10 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-base transition-colors duration-200 cursor-pointer shadow-md shadow-blue-600/20"
               >
                 Register as Plumber — Free
               </Link>
               <Link
                 href="/find-plumber"
-                className="px-10 py-4 rounded-xl border-2 border-white/80 bg-[#0B1730]/35 text-white hover:border-white hover:bg-white/15 font-semibold text-base transition-colors duration-200 cursor-pointer"
+                className="px-10 py-4 rounded-xl border-2 border-slate-300 bg-white/95 text-slate-900 hover:border-[#2563EB] hover:text-[#1E40AF] font-semibold text-base transition-colors duration-200 cursor-pointer"
               >
                 Find a Plumber
               </Link>
