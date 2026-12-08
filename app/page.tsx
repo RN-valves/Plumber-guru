@@ -573,21 +573,24 @@ export default function HomePage() {
       </section>
 
       {/* ── 8. FINAL CTA BANNER ───────────────────────────────────────── */}
-      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB]">
-        <div
-          className="absolute inset-0 opacity-10 pointer-events-none"
+      <section className="relative py-24 overflow-hidden bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB]">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
           aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover pointer-events-none select-none motion-reduce:hidden"
         >
-          <svg width="100%" height="100%">
-            <defs>
-              <pattern id="cta-pipes" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-                <rect x="26" y="0" width="6" height="60" rx="3" fill="white" />
-                <rect x="0" y="26" width="60" height="6" rx="3" fill="white" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#cta-pipes)" />
-          </svg>
-        </div>
+          <source src="/cta-bg.mp4" type="video/mp4" />
+        </video>
+
+        {/* Crisp tint for white text contrast without blurring the video */}
+        <div
+          className="absolute inset-0 bg-[#0B1730]/55 pointer-events-none"
+          aria-hidden="true"
+        />
 
         <div className="container-pg relative z-10 text-center">
           <FadeUp>
@@ -610,7 +613,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/find-plumber"
-                className="px-10 py-4 rounded-xl border-2 border-white/70 text-white hover:border-white hover:bg-white/10 font-semibold text-base transition-colors duration-200 cursor-pointer"
+                className="px-10 py-4 rounded-xl border-2 border-white/80 bg-[#0B1730]/35 text-white hover:border-white hover:bg-white/15 font-semibold text-base transition-colors duration-200 cursor-pointer"
               >
                 Find a Plumber
               </Link>
