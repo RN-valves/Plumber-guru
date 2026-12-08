@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Phone, Mail, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 
 const FOOTER_COLUMNS = [
@@ -68,22 +69,44 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="bg-[#1a1a1a] text-white" aria-label="Site footer">
+    <footer className="bg-[#0B1730] text-white border-t border-blue-900/40" aria-label="Site footer">
       <div className="container-pg pt-14 pb-8">
-        {/* Brand + Tagline */}
-        <div className="mb-10 flex flex-col sm:flex-row sm:items-center gap-4">
-          <Logo href="/" imageClassName="h-14 sm:h-16 sm:max-w-[320px]" />
-          <span className="hidden sm:block text-gray-600">|</span>
-          <p className="text-gray-400 text-sm font-medium italic">
-            Made for India&apos;s Plumbers — भारत के प्लंबरों के लिए बनाया गया
-          </p>
+        {/* Brand + Tagline + Visible Contact Info */}
+        <div className="mb-10 pb-8 border-b border-slate-800/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <Logo href="/" imageClassName="h-14 sm:h-16 sm:max-w-[320px]" />
+            <span className="hidden sm:block text-slate-700" aria-hidden="true">|</span>
+            <p className="text-slate-300 text-sm font-medium">
+              Made for India&apos;s Plumbers — भारत के प्लंबरों के लिए बनाया गया
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+            <a
+              href="tel:+919999999999"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-slate-200 hover:border-blue-400 hover:text-white transition-colors cursor-pointer"
+            >
+              <Phone className="w-4 h-4 text-blue-400" aria-hidden="true" />
+              24×7 Helpline
+            </a>
+            <a
+              href="mailto:support@plumber-guru.com"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-slate-200 hover:border-blue-400 hover:text-white transition-colors cursor-pointer"
+            >
+              <Mail className="w-4 h-4 text-blue-400" aria-hidden="true" />
+              support@plumber-guru.com
+            </a>
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500/15 border border-blue-400/30 px-3 py-2 text-blue-200 font-medium">
+              <ShieldCheck className="w-4 h-4 text-blue-400" aria-hidden="true" />
+              Verified Network
+            </span>
+          </div>
         </div>
 
         {/* 4-Column Grid */}
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-4 mb-12">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-blue-300/80 mb-4">
                 {col.title}
               </h3>
               <ul className="space-y-2.5">
@@ -91,7 +114,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-gray-300 hover:text-blue-400 transition-colors"
+                      className="text-sm text-slate-300 hover:text-blue-400 transition-colors cursor-pointer"
                       {...(link.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {link.label}
@@ -104,10 +127,10 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500 text-center sm:text-left">
+        <div className="border-t border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-slate-400 text-center sm:text-left">
             © {new Date().getFullYear()} Plumber Guru. All rights reserved. |{" "}
-            <span className="text-gray-600">plumber-guru.com</span>
+            <span className="text-slate-500">plumber-guru.com</span>
           </p>
 
           {/* Social Icons */}
@@ -117,7 +140,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="text-gray-500 hover:text-green-400 transition-colors"
+              className="text-slate-400 hover:text-green-400 transition-colors cursor-pointer"
             >
               <WhatsAppIcon className="w-5 h-5" />
             </a>
@@ -126,7 +149,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube"
-              className="text-gray-500 hover:text-red-500 transition-colors"
+              className="text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
             >
               <YouTubeIcon className="w-5 h-5" />
             </a>
@@ -135,7 +158,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="text-gray-500 hover:text-pink-500 transition-colors"
+              className="text-slate-400 hover:text-pink-500 transition-colors cursor-pointer"
             >
               <InstagramIcon className="w-5 h-5" />
             </a>

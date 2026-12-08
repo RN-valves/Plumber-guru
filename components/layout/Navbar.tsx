@@ -72,10 +72,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
           isScrolled
-            ? "bg-white shadow-md dark:bg-gray-900"
-            : "bg-white dark:bg-gray-900"
+            ? "bg-white/95 backdrop-blur-md border-slate-200 shadow-sm dark:bg-slate-950/95 dark:border-slate-800"
+            : "bg-white border-slate-100 dark:bg-slate-950 dark:border-slate-800/80"
         }`}
       >
         <div className="container-pg">
@@ -86,18 +86,27 @@ export function Navbar() {
             />
 
             <nav
-              className="hidden lg:flex items-center gap-0.5"
+              className="hidden lg:flex items-center gap-1"
               aria-label="Main navigation"
             >
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#2563EB] hover:bg-blue-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  pathname === link.href || pathname.startsWith(`${link.href}/`);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-blue-50 text-[#1E40AF] font-semibold dark:bg-blue-950/60 dark:text-blue-300"
+                        : "text-slate-700 hover:text-[#2563EB] hover:bg-blue-50/70 dark:text-slate-200 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
 
               <div className="relative">
                 <button
