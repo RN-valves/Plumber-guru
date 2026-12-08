@@ -18,7 +18,6 @@ const FOOTER_COLUMNS = [
       { label: "Find a Plumber", href: "/find-plumber" },
       { label: "Training Courses", href: "/training" },
       { label: "Plumbing Tools", href: "/tools" },
-      { label: "Job Board", href: "/jobs" },
       { label: "Community Forum", href: "/community" },
     ],
   },
@@ -29,7 +28,6 @@ const FOOTER_COLUMNS = [
       { label: "My Dashboard", href: "/dashboard" },
       { label: "Get Certified", href: "/certification" },
       { label: "Skill Upgrades", href: "/training/skill-up" },
-      { label: "Post a Job", href: "/jobs/post" },
     ],
   },
   {

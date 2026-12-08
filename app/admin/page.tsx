@@ -4,10 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import useSWR from "swr";
 import {
-  Briefcase,
   Download,
   Headphones,
-  Megaphone,
   MessageSquare,
   RefreshCw,
   ShieldCheck,
@@ -65,7 +63,6 @@ const STAT_META: {
 }[] = [
   { key: "totalPlumbers", label: "Total Plumbers registered", icon: Users, color: "blue" },
   { key: "verifiedPlumbers", label: "Verified plumbers", icon: ShieldCheck, color: "green" },
-  { key: "activeJobs", label: "Active jobs posted", icon: Briefcase, color: "orange" },
   { key: "newPlumbersThisMonth", label: "New plumbers this month", icon: Target, color: "purple" },
   { key: "pendingVerification", label: "Pending verifications", icon: Headphones, color: "red" },
 ];
@@ -209,13 +206,12 @@ export default function AdminDashboardPage() {
             Platform overview
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-slate-300">
-            Plumbers, jobs, and verifications across India — live from your
-            database.
+            Plumbers and verifications across India — live from your database.
           </p>
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {STAT_META.map((meta, i) => (
           <AdminStatCard
             key={`${meta.label}-${i}`}
@@ -528,12 +524,11 @@ export default function AdminDashboardPage() {
           <CardDescription>Common admin tasks</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-3">
             {[
               { href: "/admin/training", icon: Video, label: "Add Training Video" },
               { href: "/admin/notifications", icon: MessageSquare, label: "Send Bulk SMS" },
               { href: "/admin/plumbers", icon: Download, label: "Export Plumbers" },
-              { href: "/admin/leads", icon: Megaphone, label: "View Leads" },
             ].map((action) => {
               const Icon = action.icon;
               return (

@@ -19,7 +19,6 @@ const NAV_LINKS = [
 
 const MORE_LINKS = [
   { label: "Community", href: "/community" },
-  { label: "Health & Safety", href: "/health-safety" },
   // { label: "Brands", href: "/brands" },
   { label: "Tools", href: "/tools" },
   { label: "Dashboard", href: "/dashboard" },
@@ -99,14 +98,6 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              {status === "authenticated" && (
-                <Link
-                  href="/jobs"
-                  className="px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#2563EB] hover:bg-blue-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
-                >
-                  Jobs
-                </Link>
-              )}
 
               <div className="relative">
                 <button
@@ -345,15 +336,6 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              {status === "authenticated" && (
-                <Link
-                  href="/jobs"
-                  onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
-                >
-                  Jobs
-                </Link>
-              )}
               <p className="text-xs font-medium text-gray-400 uppercase tracking-wider px-4 mt-4 mb-1">
                 More
               </p>

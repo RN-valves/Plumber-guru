@@ -10,9 +10,6 @@ export const ALL_ADMIN_PERMISSIONS: AdminPermission[] = [
   "plumbers.view",
   "plumbers.verify",
   "plumbers.reported",
-  "jobs.view",
-  "leads.view",
-  "jobs.reports",
   "content.training",
   "content.podcast",
   "content.blog",
@@ -64,27 +61,6 @@ export const ADMIN_PERMISSION_GROUPS: {
         key: "plumbers.reported",
         label: "Reported Plumbers",
         description: "Review customer complaints",
-      },
-    ],
-  },
-  {
-    id: "jobs",
-    label: "Jobs & Leads",
-    permissions: [
-      {
-        key: "jobs.view",
-        label: "All Jobs",
-        description: "Manage job listings",
-      },
-      {
-        key: "leads.view",
-        label: "Customer Leads",
-        description: "Assign and track customer leads",
-      },
-      {
-        key: "jobs.reports",
-        label: "Job Reports",
-        description: "View job analytics",
       },
     ],
   },
@@ -197,9 +173,6 @@ export const ADMIN_ROLE_PRESETS: Record<AdminRoleType, AdminPermission[]> = {
     "plumbers.view",
     "plumbers.verify",
     "plumbers.reported",
-    "jobs.view",
-    "leads.view",
-    "jobs.reports",
   ],
 };
 
@@ -209,9 +182,6 @@ export const ADMIN_ROUTE_PERMISSIONS = [
   { prefix: "/admin/plumbers/verify", permission: "plumbers.verify" },
   { prefix: "/admin/plumbers/reported", permission: "plumbers.reported" },
   { prefix: "/admin/plumbers", permission: "plumbers.view" },
-  { prefix: "/admin/leads", permission: "leads.view" },
-  { prefix: "/admin/jobs/reports", permission: "jobs.reports" },
-  { prefix: "/admin/jobs", permission: "jobs.view" },
   { prefix: "/admin/training", permission: "content.training" },
   { prefix: "/admin/podcast", permission: "content.podcast" },
   { prefix: "/admin/blog", permission: "content.blog" },

@@ -48,7 +48,7 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ fontSize: 42, fontWeight: 700, lineHeight: 1.2, maxWidth: 900 }}>
-            Training · Jobs · Tools · Find Plumbers
+            Training · Certification · Tools · Find Plumbers
           </div>
           <div style={{ fontSize: 26, color: "#94a3b8", maxWidth: 820 }}>
             {SITE.taglineHi} — Built for plumbers across India

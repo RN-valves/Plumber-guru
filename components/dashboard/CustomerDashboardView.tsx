@@ -8,7 +8,6 @@ import {
   Search,
   Shield,
   Star,
-  Wrench,
   ArrowRight,
   Clock,
 } from "lucide-react";
@@ -28,8 +27,7 @@ const RECENT_PLUMBERS = [
 ];
 
 const QUICK_LINKS = [
-  { label: "Find Plumber", href: "/find-plumber", icon: Search, color: "from-blue-500 to-amber-500" },
-  { label: "Post a Job", href: "/jobs", icon: Wrench, color: "from-blue-500 to-cyan-500" },
+  { label: "Find Plumber", href: "/find-plumber", icon: Search, color: "from-blue-500 to-indigo-600" },
   { label: "Community", href: "/community", icon: MessageCircle, color: "from-violet-500 to-purple-500" },
   { label: "Support", href: "/support", icon: Phone, color: "from-emerald-500 to-teal-500" },
 ];
@@ -60,14 +58,13 @@ export function CustomerDashboardView({
         <LogoutButton className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold backdrop-blur-sm transition hover:bg-white/20" />
       </DashboardHero>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <ModernStatCard label="Saved plumbers" value="3" icon={Star} accent="amber" />
-        <ModernStatCard label="Jobs posted" value="2" icon={Wrench} accent="blue" />
         <ModernStatCard label="Avg response" value="2h" icon={Clock} accent="green" />
         <ModernStatCard label="Support tickets" value="0" icon={Shield} accent="purple" />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         {QUICK_LINKS.map((link) => {
           const Icon = link.icon;
           return (

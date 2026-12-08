@@ -27,13 +27,12 @@ export const PUBLIC_PAGE_SEO_LABELS: Record<
   home: { label: "Homepage", path: "/" },
   about: { label: "About", path: "/about" },
   training: { label: "Training", path: "/training" },
-  jobs: { label: "Jobs", path: "/jobs" },
   tools: { label: "Tools", path: "/tools" },
   findPlumber: { label: "Find Plumber", path: "/find-plumber" },
   support: { label: "Support", path: "/support" },
   community: { label: "Community", path: "/community" },
-  healthSafety: { label: "Health & Safety", path: "/health-safety" },
   brands: { label: "Brands", path: "/brands" },
+  certification: { label: "Certification", path: "/certification" },
 };
 
 function pageFieldsFromSeo(key: PublicPageSeoKey): SeoPageFields {

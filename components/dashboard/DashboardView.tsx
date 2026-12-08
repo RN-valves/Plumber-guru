@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Briefcase,
   Eye,
   Star,
   IndianRupee,
@@ -14,10 +13,8 @@ import {
   BadgeCheck,
   FileText,
   Shield,
-  Wrench,
   GraduationCap,
   Calculator,
-  ArrowRight,
   Sparkles,
 } from "lucide-react";
 import { LogoutButton } from "@/components/auth/LogoutButton";
@@ -36,15 +33,7 @@ type DashboardViewProps = {
 const NAV = [
   { id: "overview", label: "Overview" },
   { id: "profile", label: "Profile" },
-  { id: "jobs", label: "Jobs" },
   { id: "invoices", label: "Invoices" },
-];
-
-const JOB_ALERTS = [
-  { title: "Bathroom fitting — 2BHK", city: "Delhi, Rohini", pay: "₹1,400/day", time: "2h ago", urgent: false },
-  { title: "Pipe leak repair (urgent)", city: "Mumbai, Andheri", pay: "₹900/day", time: "5h ago", urgent: true },
-  { title: "Water heater installation", city: "Bangalore", pay: "₹1,600/day", time: "1d ago", urgent: false },
-  { title: "Society maintenance", city: "Pune, Kothrud", pay: "₹1,200/day", time: "1d ago", urgent: false },
 ];
 
 const INVOICES = [
@@ -57,7 +46,7 @@ const TOOLS = [
   { label: "Invoice Generator", href: "/tools", icon: FileText, desc: "GST bills" },
   { label: "Material Calculator", href: "/tools", icon: Calculator, desc: "Estimate cost" },
   { label: "Training", href: "/training", icon: GraduationCap, desc: "Learn & certify" },
-  { label: "Browse Jobs", href: "/jobs", icon: Wrench, desc: "Find work" },
+  { label: "Certification", href: "/certification", icon: BadgeCheck, desc: "Earn badges" },
 ];
 
 export function DashboardView({
@@ -101,8 +90,8 @@ export function DashboardView({
               title={`Namaste, ${userName} 👋`}
               subtitle={
                 phone
-                  ? `${phone} · ${available ? "You're visible to customers" : "Hidden from job search"}`
-                  : "Complete your profile to unlock more jobs"
+                  ? `${phone} · ${available ? "You're visible to customers" : "Hidden from customer search"}`
+                  : "Complete your profile to build customer trust"
               }
               variant="plumber"
             >
@@ -118,9 +107,8 @@ export function DashboardView({
               <LogoutButton className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold backdrop-blur-sm transition hover:bg-white/20" />
             </DashboardHero>
 
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <ModernStatCard label="Jobs applied" value="12" icon={Briefcase} accent="blue" trend="+3 this week" />
-              <ModernStatCard label="Profile views" value="148" icon={Eye} accent="purple" trend="+24% vs last month" />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <ModernStatCard label="Profile views" value="148" icon={Eye} accent="blue" trend="+24% vs last month" />
               <ModernStatCard label="Rating" value="4.7" icon={Star} accent="amber" />
               <ModernStatCard label="Earnings" value="₹18.4k" icon={IndianRupee} accent="green" trend="This month" />
             </div>
@@ -172,7 +160,7 @@ export function DashboardView({
                   )}
                 </div>
                 <p className="mt-2 text-xs text-gray-500">
-                  {available ? "Open for new jobs" : "Paused"}
+                  {available ? "Available for customers" : "Paused"}
                 </p>
               </button>
 
@@ -196,49 +184,6 @@ export function DashboardView({
                 <p className="mt-2 text-sm font-semibold">Certificate</p>
                 <p className="text-xs text-gray-500">Training hub →</p>
               </Link>
-            </div>
-          </section>
-
-          <section id="jobs" className="scroll-mt-28">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-                Job alerts
-              </h2>
-              <Link
-                href="/jobs"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:underline"
-              >
-                View all <ArrowRight className="size-4" />
-              </Link>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {JOB_ALERTS.map((job) => (
-                <div
-                  key={job.title}
-                  className="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-semibold text-gray-900 dark:text-white">
-                      {job.title}
-                    </p>
-                    {job.urgent ? (
-                      <span className="shrink-0 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase text-red-700">
-                        Urgent
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="mt-1 text-xs text-gray-500">
-                    {job.city} · {job.time}
-                  </p>
-                  <p className="mt-3 text-lg font-bold text-[#2563EB]">{job.pay}</p>
-                  <button
-                    type="button"
-                    className="mt-4 w-full rounded-xl bg-gray-900 py-2.5 text-xs font-semibold text-white transition group-hover:bg-[#2563EB] dark:bg-gray-800"
-                  >
-                    Apply now
-                  </button>
-                </div>
-              ))}
             </div>
           </section>
 

@@ -12,10 +12,6 @@ import {
   Filter,
   ChevronDown,
   FileDown,
-  BadgeCheck,
-  GraduationCap,
-  ShieldCheck,
-  Trophy,
   HelpCircle,
 } from "lucide-react";
 

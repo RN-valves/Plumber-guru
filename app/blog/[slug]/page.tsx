@@ -1,4 +1,3 @@
-import { PageSeo } from "@/components/seo/PageSeo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleJsonLd } from "@/lib/seo-article";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -11,11 +10,17 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   if (!post) {
     return <div>Post not found</div>;
   }
-  const jsonLd = articleJsonLd(post, siteUrl);
+  const jsonLd = articleJsonLd(
+    {
+      title: post.title,
+      description: post.metaDescription,
+      slug: post.slug,
+      datePublished: post.publishedDate,
+    },
+    siteUrl
+  );
   return (
     <>
-      {/* SEO metadata for the page */}
-      <PageSeo page="blog" />
       {/* JSON‑LD Article schema */}
       <JsonLd data={jsonLd} />
       <h1>{post.title}</h1>

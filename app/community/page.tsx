@@ -8,7 +8,6 @@ import {
   Trophy,
   MessageSquare,
   Users,
-  GraduationCap,
   BadgeCheck,
   MapPin,
   ChevronRight,
@@ -70,24 +69,6 @@ const FORUM_QUESTIONS = [
     author: "Deepak M.",
     replies: 31,
     time: "2d ago",
-  },
-];
-
-const SCHOLARSHIPS = [
-  {
-    title: "Basic Plumbing Scholarship",
-    amount: "₹5,000",
-    eligibility: "New plumbers, age 18–35, income proof",
-  },
-  {
-    title: "Women Plumber Grant",
-    amount: "₹10,000",
-    eligibility: "Women in plumbing trade, training enrollment",
-  },
-  {
-    title: "Advanced Skills Scholarship",
-    amount: "₹15,000",
-    eligibility: "2+ years experience, certification track",
   },
 ];
 

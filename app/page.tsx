@@ -1,16 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
   Wrench,
-  Briefcase,
   GraduationCap,
   Award,
   Phone,
   MapPin,
-  Shield,
   AlertTriangle,
   Play,
   Users,
@@ -90,12 +89,6 @@ const FEATURES = [
     href: "/certification",
   },
   {
-    icon: Briefcase,
-    title: "Jobs & Leads",
-    desc: "Daily local job alerts and direct customer leads.",
-    href: "/jobs",
-  },
-  {
     icon: Wrench,
     title: "Digital Tools",
     desc: "Calculators, guides and product catalogues.",
@@ -113,12 +106,6 @@ const FEATURES = [
     desc: "Customers discover verified plumbers nearby.",
     href: "/find-plumber",
   },
-  {
-    icon: Shield,
-    title: "Health & Insurance",
-    desc: "Affordable health cover and accident protection.",
-    href: "/health-safety",
-  },
 ];
 
 const STEPS = [
@@ -134,8 +121,8 @@ const STEPS = [
   },
   {
     number: "03",
-    title: "Get Jobs & Training",
-    desc: "Receive leads, attend courses and grow your income.",
+    title: "Learn & Grow",
+    desc: "Attend courses, earn certificates and grow your income.",
   },
 ];
 
@@ -198,77 +185,82 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden">
       {/* ── 1. HERO ───────────────────────────────────────────────────── */}
-      <section className="relative min-h-[92vh] flex flex-col justify-center bg-gray-950 overflow-hidden">
-        {/* 
-          Responsive background images:
-          - Mobile (default):  portrait  3:4  — plumberguru3ratio4 image.png
-          - Tablet  (sm+):     square    1:1  — plumberguru1ratio1.png
-          - Desktop (lg+):     landscape 16:9 — plumberguru.png
-          Each image is absolutely positioned and shown/hidden via Tailwind breakpoints.
-        */}
-        {/* Mobile bg — portrait 3:4 */}
-        <div
-          className="absolute inset-0 block sm:hidden bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/plumberguru3ratio4 image.png')" }}
-          aria-hidden="true"
-        />
-        {/* Tablet bg — square 1:1 */}
-        <div
-          className="absolute inset-0 hidden sm:block lg:hidden bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/plumberguru1ratio1.png')" }}
-          aria-hidden="true"
-        />
-        {/* Desktop bg — landscape 16:9 */}
-        <div
-          className="absolute inset-0 hidden lg:block bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/plumberguru.png')" }}
-          aria-hidden="true"
-        />
-
-        {/* Light overlay for text readability without dulling the image */}
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-950/40 via-gray-950/10 to-gray-950/60 pointer-events-none" aria-hidden="true" />
-        {/* Blue accent overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/15 via-transparent to-blue-900/25 pointer-events-none" aria-hidden="true" />
-
-        <div className="container-pg relative z-10 py-24 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+      <section className="relative flex flex-col justify-between bg-white overflow-hidden border-b border-gray-100">
+        {/* Main Hero Area */}
+        <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center lg:min-h-[600px] xl:min-h-[640px]">
+          {/* Desktop full-bleed right-aligned hero image blending into white left side */}
+          <div
+            className="hidden lg:block absolute inset-0 pointer-events-none select-none"
+            aria-hidden="true"
           >
-            <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 tracking-wider uppercase">
-              India&apos;s #1 Plumber Platform
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
-              India ke Plumbers ka{" "}
-              <span className="text-blue-400">Apna Platform</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
-              Training, Jobs, Tools aur Support — sab ek jagah
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/auth/register"
-                className="px-8 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-base transition-all shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-0.5 active:translate-y-0"
-              >
-                Register as Plumber
-              </Link>
-              <Link
-                href="/find-plumber"
-                className="px-8 py-4 rounded-xl border-2 border-white/40 hover:border-blue-400 text-white hover:text-blue-300 font-semibold text-base transition-all hover:-translate-y-0.5 active:translate-y-0"
-              >
-                Find Plumber Near Me
-              </Link>
+            <div className="relative mx-auto h-full max-w-[1440px]">
+              <Image
+                src="/hero-plumber.jpg"
+                alt="Plumber Guru professional plumber with tools"
+                fill
+                priority
+                sizes="(min-width: 1024px) 100vw, 0px"
+                className="object-contain object-right-bottom"
+              />
             </div>
-          </motion.div>
+            {/* Soft left gradient safeguard for narrower lg screens */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 via-45% to-transparent xl:via-40%" />
+          </div>
+
+          {/* Left-aligned Hero Content */}
+          <div className="container-pg relative z-10 pt-12 pb-6 sm:pt-16 sm:pb-8 lg:py-20">
+            <motion.div
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="max-w-xl lg:max-w-[52%] text-left"
+            >
+              <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-[#2563EB] border border-blue-200 tracking-wider uppercase">
+                India&apos;s #1 Plumber Platform
+              </span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-5">
+                India ke Plumbers ka{" "}
+                <span className="text-[#2563EB]">Apna Platform</span>
+              </h1>
+              <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-lg mb-8 leading-relaxed">
+                Training, Certification, Tools aur Support — sab ek jagah
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3.5 sm:items-center">
+                <Link
+                  href="/auth/register"
+                  className="px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-base text-center transition-all shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  Register as Plumber
+                </Link>
+                <Link
+                  href="/find-plumber"
+                  className="px-7 py-3.5 rounded-xl border-2 border-slate-300 bg-white/90 hover:border-[#2563EB] hover:bg-blue-50/60 text-slate-800 hover:text-[#2563EB] font-semibold text-base text-center transition-all hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  Find Plumber Near Me
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Mobile & Tablet Hero Image (cropped cleanly to the right plumber subject) */}
+          <div className="relative lg:hidden w-full h-[270px] sm:h-[360px] mt-2 overflow-hidden">
+            <Image
+              src="/hero-plumber.jpg"
+              alt="Plumber Guru professional plumber with tools"
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 0px"
+              className="object-cover object-[85%_bottom] sm:object-right-bottom"
+            />
+          </div>
         </div>
 
         {/* Stats Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="relative z-10 border-t border-white/10 bg-black/40 backdrop-blur-sm"
+          transition={{ delay: 0.4, duration: 0.6 }}
+          className="relative z-10 border-t border-slate-800 bg-slate-900"
         >
           <div className="container-pg py-5">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
@@ -276,7 +268,7 @@ export default function HomePage() {
                 <div key={label} className="flex flex-col items-center gap-1">
                   <Icon className="w-5 h-5 text-blue-400 mb-1" />
                   <span className="text-2xl font-extrabold text-white">{value}</span>
-                  <span className="text-xs text-gray-400 uppercase tracking-wider">{label}</span>
+                  <span className="text-xs text-slate-400 uppercase tracking-wider">{label}</span>
                 </div>
               ))}
             </div>
@@ -564,7 +556,7 @@ export default function HomePage() {
               </span>
             </h2>
             <p className="text-white/80 text-lg mb-10 max-w-xl mx-auto">
-              Free registration. Instant access to jobs, training and support.
+              Free registration. Instant access to training, tools and support.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

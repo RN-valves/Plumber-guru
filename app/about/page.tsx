@@ -92,7 +92,7 @@ const PROBLEMS = [
   {
     title: "Low wages",
     before: "Kaam irregular, earning unstable, growth slow.",
-    after: "Jobs marketplace + leads to increase daily income.",
+    after: "Verified plumber profile + training & digital tools to increase daily income.",
   },
   {
     title: "No customer trust",
@@ -104,7 +104,7 @@ const PROBLEMS = [
 const TIMELINE = [
   { year: "2024", title: "Launch", desc: "Plumber Guru platform goes live." },
   { year: "2025", title: "10k plumbers", desc: "Community growth across major cities." },
-  { year: "2027", title: "1 lakh plumbers", desc: "Training + jobs becomes a nationwide engine." },
+  { year: "2027", title: "1 lakh plumbers", desc: "Training + certification becomes a nationwide engine." },
   { year: "2030", title: "All India", desc: "Largest plumber network across India." },
 ];
 
@@ -408,7 +408,6 @@ export default function AboutPage() {
                   {[
                     { href: "/training", label: "Training", icon: GraduationCap },
                     { href: "/certification", label: "Certification", icon: BadgeCheck },
-                    { href: "/jobs", label: "Jobs Marketplace", icon: Users },
                     { href: "/tools", label: "Digital Tools", icon: Wrench },
                     { href: "/brands", label: "Brand Partnerships", icon: Building2 },
                     { href: "/support", label: "Support", icon: Headphones },

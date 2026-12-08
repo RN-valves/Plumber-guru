@@ -35,7 +35,7 @@ type TopBarProps = {
 
 type SearchResult = {
   id: string;
-  type: "plumber" | "job" | "user";
+  type: "plumber" | "user";
   title: string;
   subtitle: string;
   href: string;
@@ -48,13 +48,6 @@ const MOCK_SEARCH: SearchResult[] = [
     title: "Rahul Sharma",
     subtitle: "Mumbai · Verified plumber",
     href: "/admin/plumbers",
-  },
-  {
-    id: "2",
-    type: "job",
-    title: "Bathroom leak repair",
-    subtitle: "Delhi · Open job",
-    href: "/admin/jobs",
   },
   {
     id: "3",
@@ -70,13 +63,6 @@ const MOCK_SEARCH: SearchResult[] = [
     subtitle: "Ahmedabad · Pending verification",
     href: "/admin/plumbers/verify",
   },
-  {
-    id: "5",
-    type: "job",
-    title: "Water heater installation",
-    subtitle: "Pune · Reported",
-    href: "/admin/jobs/reports",
-  },
 ];
 
 const NOTIFICATIONS = [
@@ -86,13 +72,6 @@ const NOTIFICATIONS = [
     body: "Vikram Singh joined from Jaipur.",
     time: "2m ago",
     href: "/admin/plumbers",
-  },
-  {
-    id: "n2",
-    title: "Job reported",
-    body: "Customer flagged job #PG-2841.",
-    time: "18m ago",
-    href: "/admin/jobs/reports",
   },
   {
     id: "n3",
@@ -107,13 +86,6 @@ const NOTIFICATIONS = [
     body: "Moderation queue has new items.",
     time: "3h ago",
     href: "/admin/community/forum",
-  },
-  {
-    id: "n5",
-    title: "Lead assigned",
-    body: "New customer lead in Hyderabad.",
-    time: "5h ago",
-    href: "/admin/leads",
   },
 ] as const;
 

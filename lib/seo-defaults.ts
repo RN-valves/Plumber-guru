@@ -33,12 +33,10 @@ export type PageSeoKey =
   | "home"
   | "about"
   | "training"
-  | "jobs"
   | "tools"
   | "findPlumber"
   | "support"
   | "community"
-  | "healthSafety"
   | "brands"
   | "certification"
   | "login"
@@ -122,21 +120,6 @@ export const PAGE_SEO: Record<PageSeoKey, PageSeoEntry> = {
     priority: 0.9,
     changeFrequency: "weekly",
   },
-  jobs: {
-    title: `Plumber Jobs in India — ${SITE.name}`,
-    description:
-      "Find daily plumber jobs across Delhi, Mumbai, Bangalore, Pune and 500+ cities. Apply to verified leads with fair pay and customer ratings.",
-    path: "/jobs",
-    keywords: [
-      "plumber jobs India",
-      "plumbing work near me",
-      "daily wage plumber jobs",
-      "plumber vacancy",
-      "प्लंबर नौकरी",
-    ],
-    priority: 0.9,
-    changeFrequency: "daily",
-  },
   certification: {
     title: `Plumber Certification Programs — ${SITE.name}`,
     description: "Earn verified certification badges to boost trust and income. Free certification programs for plumbers across India.",
@@ -200,20 +183,6 @@ export const PAGE_SEO: Record<PageSeoKey, PageSeoEntry> = {
     priority: 0.7,
     changeFrequency: "weekly",
   },
-  healthSafety: {
-    title: `Plumber Health & Safety Guide — ${SITE.name}`,
-    description:
-      "Essential health and safety guidelines for Indian plumbers. PPE, chemical handling, electrical safety, and worksite best practices.",
-    path: "/health-safety",
-    keywords: [
-      "plumber safety India",
-      "plumbing PPE",
-      "worksite safety plumber",
-      "plumber health guide",
-    ],
-    priority: 0.7,
-    changeFrequency: "monthly",
-  },
   brands: {
     title: `Trusted Plumbing Brands — ${SITE.name}`,
     description:
@@ -259,12 +228,10 @@ export const PUBLIC_SITEMAP_PAGES: PublicPageSeoKey[] = [
   "home",
   "about",
   "training",
-  "jobs",
   "tools",
   "findPlumber",
   "support",
   "community",
-  "healthSafety",
   "brands",
   "certification",
 ];

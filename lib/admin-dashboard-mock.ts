@@ -94,14 +94,6 @@ export const RECENT_ACTIVITY: ActivityItem[] = [
     actionHref: "/admin/plumbers",
   },
   {
-    id: "a2",
-    type: "job",
-    message: "New job posted in Mumbai — Bathroom renovation",
-    time: "5 min ago",
-    actionLabel: "View job",
-    actionHref: "/admin/jobs",
-  },
-  {
     id: "a3",
     type: "verify",
     message: "Verification request from Suresh Patel",
@@ -118,14 +110,6 @@ export const RECENT_ACTIVITY: ActivityItem[] = [
     actionHref: "/admin/plumbers",
   },
   {
-    id: "a5",
-    type: "job",
-    message: "New job posted in Hyderabad — Pipe leak repair",
-    time: "22 min ago",
-    actionLabel: "View job",
-    actionHref: "/admin/jobs",
-  },
-  {
     id: "a6",
     type: "verify",
     message: "Verification request from Mohan Singh",
@@ -140,14 +124,6 @@ export const RECENT_ACTIVITY: ActivityItem[] = [
     time: "35 min ago",
     actionLabel: "View profile",
     actionHref: "/admin/plumbers",
-  },
-  {
-    id: "a8",
-    type: "job",
-    message: "Job completed in Pune — Water heater install",
-    time: "41 min ago",
-    actionLabel: "View job",
-    actionHref: "/admin/jobs",
   },
   {
     id: "a9",
