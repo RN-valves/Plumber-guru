@@ -1,5 +1,6 @@
 export type PlumberStatus = "active" | "inactive";
 export type VerifiedStatus = "verified" | "pending";
+export type KycStatus = "pending" | "approved" | "reject" | "suspect";
 export type AvailableStatus = "available" | "busy" | "offline";
 
 export type PlumberListItem = {
@@ -9,6 +10,7 @@ export type PlumberListItem = {
   city: string;
   skills: string[];
   verified: VerifiedStatus;
+  kycStatus: KycStatus;
   rating: number;
   jobsDone: number;
   joinedDate: string;
@@ -82,6 +84,7 @@ export type PlumberDetail = {
   languages: string[];
   skills: string[];
   verified: VerifiedStatus;
+  kycStatus: KycStatus;
   rating: number;
   reviewCount: number;
   joinedDate: string;
@@ -159,6 +162,18 @@ function genPlumbers(count: number): PlumberListItem[] {
     const name = `${pick(FIRST_NAMES, i)} ${pick(LAST_NAMES, i + 3)}`;
     const day = (i % 28) + 1;
     const month = (i % 12) + 1;
+    const verified: VerifiedStatus = i % 4 === 0 ? "pending" : "verified";
+    const kycStatus: KycStatus =
+      verified === "pending"
+        ? i % 10 === 0
+          ? "reject"
+          : i % 6 === 0
+            ? "suspect"
+            : "pending"
+        : i % 15 === 0
+          ? "suspect"
+          : "approved";
+
     return {
       id: `pg-${1000 + i}`,
       name,
@@ -168,7 +183,8 @@ function genPlumbers(count: number): PlumberListItem[] {
         pick(SKILL_OPTIONS, i + 1),
         pick(SKILL_OPTIONS, i + 4),
       ].filter((s) => s !== "All skills"),
-      verified: i % 4 === 0 ? "pending" : "verified",
+      verified,
+      kycStatus,
       rating: Number((3.8 + (i % 12) * 0.1).toFixed(1)),
       jobsDone: 5 + (i % 80),
       joinedDate: `${day.toString().padStart(2, "0")}/${month.toString().padStart(2, "0")}/2024`,
@@ -300,6 +316,7 @@ export function getPlumberDetail(id: string): PlumberDetail {
     languages: ["Hindi", "English", listItem.city === "Chennai" ? "Tamil" : "Marathi"].slice(0, 2 + (id.length % 2)),
     skills: listItem.skills,
     verified: listItem.verified,
+    kycStatus: listItem.kycStatus,
     rating: listItem.rating,
     reviewCount: 12 + (id.length % 40),
     joinedDate: listItem.joinedDate,

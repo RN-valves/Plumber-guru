@@ -216,7 +216,7 @@ export default function LoginPage() {
                     value={phone}
                     onChange={(e) => handlePhoneChange(e.target.value)}
                     placeholder="Apna mobile number daalo"
-                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-[4.5rem] pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]/40"
+                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-[4.5rem] pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40"
                     disabled={loading}
                   />
                 </div>
@@ -226,7 +226,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={sendOtp}
                 disabled={loading || !phoneValid}
-                className="w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] disabled:opacity-50 text-white font-semibold py-3 flex items-center justify-center gap-2"
+                className="w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white font-semibold py-3 flex items-center justify-center gap-2"
               >
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 OTP Bhejo
@@ -270,7 +270,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={handleResend}
                     disabled={loading}
-                    className="text-[#F97316] font-semibold hover:underline disabled:opacity-50"
+                    className="text-[#2563EB] font-semibold hover:underline disabled:opacity-50"
                   >
                     OTP dobara bhejo
                   </button>
@@ -309,7 +309,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleGoogle}
-            className="mt-4 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] transition-colors"
+            className="mt-4 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] transition-colors"
           >
             Google se login karein
           </button>
@@ -317,7 +317,7 @@ export default function LoginPage() {
           <div className="mt-6 flex flex-col items-center gap-2 text-sm">
             <Link
               href="/auth/register"
-              className="text-[#F97316] font-semibold hover:underline"
+              className="text-[#2563EB] font-semibold hover:underline"
             >
               Register karo
             </Link>

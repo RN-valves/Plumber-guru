@@ -10,18 +10,18 @@ import { Logo } from "@/components/brand/Logo";
 import { LOCALES, type Locale, getLocaleLabel } from "@/lib/locale";
 
 const NAV_LINKS = [
-  { label: "Training", href: "/training" },
-  { label: "Jobs", href: "/jobs" },
-  { label: "Tools", href: "/tools" },
   { label: "Find Plumber", href: "/find-plumber" },
+  { label: "Training", href: "/training" },
+  { label: "Certification", href: "/certification" },
+  { label: "About", href: "/about" },
   { label: "Support", href: "/support" },
 ];
 
 const MORE_LINKS = [
   { label: "Community", href: "/community" },
   { label: "Health & Safety", href: "/health-safety" },
-  { label: "Brands", href: "/brands" },
-  { label: "About", href: "/about" },
+  // { label: "Brands", href: "/brands" },
+  { label: "Tools", href: "/tools" },
   { label: "Dashboard", href: "/dashboard" },
 ];
 
@@ -94,16 +94,24 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#F97316] hover:bg-orange-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
+                  className="px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#2563EB] hover:bg-blue-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
                 >
                   {link.label}
                 </Link>
               ))}
+              {status === "authenticated" && (
+                <Link
+                  href="/jobs"
+                  className="px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#2563EB] hover:bg-blue-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
+                >
+                  Jobs
+                </Link>
+              )}
 
               <div className="relative">
                 <button
                   onClick={() => setMoreOpen((v) => !v)}
-                  className="flex items-center gap-0.5 px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#F97316] hover:bg-orange-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
+                  className="flex items-center gap-0.5 px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#2563EB] hover:bg-blue-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
                   aria-haspopup="menu"
                   aria-expanded={moreOpen}
                 >
@@ -125,7 +133,7 @@ export function Navbar() {
                           <Link
                             href={link.href}
                             onClick={() => setMoreOpen(false)}
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-orange-50 hover:text-[#F97316] dark:text-gray-200 dark:hover:bg-gray-800"
+                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] dark:text-gray-200 dark:hover:bg-gray-800"
                           >
                             {link.label}
                           </Link>
@@ -141,7 +149,7 @@ export function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => setLangOpen((v) => !v)}
-                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-orange-300 hover:text-[#F97316] transition-colors dark:text-gray-200 dark:border-gray-700"
+                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:border-gray-700"
                   aria-haspopup="listbox"
                   aria-expanded={langOpen}
                 >
@@ -162,9 +170,9 @@ export function Navbar() {
                         <Link
                           href="/"
                           onClick={() => setLangOpen(false)}
-                          className={`block w-full px-4 py-2 text-left text-sm hover:bg-orange-50 hover:text-[#F97316] dark:hover:bg-gray-800 ${
+                          className={`block w-full px-4 py-2 text-left text-sm hover:bg-blue-50 hover:text-[#2563EB] dark:hover:bg-gray-800 ${
                             activeLangCode === "en"
-                              ? "text-[#F97316] font-medium"
+                              ? "text-[#2563EB] font-medium"
                               : "text-gray-700 dark:text-gray-200"
                           }`}
                         >
@@ -176,9 +184,9 @@ export function Navbar() {
                           <Link
                             href={localeHref(lang.code)}
                             onClick={() => setLangOpen(false)}
-                            className={`block w-full px-4 py-2 text-left text-sm hover:bg-orange-50 hover:text-[#F97316] dark:hover:bg-gray-800 ${
+                            className={`block w-full px-4 py-2 text-left text-sm hover:bg-blue-50 hover:text-[#2563EB] dark:hover:bg-gray-800 ${
                               activeLangCode === lang.code
-                                ? "text-[#F97316] font-medium"
+                                ? "text-[#2563EB] font-medium"
                                 : "text-gray-700 dark:text-gray-200"
                             }`}
                           >
@@ -193,7 +201,7 @@ export function Navbar() {
 
               <Link
                 href="/training"
-                className="px-4 py-2 text-sm font-semibold text-white rounded-lg bg-[#F97316] hover:bg-[#ea580c] transition-colors shadow-sm"
+                className="px-4 py-2 text-sm font-semibold text-white rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors shadow-sm"
               >
                 Explore
               </Link>
@@ -201,7 +209,7 @@ export function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => setAccountOpen((v) => !v)}
-                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-orange-300 hover:text-[#F97316] transition-colors dark:text-gray-200 dark:border-gray-700"
+                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:border-gray-700"
                   aria-haspopup="menu"
                   aria-expanded={accountOpen}
                 >
@@ -234,7 +242,7 @@ export function Navbar() {
                             <Link
                               href="/dashboard"
                               onClick={() => setAccountOpen(false)}
-                              className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-orange-50 hover:text-[#F97316] dark:text-gray-200 dark:hover:bg-gray-800"
+                              className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] dark:text-gray-200 dark:hover:bg-gray-800"
                             >
                               <LayoutDashboard className="w-4 h-4" />
                               Dashboard
@@ -245,7 +253,7 @@ export function Navbar() {
                               <Link
                                 href="/admin"
                                 onClick={() => setAccountOpen(false)}
-                                className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-orange-50 hover:text-[#F97316] dark:text-gray-200 dark:hover:bg-gray-800"
+                                className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] dark:text-gray-200 dark:hover:bg-gray-800"
                               >
                                 <Shield className="w-4 h-4" />
                                 Admin
@@ -272,7 +280,7 @@ export function Navbar() {
                             <Link
                               href="/auth/login"
                               onClick={() => setAccountOpen(false)}
-                              className="block px-4 py-2 text-sm text-gray-700 hover:bg-orange-50 hover:text-[#F97316] dark:text-gray-200 dark:hover:bg-gray-800"
+                              className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] dark:text-gray-200 dark:hover:bg-gray-800"
                             >
                               Login
                             </Link>
@@ -281,7 +289,7 @@ export function Navbar() {
                             <Link
                               href="/auth/register"
                               onClick={() => setAccountOpen(false)}
-                              className="block px-4 py-2 text-sm text-gray-700 hover:bg-orange-50 hover:text-[#F97316] dark:text-gray-200 dark:hover:bg-gray-800"
+                              className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] dark:text-gray-200 dark:hover:bg-gray-800"
                             >
                               Register
                             </Link>
@@ -295,7 +303,7 @@ export function Navbar() {
             </div>
 
             <button
-              className="lg:hidden p-2 rounded-md text-gray-700 hover:bg-orange-50 hover:text-[#F97316] transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
+              className="lg:hidden p-2 rounded-md text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
@@ -323,7 +331,7 @@ export function Navbar() {
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-orange-50 hover:text-[#F97316] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
+                className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
               >
                 Home
               </Link>
@@ -332,11 +340,20 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-orange-50 hover:text-[#F97316] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
+                  className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
                 >
                   {link.label}
                 </Link>
               ))}
+              {status === "authenticated" && (
+                <Link
+                  href="/jobs"
+                  onClick={() => setMobileOpen(false)}
+                  className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
+                >
+                  Jobs
+                </Link>
+              )}
               <p className="text-xs font-medium text-gray-400 uppercase tracking-wider px-4 mt-4 mb-1">
                 More
               </p>
@@ -345,7 +362,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-orange-50 hover:text-[#F97316] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
+                  className="px-4 py-3 text-lg font-medium text-gray-800 rounded-xl hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-100 dark:hover:bg-gray-800"
                 >
                   {link.label}
                 </Link>
@@ -361,7 +378,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
                       activeLangCode === "en"
-                        ? "bg-[#F97316] text-white border-[#F97316]"
+                        ? "bg-[#2563EB] text-white border-[#2563EB]"
                         : "border-gray-200 text-gray-700 dark:border-gray-700 dark:text-gray-200"
                     }`}
                   >
@@ -374,7 +391,7 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
                         activeLangCode === lang.code
-                          ? "bg-[#F97316] text-white border-[#F97316]"
+                          ? "bg-[#2563EB] text-white border-[#2563EB]"
                           : "border-gray-200 text-gray-700 dark:border-gray-700 dark:text-gray-200"
                       }`}
                     >
@@ -389,7 +406,7 @@ export function Navbar() {
               <Link
                 href="/training"
                 onClick={() => setMobileOpen(false)}
-                className="w-full py-3 text-center text-base font-semibold rounded-xl bg-[#F97316] text-white hover:bg-[#ea580c] transition-colors shadow-sm"
+                className="w-full py-3 text-center text-base font-semibold rounded-xl bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors shadow-sm"
               >
                 Explore
               </Link>
@@ -398,7 +415,7 @@ export function Navbar() {
                   <Link
                     href="/dashboard"
                     onClick={() => setMobileOpen(false)}
-                    className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-orange-300 hover:text-[#F97316] transition-colors dark:border-gray-700 dark:text-gray-200"
+                    className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:border-gray-700 dark:text-gray-200"
                   >
                     Dashboard
                   </Link>
@@ -406,7 +423,7 @@ export function Navbar() {
                     <Link
                       href="/admin"
                       onClick={() => setMobileOpen(false)}
-                      className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-orange-300 hover:text-[#F97316] transition-colors dark:border-gray-700 dark:text-gray-200"
+                      className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:border-gray-700 dark:text-gray-200"
                     >
                       Admin
                     </Link>
@@ -427,14 +444,14 @@ export function Navbar() {
                   <Link
                     href="/auth/login"
                     onClick={() => setMobileOpen(false)}
-                    className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-orange-300 hover:text-[#F97316] transition-colors dark:border-gray-700 dark:text-gray-200"
+                    className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:border-gray-700 dark:text-gray-200"
                   >
                     Login
                   </Link>
                   <Link
                     href="/auth/register"
                     onClick={() => setMobileOpen(false)}
-                    className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-orange-300 hover:text-[#F97316] transition-colors dark:border-gray-700 dark:text-gray-200"
+                    className="w-full py-3 text-center text-base font-medium rounded-xl border border-gray-200 text-gray-700 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:border-gray-700 dark:text-gray-200"
                   >
                     Register
                   </Link>

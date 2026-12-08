@@ -8,6 +8,8 @@ export type AdminStatsResponse = {
   registrationsLast30Days: { date: string; count: number }[];
 };
 
+export type KycStatus = "pending" | "approved" | "reject" | "suspect";
+
 export type PlumberListItem = {
   id: string;
   name: string;
@@ -15,6 +17,33 @@ export type PlumberListItem = {
   city: string;
   skills: string[];
   verified: boolean;
+  kycStatus: KycStatus;
+  state?: string;
+  district?: string;
+  country?: string;
+  address?: string;
+  aadhar?: string;
+  pan?: string;
+  bankName?: string;
+  accountHolderName?: string;
+  accountNo?: string;
+  kycRemark?: string;
+  importedSrNo?: string;
+  importedDateCreated?: string;
+  doa?: string;
+  dob?: string;
+  kycVerifiedDate?: string;
+  kycVerifiedBy?: string;
+  importedStatus?: string;
+  siteStatus?: string;
+  referredBy?: string;
+  referredCode?: string;
+  referredName?: string;
+  approvedBy?: string;
+  scanPoint?: string;
+  welcomePoint?: string;
+  firstApprovedDate?: string;
+  lastApprovedDate?: string;
   rating: number;
   jobsDone: number;
   joinedDate: string;
@@ -28,6 +57,31 @@ export type PlumbersListResponse = {
   totalPages: number;
   page: number;
   limit: number;
+};
+
+export type PlumberFiltersResponse = {
+  cities: string[];
+  skills: string[];
+};
+
+export type PlumberVerifyStats = {
+  pending: number;
+  approvedToday: number;
+  rejectedToday: number;
+};
+
+export type PlumberVerifyHistoryItem = {
+  id: string;
+  name: string;
+  city: string;
+  verifiedAt: string;
+  verifiedBy: string;
+};
+
+export type PlumberVerifyResponse = {
+  stats: PlumberVerifyStats;
+  queue: PlumberListItem[];
+  history: PlumberVerifyHistoryItem[];
 };
 
 export type PlumberBulkAction = "verify" | "suspend" | "delete";
@@ -46,6 +100,7 @@ export type PlumberDetailResponse = {
   languages: string[];
   skills: string[];
   verified: boolean;
+  kycStatus: KycStatus;
   rating: number;
   reviewCount: number;
   joinedDate: string;
@@ -54,6 +109,32 @@ export type PlumberDetailResponse = {
   available: string;
   location: { lat: number; lng: number } | null;
   adminNotes: string;
+  state?: string;
+  district?: string;
+  country?: string;
+  address?: string;
+  aadhar?: string;
+  pan?: string;
+  bankName?: string;
+  accountHolderName?: string;
+  accountNo?: string;
+  kycRemark?: string;
+  importedSrNo?: string;
+  importedDateCreated?: string;
+  doa?: string;
+  dob?: string;
+  kycVerifiedDate?: string;
+  kycVerifiedBy?: string;
+  importedStatus?: string;
+  siteStatus?: string;
+  referredBy?: string;
+  referredCode?: string;
+  referredName?: string;
+  approvedBy?: string;
+  scanPoint?: string;
+  welcomePoint?: string;
+  firstApprovedDate?: string;
+  lastApprovedDate?: string;
   stats: {
     jobsDone: number;
     earningsEstimate: number;

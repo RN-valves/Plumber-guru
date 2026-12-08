@@ -118,7 +118,7 @@ export function OtpInput({
             onKeyDown={(e) => handleKeyDown(i, e)}
             onPaste={handlePaste}
             className={cn(
-              "w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl border bg-white dark:bg-gray-950 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-300 disabled:opacity-50 transition-colors",
+              "w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl border bg-white dark:bg-gray-950 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-300 disabled:opacity-50 transition-colors",
               hasError
                 ? "border-red-500 ring-red-200"
                 : "border-gray-200 dark:border-gray-700"

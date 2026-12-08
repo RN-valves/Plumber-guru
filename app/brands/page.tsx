@@ -106,13 +106,13 @@ function PriceCard({
           </h3>
           <p
             className={`mt-2 text-3xl font-extrabold ${
-              highlight ? "text-sky-700" : "text-[#F97316]"
+              highlight ? "text-sky-700" : "text-[#2563EB]"
             }`}
           >
             {price}
           </p>
         </div>
-        <Sparkles className={highlight ? "w-6 h-6 text-sky-500" : "w-6 h-6 text-[#F97316]"} />
+        <Sparkles className={highlight ? "w-6 h-6 text-sky-500" : "w-6 h-6 text-[#2563EB]"} />
       </div>
 
       <ul className="mt-6 space-y-2.5 text-sm text-gray-700 dark:text-gray-200 flex-1">
@@ -129,7 +129,7 @@ function PriceCard({
         className={`mt-7 w-full rounded-xl py-3 text-sm font-semibold transition-colors ${
           highlight
             ? "bg-sky-700 hover:bg-sky-800 text-white"
-            : "bg-[#F97316] hover:bg-[#ea580c] text-white"
+            : "bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
         }`}
       >
         Get Started
@@ -176,7 +176,7 @@ export default function BrandsPage() {
   });
 
   return (
-    <div className="bg-white dark:bg-gray-950">
+      <div className="bg-white dark:bg-gray-950">
       {/* 1. Hero */}
       <section className="relative overflow-hidden bg-[#071a33]">
         <div className="absolute inset-0 opacity-[0.06] pointer-events-none" aria-hidden="true">
@@ -400,7 +400,7 @@ export default function BrandsPage() {
                   </p>
                   <button
                     type="button"
-                    className="rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold px-6 py-3 transition-colors"
+                    className="rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-6 py-3 transition-colors"
                   >
                     Submit inquiry
                   </button>
@@ -427,7 +427,7 @@ export default function BrandsPage() {
             <FadeUp>
               <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm h-full">
                 <div className="flex items-center gap-2 text-sm font-bold text-gray-900 dark:text-white mb-3">
-                  <Map className="w-5 h-5 text-[#F97316]" />
+                  <Map className="w-5 h-5 text-[#2563EB]" />
                   Map (placeholder)
                 </div>
                 <div className="aspect-[16/10] rounded-2xl bg-gradient-to-br from-gray-200 to-gray-100 dark:from-gray-800 dark:to-gray-900 flex items-center justify-center text-gray-600 dark:text-gray-300">
@@ -444,7 +444,7 @@ export default function BrandsPage() {
             <FadeUp delay={0.05}>
               <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm">
                 <div className="flex items-center gap-2 mb-4">
-                  <Store className="w-5 h-5 text-[#F97316]" />
+                  <Store className="w-5 h-5 text-[#2563EB]" />
                   <p className="font-extrabold text-gray-900 dark:text-white">
                     Register your dealership
                   </p>
@@ -583,13 +583,14 @@ export default function BrandsPage() {
                         // Partnership inquiry submission will be connected to backend endpoint.
                       });
                     }}
-                    className="rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold px-7 py-3 transition-colors"
+                    className="rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-7 py-3 transition-colors"
                   >
                     Send message
                   </button>
                 </div>
               </form>
             </div>
+
           </FadeUp>
         </div>
       </section>

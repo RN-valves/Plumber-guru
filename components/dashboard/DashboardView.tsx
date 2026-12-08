@@ -84,7 +84,7 @@ export function DashboardView({
                 className={cn(
                   "shrink-0 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
                   activeSection === item.id
-                    ? "bg-[#F97316] text-white shadow-md shadow-orange-500/25"
+                    ? "bg-[#2563EB] text-white shadow-md shadow-blue-500/25"
                     : "text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900"
                 )}
               >
@@ -119,8 +119,8 @@ export function DashboardView({
             </DashboardHero>
 
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <ModernStatCard label="Jobs applied" value="12" icon={Briefcase} accent="orange" trend="+3 this week" />
-              <ModernStatCard label="Profile views" value="148" icon={Eye} accent="blue" trend="+24% vs last month" />
+              <ModernStatCard label="Jobs applied" value="12" icon={Briefcase} accent="blue" trend="+3 this week" />
+              <ModernStatCard label="Profile views" value="148" icon={Eye} accent="purple" trend="+24% vs last month" />
               <ModernStatCard label="Rating" value="4.7" icon={Star} accent="amber" />
               <ModernStatCard label="Earnings" value="₹18.4k" icon={IndianRupee} accent="green" trend="This month" />
             </div>
@@ -131,8 +131,8 @@ export function DashboardView({
             <div className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-950">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-orange-500/10">
-                    <Sparkles className="size-6 text-[#F97316]" />
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-blue-500/10">
+                    <Sparkles className="size-6 text-[#2563EB]" />
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900 dark:text-white">
@@ -145,13 +145,13 @@ export function DashboardView({
                     </p>
                   </div>
                 </div>
-                <span className="text-2xl font-bold text-[#F97316]">
+                <span className="text-2xl font-bold text-[#2563EB]">
                   {profileComplete}%
                 </span>
               </div>
               <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-500 transition-all"
+                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-amber-500 transition-all"
                   style={{ width: `${profileComplete}%` }}
                 />
               </div>
@@ -161,7 +161,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => setAvailable((v) => !v)}
-                className="rounded-2xl border border-gray-200/80 bg-white p-5 text-left shadow-sm transition hover:border-orange-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
+                className="rounded-2xl border border-gray-200/80 bg-white p-5 text-left shadow-sm transition hover:border-blue-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold">Availability</span>
@@ -178,7 +178,7 @@ export function DashboardView({
 
               <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-950">
                 <div className="flex items-center gap-2 text-sm font-semibold">
-                  <MapPin className="size-4 text-[#F97316]" />
+                  <MapPin className="size-4 text-[#2563EB]" />
                   Location
                 </div>
                 <input
@@ -190,9 +190,9 @@ export function DashboardView({
 
               <Link
                 href="/training"
-                className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:border-orange-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
+                className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:border-blue-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
               >
-                <BadgeCheck className="size-5 text-[#F97316]" />
+                <BadgeCheck className="size-5 text-[#2563EB]" />
                 <p className="mt-2 text-sm font-semibold">Certificate</p>
                 <p className="text-xs text-gray-500">Training hub →</p>
               </Link>
@@ -206,7 +206,7 @@ export function DashboardView({
               </h2>
               <Link
                 href="/jobs"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#F97316] hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:underline"
               >
                 View all <ArrowRight className="size-4" />
               </Link>
@@ -215,7 +215,7 @@ export function DashboardView({
               {JOB_ALERTS.map((job) => (
                 <div
                   key={job.title}
-                  className="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
+                  className="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className="font-semibold text-gray-900 dark:text-white">
@@ -230,10 +230,10 @@ export function DashboardView({
                   <p className="mt-1 text-xs text-gray-500">
                     {job.city} · {job.time}
                   </p>
-                  <p className="mt-3 text-lg font-bold text-[#F97316]">{job.pay}</p>
+                  <p className="mt-3 text-lg font-bold text-[#2563EB]">{job.pay}</p>
                   <button
                     type="button"
-                    className="mt-4 w-full rounded-xl bg-gray-900 py-2.5 text-xs font-semibold text-white transition group-hover:bg-[#F97316] dark:bg-gray-800"
+                    className="mt-4 w-full rounded-xl bg-gray-900 py-2.5 text-xs font-semibold text-white transition group-hover:bg-[#2563EB] dark:bg-gray-800"
                   >
                     Apply now
                   </button>
@@ -247,7 +247,7 @@ export function DashboardView({
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">
                 Invoices
               </h2>
-              <Link href="/tools" className="text-sm font-semibold text-[#F97316] hover:underline">
+              <Link href="/tools" className="text-sm font-semibold text-[#2563EB] hover:underline">
                 + New invoice
               </Link>
             </div>
@@ -269,10 +269,10 @@ export function DashboardView({
                     <span className="text-lg font-bold">{inv.amount}</span>
                     <button
                       type="button"
-                      className="rounded-xl border border-gray-200 p-2.5 hover:border-[#F97316] dark:border-gray-700"
+                      className="rounded-xl border border-gray-200 p-2.5 hover:border-[#2563EB] dark:border-gray-700"
                       aria-label="Download"
                     >
-                      <FileDown className="size-4 text-[#F97316]" />
+                      <FileDown className="size-4 text-[#2563EB]" />
                     </button>
                   </div>
                 </div>
@@ -291,9 +291,9 @@ export function DashboardView({
                   <Link
                     key={tool.label}
                     href={tool.href}
-                    className="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
+                    className="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
                   >
-                    <div className="flex size-11 items-center justify-center rounded-xl bg-orange-500/10 text-[#F97316] transition group-hover:bg-[#F97316] group-hover:text-white">
+                    <div className="flex size-11 items-center justify-center rounded-xl bg-blue-500/10 text-[#2563EB] transition group-hover:bg-[#2563EB] group-hover:text-white">
                       <Icon className="size-5" />
                     </div>
                     <p className="mt-3 font-semibold text-gray-900 dark:text-white">

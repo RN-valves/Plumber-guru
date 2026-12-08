@@ -1,5 +1,9 @@
 import { ObjectId, type Document } from "mongodb";
-import type { PlumberListItem, PlumberDetailResponse } from "@/types/admin-api";
+import type {
+  KycStatus,
+  PlumberListItem,
+  PlumberDetailResponse,
+} from "@/types/admin-api";
 
 const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
   Delhi: { lat: 28.6139, lng: 77.209 },
@@ -11,6 +15,18 @@ const CITY_COORDS: Record<string, { lat: number; lng: number }> = {
   Kolkata: { lat: 22.5726, lng: 88.3639 },
   Ahmedabad: { lat: 23.0225, lng: 72.5714 },
 };
+
+function normalizeKycStatus(value: unknown): KycStatus | null {
+  if (typeof value !== "string") return null;
+  const v = value.trim().toLowerCase();
+  if (!v) return null;
+
+  if (v === "pending") return "pending";
+  if (v === "approved" || v === "verified" || v === "verify") return "approved";
+  if (v === "reject" || v === "rejected") return "reject";
+  if (v === "suspect") return "suspect";
+  return null;
+}
 
 export function parseObjectId(id: string): ObjectId | null {
   try {
@@ -47,18 +63,49 @@ export function formatRelativeTime(d: Date | string | undefined): string {
 
 export function serializePlumberListItem(doc: Document): PlumberListItem {
   const createdAt = doc.createdAt as Date | undefined;
+  const verified = Boolean(doc.verified);
+  const kycStatus: KycStatus =
+    normalizeKycStatus(doc.kycStatus) ?? (verified ? "approved" : "pending");
+
   return {
     id: doc._id.toString(),
     name: (doc.name as string) || "Unknown",
     phone: (doc.phone as string) || "",
     city: (doc.city as string) || "—",
+    state: (doc.state as string) || "",
+    district: (doc.district as string) || "",
+    country: (doc.country as string) || "",
+    address: (doc.address as string) || "",
+    aadhar: (doc.aadhar as string) || "",
+    pan: (doc.pan as string) || "",
+    bankName: (doc.bankName as string) || "",
+    accountHolderName: (doc.accountHolderName as string) || "",
+    accountNo: (doc.accountNo as string) || "",
+    kycRemark: (doc.kycRemark as string) || "",
+    importedSrNo: (doc.importedSrNo as string) || "",
+    importedDateCreated: (doc.importedDateCreated as string) || "",
+    doa: (doc.doa as string) || "",
+    dob: (doc.dob as string) || "",
+    kycVerifiedDate: (doc.kycVerifiedDate as string) || "",
+    kycVerifiedBy: (doc.kycVerifiedBy as string) || "",
+    importedStatus: (doc.importedStatus as string) || "",
+    siteStatus: (doc.siteStatus as string) || "",
+    referredBy: (doc.referredBy as string) || "",
+    referredCode: (doc.referredCode as string) || "",
+    referredName: (doc.referredName as string) || "",
+    approvedBy: (doc.approvedBy as string) || "",
+    scanPoint: (doc.scanPoint as string) || "",
+    welcomePoint: (doc.welcomePoint as string) || "",
+    firstApprovedDate: (doc.firstApprovedDate as string) || "",
+    lastApprovedDate: (doc.lastApprovedDate as string) || "",
     skills: Array.isArray(doc.skills) ? (doc.skills as string[]) : [],
-    verified: Boolean(doc.verified),
+    verified,
+    kycStatus,
     rating: typeof doc.rating === "number" ? doc.rating : 0,
     jobsDone: typeof doc.jobsDone === "number" ? doc.jobsDone : 0,
-    joinedDate: createdAt
-      ? createdAt.toLocaleDateString("en-IN")
-      : "—",
+    joinedDate:
+      (doc.importedDateCreated as string)?.trim() ||
+      (createdAt ? createdAt.toLocaleDateString("en-IN") : "—"),
     status: (doc.status as PlumberListItem["status"]) || "active",
     available:
       (doc.available as PlumberListItem["available"]) || "offline",
@@ -72,10 +119,39 @@ export function serializePlumberDetail(
   const city = (doc.city as string) || "";
   const coords = CITY_COORDS[city] ?? CITY_COORDS.Delhi;
   const id = doc._id.toString();
+  const verified = Boolean(doc.verified);
+  const kycStatus: KycStatus =
+    normalizeKycStatus(doc.kycStatus) ?? (verified ? "approved" : "pending");
+
   const jobsDone =
     typeof doc.jobsDone === "number"
       ? doc.jobsDone
       : jobs.filter((j) => j.status === "completed").length;
+
+  const importDocs: PlumberDetailResponse["documents"] = [];
+  const aadhar = (doc.aadhar as string) || "";
+  const pan = (doc.pan as string) || "";
+  if (aadhar) {
+    importDocs.push({
+      id: "aadhar",
+      type: "Aadhaar",
+      fileName: aadhar,
+      uploadedAt: formatDate(doc.kycUpdatedAt as Date),
+      status: kycStatus === "approved" ? "approved" : "pending",
+    });
+  }
+  if (pan) {
+    importDocs.push({
+      id: "pan",
+      type: "PAN",
+      fileName: pan,
+      uploadedAt: formatDate(doc.kycUpdatedAt as Date),
+      status: kycStatus === "approved" ? "approved" : "pending",
+    });
+  }
+  const storedDocs = Array.isArray(doc.documents)
+    ? (doc.documents as PlumberDetailResponse["documents"])
+    : [];
 
   return {
     id,
@@ -83,16 +159,44 @@ export function serializePlumberDetail(
     phone: (doc.phone as string) || "",
     email: (doc.email as string) || "",
     city: city || "—",
+    state: (doc.state as string) || "",
+    district: (doc.district as string) || "",
+    country: (doc.country as string) || "",
+    address: (doc.address as string) || "",
+    aadhar,
+    pan,
+    bankName: (doc.bankName as string) || "",
+    accountHolderName: (doc.accountHolderName as string) || "",
+    accountNo: (doc.accountNo as string) || "",
+    kycRemark: (doc.kycRemark as string) || "",
+    importedSrNo: (doc.importedSrNo as string) || "",
+    importedDateCreated: (doc.importedDateCreated as string) || "",
+    doa: (doc.doa as string) || "",
+    dob: (doc.dob as string) || "",
+    kycVerifiedDate: (doc.kycVerifiedDate as string) || "",
+    kycVerifiedBy: (doc.kycVerifiedBy as string) || "",
+    importedStatus: (doc.importedStatus as string) || "",
+    siteStatus: (doc.siteStatus as string) || "",
+    referredBy: (doc.referredBy as string) || "",
+    referredCode: (doc.referredCode as string) || "",
+    referredName: (doc.referredName as string) || "",
+    approvedBy: (doc.approvedBy as string) || "",
+    scanPoint: (doc.scanPoint as string) || "",
+    welcomePoint: (doc.welcomePoint as string) || "",
+    firstApprovedDate: (doc.firstApprovedDate as string) || "",
+    lastApprovedDate: (doc.lastApprovedDate as string) || "",
     languages: Array.isArray(doc.languages)
       ? (doc.languages as string[])
       : doc.language
         ? [doc.language as string]
         : ["Hindi"],
     skills: Array.isArray(doc.skills) ? (doc.skills as string[]) : [],
-    verified: Boolean(doc.verified),
+    verified,
+    kycStatus,
     rating: typeof doc.rating === "number" ? doc.rating : 0,
     reviewCount: typeof doc.reviewCount === "number" ? doc.reviewCount : 0,
-    joinedDate: formatDate(doc.createdAt as Date),
+    joinedDate:
+      (doc.importedDateCreated as string)?.trim() || formatDate(doc.createdAt as Date),
     lastActive: formatRelativeTime(
       (doc.lastActiveAt as Date) || (doc.updatedAt as Date)
     ),
@@ -117,9 +221,7 @@ export function serializePlumberDetail(
       amount: typeof j.amount === "number" ? j.amount : (j.salary as number) || 0,
       date: formatDate((j.createdAt as Date) || (j.postedDate as Date)),
     })),
-    documents: Array.isArray(doc.documents)
-      ? (doc.documents as PlumberDetailResponse["documents"])
-      : [],
+    documents: storedDocs.length > 0 ? storedDocs : importDocs,
     activityLog: Array.isArray(doc.activityLog)
       ? (doc.activityLog as PlumberDetailResponse["activityLog"])
       : [],

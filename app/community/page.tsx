@@ -131,7 +131,7 @@ export default function CommunityPage() {
   const [womenSubmitted, setWomenSubmitted] = useState(false);
 
   return (
-    <div className="bg-white dark:bg-gray-950">
+      <div className="bg-white dark:bg-gray-950">
       {/* Header */}
       <section className="py-12 bg-gray-50 dark:bg-gray-900">
         <div className="container-pg">
@@ -150,12 +150,12 @@ export default function CommunityPage() {
       <section className="py-12 bg-white dark:bg-gray-950">
         <div className="container-pg">
           <FadeUp>
-            <div className="rounded-3xl border border-orange-200 dark:border-orange-800 bg-gradient-to-br from-orange-50 to-white dark:from-orange-900/20 dark:to-gray-950 p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
-              <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-3xl font-extrabold shrink-0">
+            <div className="rounded-3xl border border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50 to-white dark:from-blue-900/20 dark:to-gray-950 p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
+              <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl font-extrabold shrink-0">
                 PS
               </div>
               <div className="flex-1 text-center md:text-left">
-                <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-[#F97316] text-white">
+                <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-[#2563EB] text-white">
                   <Trophy className="w-3.5 h-3.5" />
                   Plumber of the Month
                 </span>
@@ -186,7 +186,7 @@ export default function CommunityPage() {
           <FadeUp className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
             <div>
               <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-                <MessageSquare className="w-6 h-6 text-[#F97316]" />
+                <MessageSquare className="w-6 h-6 text-[#2563EB]" />
                 Forum Preview
               </h2>
               <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -195,7 +195,7 @@ export default function CommunityPage() {
             </div>
             <button
               type="button"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[#F97316] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:underline"
             >
               View All <ChevronRight className="w-4 h-4" />
             </button>
@@ -204,7 +204,7 @@ export default function CommunityPage() {
           <div className="space-y-3">
             {FORUM_QUESTIONS.map((q, i) => (
               <FadeUp key={q.title} delay={i * 0.04}>
-                <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 hover:border-orange-200 dark:hover:border-orange-800 transition-colors cursor-pointer">
+                <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 hover:border-blue-200 dark:hover:border-blue-800 transition-colors cursor-pointer">
                   <div>
                     <p className="font-semibold text-sm text-gray-900 dark:text-white">
                       {q.title}
@@ -213,7 +213,7 @@ export default function CommunityPage() {
                       {q.author} • {q.time}
                     </p>
                   </div>
-                  <span className="text-xs font-semibold text-[#F97316] bg-orange-50 dark:bg-orange-900/20 px-3 py-1 rounded-full shrink-0 self-start sm:self-center">
+                  <span className="text-xs font-semibold text-[#2563EB] bg-blue-50 dark:bg-blue-900/20 px-3 py-1 rounded-full shrink-0 self-start sm:self-center">
                     {q.replies} replies
                   </span>
                 </div>
@@ -311,12 +311,12 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* 4. Scholarships */}
+      {/* 4. Scholarships
       <section className="py-12 bg-gray-50 dark:bg-gray-900">
         <div className="container-pg">
           <FadeUp className="mb-8">
             <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-              <GraduationCap className="w-6 h-6 text-[#F97316]" />
+              <GraduationCap className="w-6 h-6 text-[#2563EB]" />
               Scholarships
             </h2>
           </FadeUp>
@@ -325,14 +325,14 @@ export default function CommunityPage() {
             {SCHOLARSHIPS.map((s, i) => (
               <FadeUp key={s.title} delay={i * 0.05}>
                 <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 h-full flex flex-col">
-                  <p className="text-2xl font-extrabold text-[#F97316]">{s.amount}</p>
+                  <p className="text-2xl font-extrabold text-[#2563EB]">{s.amount}</p>
                   <h3 className="mt-2 font-bold text-gray-900 dark:text-white">{s.title}</h3>
                   <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 flex-1">
                     Eligibility: {s.eligibility}
                   </p>
                   <button
                     type="button"
-                    className="mt-5 w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold py-2.5 text-sm"
+                    className="mt-5 w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-2.5 text-sm"
                   >
                     Apply
                   </button>
@@ -342,13 +342,14 @@ export default function CommunityPage() {
           </div>
         </div>
       </section>
+      */}
 
       {/* 5. Recognition Wall */}
       <section className="py-12 bg-white dark:bg-gray-950">
         <div className="container-pg">
           <FadeUp className="mb-8">
             <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-              <Users className="w-6 h-6 text-[#F97316]" />
+              <Users className="w-6 h-6 text-[#2563EB]" />
               Recognition Wall
             </h2>
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -360,7 +361,7 @@ export default function CommunityPage() {
             {RECOGNITION_WALL.map((p, i) => (
               <FadeUp key={p.name} delay={i * 0.04}>
                 <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-4 text-center">
-                  <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-bold text-sm">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-sm">
                     {p.initials}
                   </div>
                   <p className="mt-3 text-sm font-bold text-gray-900 dark:text-white truncate">
@@ -409,7 +410,7 @@ export default function CommunityPage() {
           <FadeUp className="mt-10 text-center">
             <Link
               href="/auth/register"
-              className="inline-flex rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold px-6 py-3"
+              className="inline-flex rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-6 py-3"
             >
               Join Plumber Guru — Register
             </Link>

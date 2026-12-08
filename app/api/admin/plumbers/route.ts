@@ -48,6 +48,14 @@ export async function GET(req: NextRequest) {
       { name: { $regex: search, $options: "i" } },
       { phone: { $regex: search, $options: "i" } },
       { city: { $regex: search, $options: "i" } },
+      { state: { $regex: search, $options: "i" } },
+      { district: { $regex: search, $options: "i" } },
+      { pan: { $regex: search, $options: "i" } },
+      { aadhar: { $regex: search, $options: "i" } },
+      { referredCode: { $regex: search, $options: "i" } },
+      { referredName: { $regex: search, $options: "i" } },
+      { approvedBy: { $regex: search, $options: "i" } },
+      { importedSrNo: { $regex: search, $options: "i" } },
     ];
     filter.$and = [
       ...(Array.isArray(filter.$and) ? filter.$and : []),
@@ -129,7 +137,15 @@ export async function PATCH(req: NextRequest) {
     if (body.action === "verify") {
       await users.updateMany(
         { _id: { $in: objectIds }, role: "plumber" },
-        { $set: { verified: true, verifiedAt: now, updatedAt: now } }
+        {
+          $set: {
+            verified: true,
+            verifiedAt: now,
+            updatedAt: now,
+            kycStatus: "approved",
+            kycUpdatedAt: now,
+          },
+        }
       );
     } else if (body.action === "suspend") {
       await users.updateMany(

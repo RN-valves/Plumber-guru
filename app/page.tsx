@@ -7,6 +7,7 @@ import {
   Wrench,
   Briefcase,
   GraduationCap,
+  Award,
   Phone,
   MapPin,
   Shield,
@@ -78,9 +79,15 @@ const PROBLEMS = [
 const FEATURES = [
   {
     icon: GraduationCap,
-    title: "Training & Certification",
+    title: "Training",
     desc: "Industry-recognised courses to upgrade your skills.",
     href: "/training",
+  },
+  {
+    icon: Award,
+    title: "Certification",
+    desc: "Earn official certificates to prove your expertise.",
+    href: "/certification",
   },
   {
     icon: Briefcase,
@@ -192,21 +199,36 @@ export default function HomePage() {
     <div className="overflow-x-hidden">
       {/* ── 1. HERO ───────────────────────────────────────────────────── */}
       <section className="relative min-h-[92vh] flex flex-col justify-center bg-gray-950 overflow-hidden">
-        {/* Decorative pipe SVG pattern */}
-        <div className="absolute inset-0 opacity-[0.06] pointer-events-none select-none" aria-hidden="true">
-          <svg width="100%" height="100%">
-            <defs>
-              <pattern id="pipes" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-                <rect x="30" y="0" width="8" height="80" rx="4" fill="white" />
-                <rect x="0" y="30" width="80" height="8" rx="4" fill="white" />
-                <circle cx="34" cy="34" r="6" fill="none" stroke="white" strokeWidth="3" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#pipes)" />
-          </svg>
-        </div>
-        {/* Orange gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-600/30 via-transparent to-orange-900/20 pointer-events-none" aria-hidden="true" />
+        {/* 
+          Responsive background images:
+          - Mobile (default):  portrait  3:4  — plumberguru3ratio4 image.png
+          - Tablet  (sm+):     square    1:1  — plumberguru1ratio1.png
+          - Desktop (lg+):     landscape 16:9 — plumberguru.png
+          Each image is absolutely positioned and shown/hidden via Tailwind breakpoints.
+        */}
+        {/* Mobile bg — portrait 3:4 */}
+        <div
+          className="absolute inset-0 block sm:hidden bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/plumberguru3ratio4 image.png')" }}
+          aria-hidden="true"
+        />
+        {/* Tablet bg — square 1:1 */}
+        <div
+          className="absolute inset-0 hidden sm:block lg:hidden bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/plumberguru1ratio1.png')" }}
+          aria-hidden="true"
+        />
+        {/* Desktop bg — landscape 16:9 */}
+        <div
+          className="absolute inset-0 hidden lg:block bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/plumberguru.png')" }}
+          aria-hidden="true"
+        />
+
+        {/* Light overlay for text readability without dulling the image */}
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-950/40 via-gray-950/10 to-gray-950/60 pointer-events-none" aria-hidden="true" />
+        {/* Blue accent overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/15 via-transparent to-blue-900/25 pointer-events-none" aria-hidden="true" />
 
         <div className="container-pg relative z-10 py-24 text-center">
           <motion.div
@@ -214,12 +236,12 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-orange-500/20 text-orange-300 border border-orange-500/30 tracking-wider uppercase">
+            <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 tracking-wider uppercase">
               India&apos;s #1 Plumber Platform
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
               India ke Plumbers ka{" "}
-              <span className="text-[#F97316]">Apna Platform</span>
+              <span className="text-blue-400">Apna Platform</span>
             </h1>
             <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
               Training, Jobs, Tools aur Support — sab ek jagah
@@ -227,13 +249,13 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/auth/register"
-                className="px-8 py-4 rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold text-base transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:-translate-y-0.5 active:translate-y-0"
+                className="px-8 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-base transition-all shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-0.5 active:translate-y-0"
               >
                 Register as Plumber
               </Link>
               <Link
                 href="/find-plumber"
-                className="px-8 py-4 rounded-xl border-2 border-white/40 hover:border-[#F97316] text-white hover:text-[#F97316] font-semibold text-base transition-all hover:-translate-y-0.5 active:translate-y-0"
+                className="px-8 py-4 rounded-xl border-2 border-white/40 hover:border-blue-400 text-white hover:text-blue-300 font-semibold text-base transition-all hover:-translate-y-0.5 active:translate-y-0"
               >
                 Find Plumber Near Me
               </Link>
@@ -246,13 +268,13 @@ export default function HomePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
-          className="relative z-10 border-t border-white/10 bg-black/30 backdrop-blur-sm"
+          className="relative z-10 border-t border-white/10 bg-black/40 backdrop-blur-sm"
         >
           <div className="container-pg py-5">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
               {STATS.map(({ icon: Icon, value, label }) => (
                 <div key={label} className="flex flex-col items-center gap-1">
-                  <Icon className="w-5 h-5 text-[#F97316] mb-1" />
+                  <Icon className="w-5 h-5 text-blue-400 mb-1" />
                   <span className="text-2xl font-extrabold text-white">{value}</span>
                   <span className="text-xs text-gray-400 uppercase tracking-wider">{label}</span>
                 </div>
@@ -268,7 +290,7 @@ export default function HomePage() {
           <FadeUp className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
               Plumbers ki Problems —{" "}
-              <span className="text-[#F97316]">Hum Samajhte Hain</span>
+              <span className="text-[#2563EB]">Hum Samajhte Hain</span>
             </h2>
             <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
               We built Plumber Guru because we heard these struggles, every day.
@@ -300,7 +322,7 @@ export default function HomePage() {
         <div className="container-pg">
           <FadeUp className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
-              Plumber Guru <span className="text-[#F97316]">kya deta hai?</span>
+              Plumber Guru <span className="text-[#2563EB]">kya deta hai?</span>
             </h2>
             <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
               Everything a plumber needs to grow — in one platform.
@@ -312,10 +334,10 @@ export default function HomePage() {
               <FadeUp key={f.title} delay={i * 0.08}>
                 <Link
                   href={f.href}
-                  className="group block bg-white dark:bg-gray-800 rounded-2xl p-7 border border-gray-100 dark:border-gray-700 shadow-sm hover:border-[#F97316] hover:shadow-lg transition-all duration-200 h-full"
+                  className="group block bg-white dark:bg-gray-800 rounded-2xl p-7 border border-gray-100 dark:border-gray-700 shadow-sm hover:border-[#2563EB] hover:shadow-lg transition-all duration-200 h-full"
                 >
-                  <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/20 mb-4 group-hover:bg-orange-100 dark:group-hover:bg-orange-900/40 transition-colors">
-                    <f.icon className="w-6 h-6 text-[#F97316]" />
+                  <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 mb-4 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/40 transition-colors">
+                    <f.icon className="w-6 h-6 text-[#2563EB]" />
                   </span>
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
                     {f.title}
@@ -323,7 +345,7 @@ export default function HomePage() {
                   <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                     {f.desc}
                   </p>
-                  <span className="mt-4 inline-flex items-center text-xs font-medium text-[#F97316] gap-1 group-hover:gap-2 transition-all">
+                  <span className="mt-4 inline-flex items-center text-xs font-medium text-[#2563EB] gap-1 group-hover:gap-2 transition-all">
                     Learn more <ChevronRight className="w-3.5 h-3.5" />
                   </span>
                 </Link>
@@ -348,13 +370,13 @@ export default function HomePage() {
           <div className="relative flex flex-col lg:flex-row gap-8 lg:gap-0 items-start justify-center max-w-4xl mx-auto">
             {/* Dashed connector line — desktop only */}
             <div
-              className="hidden lg:block absolute top-10 left-[calc(16.7%+2rem)] right-[calc(16.7%+2rem)] border-t-2 border-dashed border-orange-300 dark:border-orange-800"
+              className="hidden lg:block absolute top-10 left-[calc(16.7%+2rem)] right-[calc(16.7%+2rem)] border-t-2 border-dashed border-blue-300 dark:border-blue-800"
               aria-hidden="true"
             />
 
             {STEPS.map((step, i) => (
               <FadeUp key={step.number} delay={i * 0.15} className="flex-1 flex flex-col items-center text-center px-6">
-                <span className="relative z-10 flex items-center justify-center w-20 h-20 rounded-full bg-[#F97316] text-white font-extrabold text-2xl shadow-lg shadow-orange-300/40 mb-5">
+                <span className="relative z-10 flex items-center justify-center w-20 h-20 rounded-full bg-[#2563EB] text-white font-extrabold text-2xl shadow-lg shadow-blue-300/40 mb-5">
                   {step.number}
                 </span>
                 <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-2">
@@ -370,7 +392,7 @@ export default function HomePage() {
           <FadeUp delay={0.4} className="text-center mt-12">
             <Link
               href="/auth/register"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold rounded-xl transition-all shadow-md shadow-orange-300/30 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold rounded-xl transition-all shadow-md shadow-blue-300/30 hover:-translate-y-0.5"
             >
               Get Started Free <ChevronRight className="w-4 h-4" />
             </Link>
@@ -383,7 +405,7 @@ export default function HomePage() {
         <div className="container-pg">
           <FadeUp className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">
-              Plumbers Ki <span className="text-[#F97316]">Kahaniyan</span>
+              Plumbers Ki <span className="text-[#2563EB]">Kahaniyan</span>
             </h2>
             <p className="text-gray-500 dark:text-gray-400">
               Real stories from real plumbers across India.
@@ -395,7 +417,7 @@ export default function HomePage() {
               <FadeUp key={t.name} delay={i * 0.1}>
                 <div className="bg-white dark:bg-gray-800 rounded-2xl p-7 border border-gray-100 dark:border-gray-700 shadow-sm h-full flex flex-col gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-bold text-sm shrink-0">
                       {t.initials}
                     </div>
                     <div>
@@ -432,12 +454,12 @@ export default function HomePage() {
         <div className="container-pg">
           <FadeUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-semibold mb-3">
-                <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-semibold mb-3">
+                <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
                 NEW EPISODES
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                Plumber Guru <span className="text-[#F97316]">Podcast</span>
+                Plumber Guru <span className="text-blue-400">Podcast</span>
               </h2>
               <p className="text-gray-400 mt-1 text-sm">
                 Plumbing ki duniya ki asli baatein — Hindi mein
@@ -467,9 +489,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {EPISODES.map((ep, i) => (
               <FadeUp key={ep.title} delay={i * 0.1}>
-                <div className="group bg-gray-800/60 hover:bg-gray-800 rounded-2xl p-6 border border-gray-700 hover:border-orange-500/40 transition-all cursor-pointer flex flex-col gap-4">
+                <div className="group bg-gray-800/60 hover:bg-gray-800 rounded-2xl p-6 border border-gray-700 hover:border-blue-500/40 transition-all cursor-pointer flex flex-col gap-4">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-xs font-semibold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full">
+                    <span className="text-xs font-semibold text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-full">
                       {ep.ep}
                     </span>
                     <span className="text-xs text-gray-500">{ep.duration}</span>
@@ -477,8 +499,8 @@ export default function HomePage() {
                   <p className="text-sm font-medium text-white leading-snug flex-1">
                     {ep.title}
                   </p>
-                  <button className="flex items-center gap-2 text-xs font-medium text-[#F97316] group-hover:gap-3 transition-all">
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#F97316]/10 group-hover:bg-[#F97316]/20 transition-colors">
+                  <button className="flex items-center gap-2 text-xs font-medium text-blue-400 group-hover:gap-3 transition-all">
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
                       <Play className="w-3.5 h-3.5" />
                     </span>
                     Play Episode
@@ -491,12 +513,12 @@ export default function HomePage() {
       </section>
 
       {/* ── 7. LANGUAGE BANNER ────────────────────────────────────────── */}
-      <section className="py-16 bg-orange-50 dark:bg-gray-900">
+      <section className="py-16 bg-blue-50 dark:bg-gray-900">
         <div className="container-pg text-center">
           <FadeUp>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
               Available in{" "}
-              <span className="text-[#F97316]">6 Languages</span>
+              <span className="text-[#2563EB]">6 Languages</span>
             </h2>
             <p className="text-gray-500 dark:text-gray-400 mb-8 text-sm">
               Choose your preferred language and get the full experience.
@@ -505,7 +527,7 @@ export default function HomePage() {
               {LANGUAGES.map((lang) => (
                 <button
                   key={lang.code}
-                  className="px-6 py-3 rounded-xl border-2 border-orange-200 dark:border-orange-800 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 font-semibold text-base hover:border-[#F97316] hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-[#F97316] transition-all shadow-sm hover:shadow-md"
+                  className="px-6 py-3 rounded-xl border-2 border-blue-200 dark:border-blue-800 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 font-semibold text-base hover:border-[#2563EB] hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-[#2563EB] transition-all shadow-sm hover:shadow-md"
                 >
                   {lang.label}
                 </button>
@@ -516,7 +538,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 8. FINAL CTA BANNER ───────────────────────────────────────── */}
-      <section className="relative py-20 overflow-hidden bg-[#F97316]">
+      <section className="relative py-20 overflow-hidden bg-[#2563EB]">
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           aria-hidden="true"
@@ -547,7 +569,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/auth/register"
-                className="px-10 py-4 rounded-xl bg-white text-[#F97316] font-bold text-base hover:bg-orange-50 transition-all shadow-xl shadow-orange-900/30 hover:-translate-y-0.5"
+                className="px-10 py-4 rounded-xl bg-white text-[#2563EB] font-bold text-base hover:bg-blue-50 transition-all shadow-xl shadow-blue-900/30 hover:-translate-y-0.5"
               >
                 Register as Plumber — Free
               </Link>

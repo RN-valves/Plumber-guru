@@ -96,7 +96,7 @@ export default function PodcastEpisodesPage() {
             : new Date().toLocaleDateString("en-IN"),
       status: mode === "draft" ? "draft" : "published",
       featured: false,
-      coverColor: "#f97316",
+      coverColor: "#2563EB",
       language,
     };
     setEpisodes((prev) => [ep, ...prev]);

@@ -38,7 +38,7 @@ export function ModernStatCard({
   value,
   icon: Icon,
   trend,
-  accent = "orange",
+  accent = "blue",
   className,
 }: ModernStatCardProps) {
   const a = ACCENT[accent];
@@ -50,7 +50,7 @@ export function ModernStatCard({
         className
       )}
     >
-      <div className="absolute -right-6 -top-6 size-24 rounded-full bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+      <div className="absolute -right-6 -top-6 size-24 rounded-full bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">

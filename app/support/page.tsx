@@ -192,7 +192,7 @@ export default function SupportPage() {
                     </p>
                     <button
                       type="button"
-                      className="mt-5 w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold py-2.5 text-sm transition-colors"
+                      className="mt-5 w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-2.5 text-sm transition-colors"
                     >
                       Get Help
                     </button>
@@ -299,7 +299,7 @@ export default function SupportPage() {
               <FadeUp key={v.title} delay={i * 0.05}>
                 <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                   <div className="aspect-video bg-gray-200 dark:bg-gray-800 flex items-center justify-center relative">
-                    <Play className="w-10 h-10 text-[#F97316]" />
+                    <Play className="w-10 h-10 text-[#2563EB]" />
                     <span className="absolute top-3 left-3 text-xs font-semibold px-2 py-1 rounded-full bg-black/60 text-white">
                       {v.topic}
                     </span>
@@ -318,7 +318,7 @@ export default function SupportPage() {
           <FadeUp className="mt-6 text-center">
             <Link
               href="/training"
-              className="text-sm font-semibold text-[#F97316] hover:underline"
+              className="text-sm font-semibold text-[#2563EB] hover:underline"
             >
               Aur videos dekhein → Training page
             </Link>
@@ -362,7 +362,7 @@ export default function SupportPage() {
                       rows={4}
                       required
                       placeholder="Problem detail mein likho..."
-                      className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-orange-300"
+                      className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-300"
                     />
                   </div>
 
@@ -393,7 +393,7 @@ export default function SupportPage() {
                           onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
                           required
                           placeholder="e.g. Delhi"
-                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300"
+                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
                         />
                       </div>
                     </div>
@@ -409,7 +409,7 @@ export default function SupportPage() {
                           onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
                           required
                           placeholder="Apna number daalo"
-                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300"
+                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
                         />
                       </div>
                     </div>
@@ -417,7 +417,7 @@ export default function SupportPage() {
 
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold py-3 flex items-center justify-center gap-2 transition-colors"
+                    className="w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-3 flex items-center justify-center gap-2 transition-colors"
                   >
                     <Send className="w-4 h-4" />
                     Question bhejo

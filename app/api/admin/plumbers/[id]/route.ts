@@ -74,6 +74,22 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
+  function normalizeKycStatus(value: unknown):
+    | "pending"
+    | "approved"
+    | "reject"
+    | "suspect"
+    | null {
+    if (typeof value !== "string") return null;
+    const v = value.trim().toLowerCase();
+    if (!v) return null;
+    if (v === "pending") return "pending";
+    if (v === "approved" || v === "verified" || v === "verify") return "approved";
+    if (v === "reject" || v === "rejected") return "reject";
+    if (v === "suspect") return "suspect";
+    return null;
+  }
+
   const allowed = [
     "verified",
     "status",
@@ -84,6 +100,7 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
     "phone",
     "skills",
     "rating",
+    "kycStatus",
   ];
   const updates: Record<string, unknown> = { updatedAt: new Date() };
 
@@ -91,9 +108,31 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
     if (key in body) updates[key] = body[key];
   }
 
-  if (body.verified === true) {
-    updates.verifiedAt = new Date();
+  // If KYC status is updated, keep `verified` in sync for compatibility with existing UI/filters.
+  if ("kycStatus" in body) {
+    const mapped = normalizeKycStatus(body.kycStatus);
+    if (!mapped) {
+      return NextResponse.json(
+        {
+          error:
+            "Invalid kycStatus. Use one of: Pending, Approved, Reject, Suspect.",
+        },
+        { status: 400 }
+      );
+    }
+
+    updates.kycStatus = mapped;
+    updates.kycUpdatedAt = new Date();
+
+    if (mapped === "approved") {
+      updates.verified = true;
+      updates.verifiedAt = new Date();
+    } else {
+      updates.verified = false;
+    }
   }
+
+  if (updates.verified === true) updates.verifiedAt = new Date();
 
   if (Object.keys(updates).length <= 1) {
     return NextResponse.json({ error: "No valid fields to update" }, { status: 400 });

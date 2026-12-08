@@ -97,7 +97,7 @@ export default function TrainingVideosPage() {
       level,
       views: 0,
       status,
-      thumbnailColor: "#f97316",
+      thumbnailColor: "#2563EB",
       youtubeUrl: youtubeUrl || undefined,
     };
     setVideos((prev) => [newVideo, ...prev]);

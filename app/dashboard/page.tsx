@@ -105,7 +105,7 @@ export default async function DashboardPage({
   return (
     <div className="relative min-h-[calc(100vh-8rem)] bg-[#f8fafc] py-10 dark:bg-gray-950">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(249,115,22,0.08),_transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.08),_transparent_55%)]"
         aria-hidden
       />
       <div className="container-pg relative">

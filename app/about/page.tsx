@@ -12,6 +12,7 @@ import {
   Globe,
   Headphones,
   Mail,
+  GraduationCap,
   MapPin,
   Newspaper,
   Phone,
@@ -126,9 +127,9 @@ export default function AboutPage() {
   );
 
   return (
-    <div className="bg-white dark:bg-gray-950">
+      <div className="bg-white dark:bg-gray-950">
       {/* 1) Mission statement banner */}
-      <section className="relative overflow-hidden bg-[#F97316]">
+      <section className="relative overflow-hidden bg-[#2563EB]">
         <div className="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
           <svg width="100%" height="100%">
             <defs>
@@ -200,10 +201,10 @@ export default function AboutPage() {
                       </p>
                     </div>
                     <div className="hidden sm:flex items-center justify-center pt-6">
-                      <ArrowRight className="w-5 h-5 text-[#F97316]" />
+                      <ArrowRight className="w-5 h-5 text-[#2563EB]" />
                     </div>
-                    <div className="rounded-2xl border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-900/15 p-4">
-                      <p className="text-xs font-semibold text-orange-800 dark:text-orange-200">
+                    <div className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/15 p-4">
+                      <p className="text-xs font-semibold text-blue-800 dark:text-blue-200">
                         After
                       </p>
                       <p className="mt-2 text-sm text-gray-700 dark:text-gray-200">
@@ -235,11 +236,11 @@ export default function AboutPage() {
               <FadeUp key={t.year} delay={i * 0.06}>
                 <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-orange-200 bg-orange-50 text-orange-800 dark:border-orange-800 dark:bg-orange-900/15 dark:text-orange-200">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-800 dark:bg-blue-900/15 dark:text-blue-200">
                       <Calendar className="w-4 h-4" />
                       {t.year}
                     </span>
-                    <Globe className="w-5 h-5 text-[#F97316]" />
+                    <Globe className="w-5 h-5 text-[#2563EB]" />
                   </div>
                   <h3 className="mt-4 font-extrabold text-gray-900 dark:text-white">
                     {t.title}
@@ -270,7 +271,7 @@ export default function AboutPage() {
             {TEAM.map((m, i) => (
               <FadeUp key={m.name} delay={i * 0.06}>
                 <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-6">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-extrabold">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-extrabold">
                     {m.initials}
                   </div>
                   <p className="mt-4 font-extrabold text-gray-900 dark:text-white">
@@ -332,7 +333,7 @@ export default function AboutPage() {
               return (
                 <FadeUp key={s.label} delay={i * 0.06}>
                   <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-6">
-                    <Icon className="w-5 h-5 text-[#F97316]" />
+                    <Icon className="w-5 h-5 text-[#2563EB]" />
                     <p className="mt-3 text-3xl font-extrabold text-gray-900 dark:text-white">
                       <AnimatedNumber value={s.value} suffix={s.suffix} />
                     </p>
@@ -364,17 +365,17 @@ export default function AboutPage() {
               <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-7 shadow-sm">
                 <div className="space-y-3 text-sm text-gray-700 dark:text-gray-200">
                   <p className="flex items-start gap-2">
-                    <MapPin className="w-5 h-5 text-[#F97316] mt-0.5" />
+                    <MapPin className="w-5 h-5 text-[#2563EB] mt-0.5" />
                     <span>
                       Plumber Guru (HQ) — Address placeholder, India
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <Mail className="w-5 h-5 text-[#F97316] mt-0.5" />
+                    <Mail className="w-5 h-5 text-[#2563EB] mt-0.5" />
                     <span>support@plumber-guru.com</span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <Phone className="w-5 h-5 text-[#F97316] mt-0.5" />
+                    <Phone className="w-5 h-5 text-[#2563EB] mt-0.5" />
                     <span>+91 99999 99999</span>
                   </p>
                 </div>
@@ -382,7 +383,7 @@ export default function AboutPage() {
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
                   <Link
                     href="/support"
-                    className="inline-flex items-center justify-center rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold px-6 py-3 transition-colors"
+                    className="inline-flex items-center justify-center rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-6 py-3 transition-colors"
                   >
                     Contact Support
                   </Link>
@@ -390,7 +391,7 @@ export default function AboutPage() {
                     href="https://instagram.com/plumberguru"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] font-semibold px-6 py-3 transition-colors"
+                    className="inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] font-semibold px-6 py-3 transition-colors"
                   >
                     Social links
                   </a>
@@ -405,7 +406,8 @@ export default function AboutPage() {
                 </p>
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
-                    { href: "/training", label: "Training & Certification", icon: BadgeCheck },
+                    { href: "/training", label: "Training", icon: GraduationCap },
+                    { href: "/certification", label: "Certification", icon: BadgeCheck },
                     { href: "/jobs", label: "Jobs Marketplace", icon: Users },
                     { href: "/tools", label: "Digital Tools", icon: Wrench },
                     { href: "/brands", label: "Brand Partnerships", icon: Building2 },
@@ -417,10 +419,10 @@ export default function AboutPage() {
                       <Link
                         key={l.href}
                         href={l.href}
-                        className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 px-4 py-3 flex items-center justify-between gap-3 hover:border-orange-300 transition-colors"
+                        className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 px-4 py-3 flex items-center justify-between gap-3 hover:border-blue-300 transition-colors"
                       >
                         <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-800 dark:text-gray-100">
-                          <Icon className="w-4 h-4 text-[#F97316]" />
+                          <Icon className="w-4 h-4 text-[#2563EB]" />
                           {l.label}
                         </span>
                         <ArrowRight className="w-4 h-4 text-gray-400" />

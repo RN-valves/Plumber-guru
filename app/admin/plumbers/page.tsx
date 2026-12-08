@@ -9,8 +9,10 @@ import {
   MoreHorizontal,
   Plus,
   Search,
+  Upload,
   Users,
 } from "lucide-react";
+import useSWR from "swr";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -41,15 +43,34 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
-import {
-  CITIES,
-  SKILL_OPTIONS,
-  MOCK_PLUMBERS_LIST,
-  PLUMBER_TOTAL_COUNT,
-  type PlumberListItem,
-} from "@/lib/admin-plumbers-mock";
+import type {
+  PlumberFiltersResponse,
+  PlumberListItem,
+  PlumbersListResponse,
+} from "@/types/admin-api";
 
 const PAGE_SIZE = 20;
+
+const fetcher = (url: string) =>
+  fetch(url, { credentials: "include" }).then(async (r) => {
+    if (!r.ok) throw new Error(await r.text().catch(() => "Request failed"));
+    return (await r.json()) as PlumbersListResponse;
+  });
+
+const filtersFetcher = (url: string) =>
+  fetch(url, { credentials: "include" }).then(async (r) => {
+    if (!r.ok) throw new Error(await r.text().catch(() => "Request failed"));
+    return (await r.json()) as PlumberFiltersResponse;
+  });
+
+function cell(value?: string) {
+  return value?.trim() ? value : "—";
+}
+
+function formatFileSize(bytes: number) {
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 function initials(name: string) {
   return name
@@ -70,40 +91,38 @@ export default function AllPlumbersPage() {
   const [joinedTo, setJoinedTo] = useState("");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [statusMap, setStatusMap] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(
-      MOCK_PLUMBERS_LIST.map((p) => [p.id, p.status === "active"])
-    )
+  const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [sheetStatus, setSheetStatus] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [statusMap, setStatusMap] = useState<Record<string, boolean>>({});
+
+  const apiUrl = useMemo(() => {
+    const sp = new URLSearchParams();
+    sp.set("page", String(page));
+    sp.set("limit", String(PAGE_SIZE));
+    if (search.trim()) sp.set("search", search.trim());
+    if (city && city !== "All cities") sp.set("city", city);
+    if (verified && verified !== "all") sp.set("verified", verified);
+    if (available && available !== "all") sp.set("available", available);
+    if (skill && skill !== "All skills") sp.set("skill", skill);
+    if (joinedFrom) sp.set("joinedFrom", joinedFrom);
+    if (joinedTo) sp.set("joinedTo", joinedTo);
+    return `/api/admin/plumbers?${sp.toString()}`;
+  }, [page, search, city, verified, available, skill, joinedFrom, joinedTo]);
+
+  const { data, error, isLoading, mutate } = useSWR(apiUrl, fetcher);
+  const { data: filters } = useSWR("/api/admin/plumbers/filters", filtersFetcher);
+  const cityOptions = useMemo(
+    () => ["All cities", ...(filters?.cities ?? [])],
+    [filters?.cities]
   );
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return MOCK_PLUMBERS_LIST.filter((p) => {
-      if (q) {
-        const hay = `${p.name} ${p.phone} ${p.city}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      if (city !== "All cities" && p.city !== city) return false;
-      if (verified === "verified" && p.verified !== "verified") return false;
-      if (verified === "pending" && p.verified !== "pending") return false;
-      if (available !== "all" && p.available !== available) return false;
-      if (
-        skill !== "All skills" &&
-        !p.skills.some((s) => s.toLowerCase().includes(skill.toLowerCase()))
-      )
-        return false;
-      if (joinedFrom || joinedTo) {
-        const [d, m, y] = p.joinedDate.split("/").map(Number);
-        const joined = new Date(y, m - 1, d);
-        if (joinedFrom && joined < new Date(joinedFrom)) return false;
-        if (joinedTo && joined > new Date(joinedTo)) return false;
-      }
-      return true;
-    });
-  }, [search, city, verified, available, skill, joinedFrom, joinedTo]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const skillOptions = useMemo(
+    () => ["All skills", ...(filters?.skills ?? [])],
+    [filters?.skills]
+  );
+  const pageItems = data?.plumbers ?? [];
+  const totalPages = data?.totalPages ?? 1;
   const allPageSelected =
     pageItems.length > 0 && pageItems.every((p) => selected.has(p.id));
 
@@ -139,26 +158,140 @@ export default function AllPlumbersPage() {
     return pages;
   }, [page, totalPages]);
 
+  async function handleDownloadKycCsv() {
+    setDownloading(true);
+    setSheetStatus(null);
+    try {
+      const res = await fetch("/api/admin/plumbers/kyc-export", {
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => "");
+        setSheetStatus(msg || "Failed to download KYC sheet.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "plumbers-kyc.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+      setSheetStatus("KYC sheet downloaded. Edit and upload to update statuses.");
+    } catch {
+      setSheetStatus("Failed to download KYC sheet.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  async function handleUploadKycCsv() {
+    if (!uploadFile) {
+      setSheetStatus("Select an Excel (.xlsx) or CSV file first.");
+      return;
+    }
+    setUploading(true);
+    const isLarge = uploadFile.size > 2 * 1024 * 1024;
+    setSheetStatus(
+      isLarge
+        ? `Uploading ${uploadFile.name} (${formatFileSize(uploadFile.size)}). Large imports can take several minutes — please keep this tab open.`
+        : `Uploading ${uploadFile.name}...`
+    );
+    try {
+      const formData = new FormData();
+      formData.append("file", uploadFile);
+      const res = await fetch("/api/admin/plumbers/kyc-import", {
+        method: "POST",
+        body: formData,
+        credentials: "include",
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok) {
+        const rowHint =
+          Array.isArray(json?.rowErrors) && json.rowErrors.length > 0
+            ? ` First issues: ${json.rowErrors
+                .slice(0, 3)
+                .map((e: { row: number; error: string }) => `row ${e.row} (${e.error})`)
+                .join("; ")}.`
+            : "";
+        setSheetStatus((json?.error || "Upload failed.") + rowHint);
+        return;
+      }
+      const imported = json?.imported ?? json?.updated ?? 0;
+      const upserted = json?.upserted ?? 0;
+      const updated = json?.updated ?? 0;
+      const totalRows = json?.totalRows ?? 0;
+      const processedRows = json?.processedRows ?? imported;
+      const duplicateRows = json?.duplicateRowsSkipped ?? 0;
+      const failed = json?.failedRows ?? 0;
+      const rowHint =
+        Array.isArray(json?.rowErrors) && json.rowErrors.length > 0
+          ? ` Issues: ${json.rowErrors
+              .slice(0, 3)
+              .map((e: { row: number; error: string }) => `row ${e.row} (${e.error})`)
+              .join("; ")}.`
+          : "";
+      setSheetStatus(
+        `Imported ${imported} plumber(s) from ${totalRows.toLocaleString("en-IN")} row(s) (${upserted.toLocaleString("en-IN")} new, ${updated.toLocaleString("en-IN")} updated, ${processedRows.toLocaleString("en-IN")} unique phones${
+          duplicateRows ? `, ${duplicateRows.toLocaleString("en-IN")} duplicate rows skipped` : ""
+        })${failed ? ` — ${failed.toLocaleString("en-IN")} row(s) skipped` : ""}.${rowHint}`
+      );
+      setUploadFile(null);
+      await mutate();
+    } catch {
+      setSheetStatus("Upload failed. For very large files, wait a few minutes and try again.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground">All Plumbers</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {PLUMBER_TOTAL_COUNT.toLocaleString("en-IN")} Plumbers
+            {(data?.totalCount ?? 0).toLocaleString("en-IN")} Plumbers
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" className="gap-2">
+          <Button
+            variant="outline"
+            className="gap-2"
+            onClick={() => void handleDownloadKycCsv()}
+            disabled={downloading}
+          >
             <Download className="size-4" />
-            Export CSV
+            Download KYC CSV
           </Button>
+          <div className="flex items-center gap-2">
+            <Input
+              type="file"
+              accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+              className="max-w-[200px] text-xs"
+              onChange={(e) => {
+                const f = e.target.files?.[0] ?? null;
+                setUploadFile(f);
+              }}
+            />
+            <Button
+              className="gap-2"
+              onClick={() => void handleUploadKycCsv()}
+              disabled={uploading || !uploadFile}
+            >
+              <Upload className="size-4" />
+              {uploading ? "Importing…" : "Upload Excel"}
+            </Button>
+          </div>
           <Button className="gap-2">
             <Plus className="size-4" />
             Add Plumber Manually
           </Button>
         </div>
       </div>
+      {sheetStatus && (
+        <p className="text-xs text-muted-foreground -mt-2">{sheetStatus}</p>
+      )}
 
       <Card>
         <CardHeader className="pb-3">
@@ -168,7 +301,7 @@ export default function AllPlumbersPage() {
           <div className="relative max-w-md">
             <Search className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search by name, phone, city…"
+              placeholder="Search by name, phone, city, PAN, referral…"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -185,7 +318,7 @@ export default function AllPlumbersPage() {
                 setCity(v);
                 setPage(1);
               }}
-              options={CITIES}
+              options={cityOptions}
             />
             <FilterSelect
               label="Verified"
@@ -221,7 +354,7 @@ export default function AllPlumbersPage() {
                 setSkill(v);
                 setPage(1);
               }}
-              options={SKILL_OPTIONS}
+              options={skillOptions}
             />
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">Joined from</Label>
@@ -273,30 +406,65 @@ export default function AllPlumbersPage() {
 
       <Card>
         <CardContent className="p-0">
-          {filtered.length === 0 ? (
+          {isLoading ? (
+            <div className="px-6 py-10 text-sm text-muted-foreground">
+              Loading plumbers…
+            </div>
+          ) : error ? (
+            <div className="px-6 py-10 text-sm text-red-600">
+              Failed to load plumbers.
+            </div>
+          ) : pageItems.length === 0 ? (
             <EmptyState />
           ) : (
             <>
-              <Table>
+              <div className="overflow-x-auto">
+              <Table className="min-w-[2200px] text-xs">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-10">
+                    <TableHead className="w-10 sticky left-0 z-10 bg-card">
                       <Checkbox
                         checked={allPageSelected}
                         onCheckedChange={(c) => toggleAllPage(!!c)}
                         aria-label="Select all on page"
                       />
                     </TableHead>
-                    <TableHead>Plumber</TableHead>
+                    <TableHead className="sticky left-10 z-10 bg-card min-w-[160px]">Plumber</TableHead>
                     <TableHead>Phone</TableHead>
+                    <TableHead>Sr No</TableHead>
+                    <TableHead>Date Created</TableHead>
                     <TableHead>City</TableHead>
+                    <TableHead>State</TableHead>
+                    <TableHead>District</TableHead>
+                    <TableHead>Country</TableHead>
+                    <TableHead>Address</TableHead>
+                    <TableHead>Aadhar</TableHead>
+                    <TableHead>PAN</TableHead>
+                    <TableHead>Bank</TableHead>
+                    <TableHead>Account No</TableHead>
+                    <TableHead>Account Holder</TableHead>
+                    <TableHead>KYC Status</TableHead>
+                    <TableHead>KYC Remark</TableHead>
+                    <TableHead>KYC Verified</TableHead>
+                    <TableHead>Imported Status</TableHead>
+                    <TableHead>Site Status</TableHead>
+                    <TableHead>Referred By</TableHead>
+                    <TableHead>Referred Code</TableHead>
+                    <TableHead>Referred Name</TableHead>
+                    <TableHead>Approved By</TableHead>
+                    <TableHead>Scan Pt</TableHead>
+                    <TableHead>Welcome Pt</TableHead>
+                    <TableHead>First Approved</TableHead>
+                    <TableHead>Last Approved</TableHead>
+                    <TableHead>DOA</TableHead>
+                    <TableHead>DOB</TableHead>
                     <TableHead>Skills</TableHead>
                     <TableHead>Verified</TableHead>
                     <TableHead>Rating</TableHead>
                     <TableHead>Jobs</TableHead>
                     <TableHead>Joined</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="w-12" />
+                    <TableHead className="w-12 sticky right-0 z-10 bg-card" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -312,11 +480,12 @@ export default function AllPlumbersPage() {
                   ))}
                 </TableBody>
               </Table>
+              </div>
               <div className="flex flex-col items-center justify-between gap-3 border-t border-border px-4 py-3 sm:flex-row">
                 <p className="text-sm text-muted-foreground">
                   Showing {(page - 1) * PAGE_SIZE + 1}–
-                  {Math.min(page * PAGE_SIZE, filtered.length)} of{" "}
-                  {filtered.length} (filtered)
+                  {Math.min(page * PAGE_SIZE, data?.totalCount ?? 0)} of{" "}
+                  {(data?.totalCount ?? 0).toLocaleString("en-IN")}
                 </p>
                 <div className="flex items-center gap-1">
                   <Button
@@ -406,14 +575,14 @@ function PlumberRow({
 }) {
   return (
     <TableRow data-state={selected ? "selected" : undefined}>
-      <TableCell>
+      <TableCell className="sticky left-0 z-10 bg-card">
         <Checkbox
           checked={selected}
           onCheckedChange={(c) => onSelect(!!c)}
           aria-label={`Select ${plumber.name}`}
         />
       </TableCell>
-      <TableCell>
+      <TableCell className="sticky left-10 z-10 bg-card">
         <Link
           href={`/admin/plumbers/${plumber.id}`}
           className="flex items-center gap-2 hover:text-primary"
@@ -427,7 +596,49 @@ function PlumberRow({
         </Link>
       </TableCell>
       <TableCell className="text-muted-foreground">{plumber.phone}</TableCell>
+      <TableCell>{cell(plumber.importedSrNo)}</TableCell>
+      <TableCell>{cell(plumber.importedDateCreated)}</TableCell>
       <TableCell>{plumber.city}</TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.state)}</TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.district)}</TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.country)}</TableCell>
+      <TableCell className="max-w-[180px] truncate text-muted-foreground" title={plumber.address}>
+        {cell(plumber.address)}
+      </TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.aadhar)}</TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.pan)}</TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.bankName)}</TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.accountNo)}</TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.accountHolderName)}</TableCell>
+      <TableCell>
+        {plumber.kycStatus === "approved" ? (
+          <Badge className="bg-green-600 hover:bg-green-600">Approved</Badge>
+        ) : plumber.kycStatus === "reject" ? (
+          <Badge className="bg-red-600 hover:bg-red-600">Reject</Badge>
+        ) : plumber.kycStatus === "suspect" ? (
+          <Badge className="bg-amber-500 hover:bg-amber-500">Suspect</Badge>
+        ) : (
+          <Badge className="bg-orange-500 hover:bg-orange-500">Pending</Badge>
+        )}
+      </TableCell>
+      <TableCell className="text-muted-foreground">{cell(plumber.kycRemark)}</TableCell>
+      <TableCell className="text-muted-foreground">
+        {plumber.kycVerifiedDate
+          ? `${plumber.kycVerifiedDate}${plumber.kycVerifiedBy ? ` (${plumber.kycVerifiedBy})` : ""}`
+          : "—"}
+      </TableCell>
+      <TableCell>{cell(plumber.importedStatus)}</TableCell>
+      <TableCell>{cell(plumber.siteStatus)}</TableCell>
+      <TableCell>{cell(plumber.referredBy)}</TableCell>
+      <TableCell>{cell(plumber.referredCode)}</TableCell>
+      <TableCell>{cell(plumber.referredName)}</TableCell>
+      <TableCell>{cell(plumber.approvedBy)}</TableCell>
+      <TableCell>{cell(plumber.scanPoint)}</TableCell>
+      <TableCell>{cell(plumber.welcomePoint)}</TableCell>
+      <TableCell>{cell(plumber.firstApprovedDate)}</TableCell>
+      <TableCell>{cell(plumber.lastApprovedDate)}</TableCell>
+      <TableCell>{cell(plumber.doa)}</TableCell>
+      <TableCell>{cell(plumber.dob)}</TableCell>
       <TableCell>
         <div className="flex max-w-[160px] flex-wrap gap-1">
           {plumber.skills.map((s) => (
@@ -438,7 +649,7 @@ function PlumberRow({
         </div>
       </TableCell>
       <TableCell>
-        {plumber.verified === "verified" ? (
+        {plumber.verified ? (
           <Badge className="bg-green-600 hover:bg-green-600">Verified</Badge>
         ) : (
           <Badge className="bg-orange-500 hover:bg-orange-500">Pending</Badge>
@@ -459,7 +670,7 @@ function PlumberRow({
           </span>
         </div>
       </TableCell>
-      <TableCell>
+      <TableCell className="sticky right-0 z-10 bg-card">
         <RowActions plumberId={plumber.id} />
       </TableCell>
     </TableRow>

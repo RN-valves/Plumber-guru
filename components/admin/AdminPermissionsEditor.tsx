@@ -71,7 +71,7 @@ export function AdminPermissionsEditor({
             type="button"
             onClick={applyPreset}
             disabled={disabled}
-            className="text-xs font-semibold text-[#F97316] hover:underline disabled:opacity-50"
+            className="text-xs font-semibold text-[#2563EB] hover:underline disabled:opacity-50"
           >
             Reset to role defaults
           </button>
@@ -79,7 +79,7 @@ export function AdminPermissionsEditor({
       </div>
 
       {adminRole === "super_admin" ? (
-        <p className="rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-800 dark:border-orange-900/40 dark:bg-orange-950/30 dark:text-orange-200">
+        <p className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800 dark:border-blue-900/40 dark:bg-blue-950/30 dark:text-blue-200">
           Super admins always have full access to every admin section.
         </p>
       ) : (

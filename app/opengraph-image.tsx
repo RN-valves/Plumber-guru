@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
               width: 72,
               height: 72,
               borderRadius: 18,
-              background: "linear-gradient(135deg, #F97316 0%, #ea580c 100%)",
+              background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 36, fontWeight: 800 }}>{SITE.name}</div>
-            <div style={{ fontSize: 22, color: "#F97316", fontWeight: 600 }}>
+            <div style={{ fontSize: 22, color: "#60A5FA", fontWeight: 600 }}>
               {SITE.tagline}
             </div>
           </div>

@@ -20,7 +20,7 @@ export function DashboardHero({
       className={cn(
         "relative overflow-hidden rounded-3xl border p-6 sm:p-8",
         variant === "plumber"
-          ? "border-orange-200/50 bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600 text-white shadow-lg shadow-orange-500/20 dark:border-orange-900/30"
+          ? "border-blue-200/50 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 text-white shadow-lg shadow-blue-600/20 dark:border-blue-900/30"
           : "border-blue-200/50 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white shadow-lg shadow-slate-900/30 dark:border-slate-700"
       )}
     >

@@ -71,7 +71,7 @@ export function Sidebar({
                       className={cn(
                         "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
                         active
-                          ? "bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-md shadow-orange-500/25"
+                          ? "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-md shadow-blue-600/25"
                           : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white"
                       )}
                     >
@@ -88,7 +88,7 @@ export function Sidebar({
                             "h-5 min-w-5 px-1.5 text-[10px] font-bold",
                             active
                               ? "bg-white/25 text-white hover:bg-white/25"
-                              : "bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300"
+                              : "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
                           )}
                         >
                           {item.badge}

@@ -128,8 +128,12 @@ export default function PlumberDetailPage() {
               <div className="flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-2xl font-bold">{plumber.name}</h1>
-                  {plumber.verified === "verified" ? (
-                    <Badge className="bg-green-600">Verified</Badge>
+                  {plumber.kycStatus === "approved" ? (
+                    <Badge className="bg-green-600">Approved</Badge>
+                  ) : plumber.kycStatus === "reject" ? (
+                    <Badge className="bg-red-600">Reject</Badge>
+                  ) : plumber.kycStatus === "suspect" ? (
+                    <Badge className="bg-amber-500">Suspect</Badge>
                   ) : (
                     <Badge className="bg-orange-500">Pending</Badge>
                   )}

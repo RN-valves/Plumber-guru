@@ -40,6 +40,7 @@ export type PageSeoKey =
   | "community"
   | "healthSafety"
   | "brands"
+  | "certification"
   | "login"
   | "register"
   | "dashboard"
@@ -135,6 +136,14 @@ export const PAGE_SEO: Record<PageSeoKey, PageSeoEntry> = {
     ],
     priority: 0.9,
     changeFrequency: "daily",
+  },
+  certification: {
+    title: `Plumber Certification Programs — ${SITE.name}`,
+    description: "Earn verified certification badges to boost trust and income. Free certification programs for plumbers across India.",
+    path: "/certification",
+    keywords: ["plumber certification", "certification program", "plumber badge"],
+    priority: 0.7,
+    changeFrequency: "monthly",
   },
   tools: {
     title: `Plumber Tools & Invoice Generator — ${SITE.name}`,
@@ -257,6 +266,7 @@ export const PUBLIC_SITEMAP_PAGES: PublicPageSeoKey[] = [
   "community",
   "healthSafety",
   "brands",
+  "certification",
 ];
 
 export const LOCALE_HOME_PREFIXES: LocaleHomeKey[] = [

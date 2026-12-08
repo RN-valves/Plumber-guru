@@ -167,7 +167,7 @@ export default function RegisterPage() {
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300"
+                className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
                 placeholder="Apna naam"
               />
             </div>
@@ -183,7 +183,7 @@ export default function RegisterPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Apna number daalo"
-                  className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300"
+                  className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
                 />
               </div>
             </div>
@@ -195,7 +195,7 @@ export default function RegisterPage() {
               <input
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300"
+                className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
                 placeholder="e.g. Delhi, Mumbai"
               />
             </div>
@@ -210,13 +210,13 @@ export default function RegisterPage() {
                     {SKILL_OPTIONS.map((skill) => (
                       <label
                         key={skill}
-                        className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-200 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 cursor-pointer hover:border-orange-300"
+                        className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-200 rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 cursor-pointer hover:border-blue-300"
                       >
                         <input
                           type="checkbox"
                           checked={skills.includes(skill)}
                           onChange={() => toggleSkill(skill)}
-                          className="accent-[#F97316]"
+                          className="accent-[#2563EB]"
                         />
                         {skill}
                       </label>
@@ -231,7 +231,7 @@ export default function RegisterPage() {
                   <select
                     value={language}
                     onChange={(e) => setLanguage(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300"
+                    className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
                   >
                     {LANGUAGES.map((l) => (
                       <option key={l.code} value={l.code}>
@@ -248,7 +248,7 @@ export default function RegisterPage() {
                 type="checkbox"
                 checked={acceptedTerms}
                 onChange={(e) => setAcceptedTerms(e.target.checked)}
-                className="mt-0.5 accent-[#F97316]"
+                className="mt-0.5 accent-[#2563EB]"
               />
               <span>
                 Main <strong>Terms &amp; Conditions</strong> aur{" "}
@@ -284,7 +284,7 @@ export default function RegisterPage() {
                   !city ||
                   !acceptedTerms
                 }
-                className="w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] disabled:opacity-50 text-white font-semibold py-3 flex items-center justify-center gap-2"
+                className="w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-white font-semibold py-3 flex items-center justify-center gap-2"
               >
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 OTP bhejo
@@ -294,7 +294,7 @@ export default function RegisterPage() {
 
           <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
             Pehle se account hai?{" "}
-            <Link href="/auth/login" className="text-[#F97316] font-semibold hover:underline">
+            <Link href="/auth/login" className="text-[#2563EB] font-semibold hover:underline">
               Login karo
             </Link>
           </p>

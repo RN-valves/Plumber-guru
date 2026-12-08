@@ -21,13 +21,13 @@ export default function ToolsPage() {
   ];
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900 min-h-[calc(100vh-4rem)] pb-10">
+      <div className="bg-gray-50 dark:bg-gray-900 min-h-[calc(100vh-4rem)] pb-10">
       <section className="border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950">
         <div className="container-pg py-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-orange-50 dark:bg-orange-900/20">
-                <Wrench className="w-5 h-5 text-[#F97316]" />
+              <div className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-900/20">
+                <Wrench className="w-5 h-5 text-[#2563EB]" />
               </div>
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
@@ -40,8 +40,8 @@ export default function ToolsPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-dashed border-orange-300 bg-orange-50 dark:bg-orange-900/20 px-4 py-3 flex items-center gap-3">
-              <div className="text-xs text-orange-800 dark:text-orange-200">
+            <div className="rounded-2xl border border-dashed border-blue-300 bg-blue-50 dark:bg-blue-900/20 px-4 py-3 flex items-center gap-3">
+              <div className="text-xs text-blue-800 dark:text-blue-200">
                 <p className="font-semibold">Pro Tools (coming soon)</p>
                 <p className="text-[11px]">
                   GST filing, inventory tracking, and income reports — made for plumbers.
@@ -71,7 +71,7 @@ export default function ToolsPage() {
                   {active && (
                     <motion.span
                       layoutId="tools-tab-indicator"
-                      className="absolute inset-0 rounded-xl border border-orange-200 dark:border-orange-800 pointer-events-none"
+                      className="absolute inset-0 rounded-xl border border-blue-200 dark:border-blue-800 pointer-events-none"
                     />
                   )}
                 </button>

@@ -89,7 +89,7 @@ export default function AnalyticsPage() {
                 <Tooltip />
                 <Legend />
                 <Line type="monotone" dataKey="views" stroke="#3b82f6" name="Views" />
-                <Line type="monotone" dataKey="signups" stroke="#f97316" name="Signups" />
+                <Line type="monotone" dataKey="signups" stroke="#2563EB" name="Signups" />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -108,7 +108,7 @@ export default function AnalyticsPage() {
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="signups" fill="#f97316" name="Signups" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="signups" fill="#2563EB" name="Signups" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

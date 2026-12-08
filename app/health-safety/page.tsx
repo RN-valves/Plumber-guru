@@ -118,7 +118,7 @@ export default function HealthSafetyPage() {
   return (
     <div className="bg-white dark:bg-gray-950">
       {/* 1. Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600">
+      <section className="relative overflow-hidden bg-gradient-to-br from-amber-500 to-blue-600">
         <div className="container-pg relative py-14 sm:py-16">
           <FadeUp className="flex flex-col sm:flex-row sm:items-center gap-6 text-white">
             <span className="flex items-center justify-center w-20 h-20 rounded-3xl bg-white/20 backdrop-blur border border-white/30">
@@ -196,7 +196,7 @@ export default function HealthSafetyPage() {
             {INJURY_PDFS.map((pdf, i) => (
               <FadeUp key={pdf.title} delay={i * 0.05}>
                 <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-5 flex flex-col h-full">
-                  <FileDown className="w-8 h-8 text-[#F97316]" />
+                  <FileDown className="w-8 h-8 text-[#2563EB]" />
                   <p className="mt-3 font-semibold text-sm text-gray-900 dark:text-white flex-1">
                     {pdf.title}
                   </p>
@@ -205,7 +205,7 @@ export default function HealthSafetyPage() {
                   </p>
                   <button
                     type="button"
-                    className="mt-4 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-2.5 text-xs font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] transition-colors"
+                    className="mt-4 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-2.5 text-xs font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
                   >
                     Download PDF
                   </button>
@@ -216,7 +216,7 @@ export default function HealthSafetyPage() {
         </div>
       </section>
 
-      {/* 4. Insurance */}
+      {/* 4. Insurance
       <section className="py-16 bg-gray-50 dark:bg-gray-900">
         <div className="container-pg">
           <FadeUp className="mb-10">
@@ -234,25 +234,25 @@ export default function HealthSafetyPage() {
                 <div
                   className={`rounded-3xl border p-7 h-full flex flex-col ${
                     plan.highlight
-                      ? "border-[#F97316] bg-white dark:bg-gray-950 shadow-lg"
+                      ? "border-[#2563EB] bg-white dark:bg-gray-950 shadow-lg"
                       : "border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950"
                   }`}
                 >
                   <div className="flex items-center gap-2">
                     {plan.name.includes("Accident") && (
-                      <Activity className="w-5 h-5 text-[#F97316]" />
+                      <Activity className="w-5 h-5 text-[#2563EB]" />
                     )}
                     {plan.name.includes("Health") && (
-                      <Heart className="w-5 h-5 text-[#F97316]" />
+                      <Heart className="w-5 h-5 text-[#2563EB]" />
                     )}
                     {plan.name.includes("Life") && (
-                      <Umbrella className="w-5 h-5 text-[#F97316]" />
+                      <Umbrella className="w-5 h-5 text-[#2563EB]" />
                     )}
                     <h3 className="font-extrabold text-gray-900 dark:text-white">
                       {plan.name}
                     </h3>
                   </div>
-                  <p className="mt-2 text-2xl font-extrabold text-[#F97316]">
+                  <p className="mt-2 text-2xl font-extrabold text-[#2563EB]">
                     {plan.price}
                   </p>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -273,8 +273,8 @@ export default function HealthSafetyPage() {
                     type="button"
                     className={`mt-6 w-full rounded-xl py-3 text-sm font-semibold transition-colors ${
                       plan.highlight
-                        ? "bg-[#F97316] hover:bg-[#ea580c] text-white"
-                        : "border border-gray-200 dark:border-gray-700 hover:border-[#F97316] hover:text-[#F97316]"
+                        ? "bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
+                        : "border border-gray-200 dark:border-gray-700 hover:border-[#2563EB] hover:text-[#2563EB]"
                     }`}
                   >
                     Get Free Quote
@@ -298,8 +298,9 @@ export default function HealthSafetyPage() {
           </FadeUp>
         </div>
       </section>
+      */}
 
-      {/* 5. Mental wellness */}
+      {/* 5. Mental wellness
       <section className="py-16 bg-white dark:bg-gray-950">
         <div className="container-pg">
           <FadeUp className="mb-10">
@@ -350,13 +351,14 @@ export default function HealthSafetyPage() {
           <FadeUp className="mt-8 text-center">
             <Link
               href="/support"
-              className="text-sm font-semibold text-[#F97316] hover:underline"
+              className="text-sm font-semibold text-[#2563EB] hover:underline"
             >
               Emergency support chahiye? → Support page
             </Link>
           </FadeUp>
         </div>
       </section>
+      */}
     </div>
   );
 }

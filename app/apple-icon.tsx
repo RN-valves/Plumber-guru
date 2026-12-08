@@ -16,7 +16,7 @@ export default function AppleIcon() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #F97316 0%, #ea580c 100%)",
+          background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
           borderRadius: 36,
         }}
       >

@@ -13,7 +13,7 @@ export function SkeletonBar({
 export function HomePageSkeleton() {
   return (
     <div className="space-y-16 pb-16">
-      <div className="bg-gradient-to-br from-orange-50 to-white dark:from-gray-900 dark:to-gray-950 py-20">
+      <div className="bg-gradient-to-br from-blue-50 to-white dark:from-gray-900 dark:to-gray-950 py-20">
         <div className="container-pg space-y-6">
           <SkeletonBar className="h-4 w-32" />
           <SkeletonBar className="h-12 w-full max-w-xl" />

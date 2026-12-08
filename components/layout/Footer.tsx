@@ -93,7 +93,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-gray-300 hover:text-[#F97316] transition-colors"
+                      className="text-sm text-gray-300 hover:text-blue-400 transition-colors"
                       {...(link.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {link.label}

@@ -51,8 +51,8 @@ export function MaterialCalculator() {
   return (
     <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm space-y-6">
       <div className="flex items-start gap-3">
-        <div className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-orange-50 dark:bg-orange-900/20">
-          <Calculator className="w-5 h-5 text-[#F97316]" />
+        <div className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-blue-50 dark:bg-blue-900/20">
+          <Calculator className="w-5 h-5 text-[#2563EB]" />
         </div>
         <div>
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">
@@ -76,7 +76,7 @@ export function MaterialCalculator() {
               min={0}
               value={length}
               onChange={(e) => setLength(Number(e.target.value))}
-              className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-9 pr-3 py-2 text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+              className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-9 pr-3 py-2 text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
         </div>
@@ -91,7 +91,7 @@ export function MaterialCalculator() {
               min={0}
               value={width}
               onChange={(e) => setWidth(Number(e.target.value))}
-              className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-9 pr-3 py-2 text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+              className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-9 pr-3 py-2 text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
             />
           </div>
         </div>
@@ -107,8 +107,8 @@ export function MaterialCalculator() {
                 onClick={() => setWorkType(t)}
                 className={`flex-1 rounded-xl border px-2 py-2 text-[11px] font-semibold transition-colors ${
                   workType === t
-                    ? "border-[#F97316] bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-800"
-                    : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-orange-300"
+                    ? "border-[#2563EB] bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800"
+                    : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-blue-300"
                 }`}
               >
                 {t}

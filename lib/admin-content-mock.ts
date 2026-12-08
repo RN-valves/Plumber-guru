@@ -79,7 +79,7 @@ export const MOCK_TRAINING_VIDEOS: TrainingVideo[] = [
     level: "Beginner",
     views: 12450,
     status: "published",
-    thumbnailColor: "#f97316",
+    thumbnailColor: "#2563EB",
     youtubeUrl: "https://youtube.com/watch?v=example1",
   },
   {
@@ -157,7 +157,7 @@ export const MOCK_PODCAST_EPISODES: PodcastEpisode[] = [
     publishedDate: "1 Jun 2025",
     status: "published",
     featured: true,
-    coverColor: "#f97316",
+    coverColor: "#2563EB",
     language: "Hindi",
   },
   {

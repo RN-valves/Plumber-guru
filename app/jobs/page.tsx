@@ -246,11 +246,11 @@ function Badge({
   tone = "neutral",
 }: {
   children: React.ReactNode;
-  tone?: "neutral" | "orange" | "blue" | "green" | "red";
+  tone?: "neutral" | "blue" | "sky" | "green" | "red";
 }) {
   const cls =
-    tone === "orange"
-      ? "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-800"
+    tone === "sky"
+      ? "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-900/20 dark:text-sky-300 dark:border-sky-800"
       : tone === "blue"
         ? "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800"
         : tone === "green"
@@ -341,7 +341,7 @@ export default function JobsPage() {
             value={cityQuery}
             onChange={(e) => setCityQuery(e.target.value)}
             placeholder="City ya area search..."
-            className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-10 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+            className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-10 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
           />
         </div>
       </div>
@@ -357,8 +357,8 @@ export default function JobsPage() {
               onClick={() => setJobType((prev) => (prev === t ? "All" : t))}
               className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                 jobType === t
-                  ? "border-[#F97316] bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-800"
-                  : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-orange-300"
+                  ? "border-[#2563EB] bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800"
+                  : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-blue-300"
               }`}
             >
               {t}
@@ -386,7 +386,7 @@ export default function JobsPage() {
                         e.target.checked ? [...prev, s] : prev.filter((x) => x !== s),
                       );
                     }}
-                    className="accent-[#F97316]"
+                    className="accent-[#2563EB]"
                   />
                   <span className="text-xs">{s}</span>
                 </label>
@@ -397,7 +397,7 @@ export default function JobsPage() {
         {skills.length > 0 && (
           <button
             onClick={() => setSkills([])}
-            className="mt-2 text-xs font-semibold text-[#F97316] hover:underline"
+            className="mt-2 text-xs font-semibold text-[#2563EB] hover:underline"
           >
             Clear skills
           </button>
@@ -422,7 +422,7 @@ export default function JobsPage() {
             max={2000}
             value={salary}
             onChange={(e) => setSalary(Number(e.target.value))}
-            className="w-full mt-2 accent-[#F97316]"
+            className="w-full mt-2 accent-[#2563EB]"
           />
         </div>
       </div>
@@ -438,8 +438,8 @@ export default function JobsPage() {
               onClick={() => setPosted((prev) => (prev === p ? "All" : p))}
               className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                 posted === p
-                  ? "border-[#F97316] bg-orange-50 text-orange-700 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-800"
-                  : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-orange-300"
+                  ? "border-[#2563EB] bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800"
+                  : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-blue-300"
               }`}
             >
               {p}
@@ -457,7 +457,7 @@ export default function JobsPage() {
             setSalary(2000);
             setPosted("All");
           }}
-          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] transition-colors"
+          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
         >
           Reset Filters
         </button>
@@ -466,7 +466,7 @@ export default function JobsPage() {
   );
 
   return (
-    <div className="bg-white dark:bg-gray-950">
+      <div className="bg-white dark:bg-gray-950">
       {/* 1. Page Header + Tabs */}
       <section className="relative overflow-hidden bg-gray-950">
         <div className="absolute inset-0 opacity-[0.06] pointer-events-none" aria-hidden="true">
@@ -481,13 +481,13 @@ export default function JobsPage() {
             <rect width="100%" height="100%" fill="url(#jobs-grid)" />
           </svg>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-600/25 via-transparent to-orange-900/20 pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/25 via-transparent to-blue-900/20 pointer-events-none" aria-hidden="true" />
 
         <div className="container-pg relative py-14 sm:py-16">
           <FadeUp>
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div className="text-white max-w-2xl">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-300">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300">
                   <Briefcase className="w-4 h-4" />
                   JOBS • CONTRACTORS • LEADS
                 </span>
@@ -544,9 +544,9 @@ export default function JobsPage() {
 
                   <button
                     onClick={() => setMobileFiltersOpen(true)}
-                    className="lg:hidden inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-orange-300"
+                    className="lg:hidden inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-blue-300"
                   >
-                    <SlidersHorizontal className="w-4 h-4 text-[#F97316]" />
+                    <SlidersHorizontal className="w-4 h-4 text-[#2563EB]" />
                     Filters
                   </button>
                 </div>
@@ -558,7 +558,7 @@ export default function JobsPage() {
                   <div className="sticky top-20 rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2">
-                        <Filter className="w-4 h-4 text-[#F97316]" />
+                        <Filter className="w-4 h-4 text-[#2563EB]" />
                         <span className="text-sm font-bold text-gray-900 dark:text-white">
                           Filters
                         </span>
@@ -580,7 +580,7 @@ export default function JobsPage() {
                     <div className="absolute right-0 top-0 h-full w-[92%] max-w-md bg-white dark:bg-gray-950 shadow-2xl p-6 overflow-auto">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Filter className="w-4 h-4 text-[#F97316]" />
+                          <Filter className="w-4 h-4 text-[#2563EB]" />
                           <span className="text-sm font-bold text-gray-900 dark:text-white">
                             Filters
                           </span>
@@ -596,7 +596,7 @@ export default function JobsPage() {
                       <div className="mt-5">{FiltersPanel}</div>
                       <button
                         onClick={() => setMobileFiltersOpen(false)}
-                        className="mt-6 w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold py-3 transition-colors"
+                        className="mt-6 w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-3 transition-colors"
                       >
                         Apply Filters
                       </button>
@@ -616,7 +616,7 @@ export default function JobsPage() {
                         jobs
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {jobType !== "All" && <Badge tone="orange">{jobType}</Badge>}
+                        {jobType !== "All" && <Badge tone="sky">{jobType}</Badge>}
                         {posted !== "All" && <Badge tone="blue">{posted}</Badge>}
                         {skills.length > 0 && <Badge tone="green">{skills.length} skills</Badge>}
                         {salary < 2000 && (
@@ -658,11 +658,11 @@ export default function JobsPage() {
                                     setSaved((prev) => ({ ...prev, [j.id]: !prev[j.id] })),
                                   );
                                 }}
-                                className="p-2.5 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-orange-300 transition-colors"
+                                className="p-2.5 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-blue-300 transition-colors"
                                 aria-label={isSaved ? "Unsave job" : "Save job"}
                               >
                                 {isSaved ? (
-                                  <BookmarkCheck className="w-5 h-5 text-[#F97316]" />
+                                  <BookmarkCheck className="w-5 h-5 text-[#2563EB]" />
                                 ) : (
                                   <Bookmark className="w-5 h-5 text-gray-500 dark:text-gray-300" />
                                 )}
@@ -670,7 +670,7 @@ export default function JobsPage() {
                             </div>
 
                             <div className="mt-4 flex flex-wrap items-center gap-2">
-                              <Badge tone="orange">
+                              <Badge tone="sky">
                                 <IndianRupee className="w-3.5 h-3.5 mr-1" />
                                 {j.salaryPerDay}/day
                               </Badge>
@@ -691,7 +691,7 @@ export default function JobsPage() {
                                 Tip: Complete your profile to increase selection chances.
                               </p>
                               <div className="flex gap-3">
-                                <button className="rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-2.5 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] transition-colors">
+                                <button className="rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-2.5 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors">
                                   View Details
                                 </button>
                                 <button
@@ -700,7 +700,7 @@ export default function JobsPage() {
                                       // Job apply flow will be connected to backend.
                                     });
                                   }}
-                                  className="rounded-xl bg-[#F97316] hover:bg-[#ea580c] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                                  className="rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
                                 >
                                   Apply Now
                                 </button>
@@ -729,7 +729,7 @@ export default function JobsPage() {
                     <FadeUp className="mt-8">
                       <button
                         onClick={() => setVisibleCount((c) => Math.min(c + 10, filteredJobs.length))}
-                        className="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 py-4 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] transition-colors"
+                        className="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 py-4 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
                       >
                         Load More
                       </button>
@@ -760,7 +760,7 @@ export default function JobsPage() {
                         value={postForm.title}
                         onChange={(e) => setPostForm((p) => ({ ...p, title: e.target.value }))}
                         placeholder="e.g. Bathroom fitting plumber needed"
-                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                       />
                     </div>
 
@@ -774,7 +774,7 @@ export default function JobsPage() {
                           onChange={(e) =>
                             setPostForm((p) => ({ ...p, jobType: e.target.value as JobType }))
                           }
-                          className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                          className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                         >
                           <option value="Daily wage">Daily wage</option>
                           <option value="Contract">Contract</option>
@@ -795,7 +795,7 @@ export default function JobsPage() {
                         }
                         placeholder="Work details, timings, required experience..."
                         rows={5}
-                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                       />
                     </div>
 
@@ -809,7 +809,7 @@ export default function JobsPage() {
                           setPostForm((p) => ({ ...p, locationCity: e.target.value }))
                         }
                         placeholder="e.g. Delhi"
-                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                       />
                     </div>
 
@@ -823,7 +823,7 @@ export default function JobsPage() {
                           setPostForm((p) => ({ ...p, locationArea: e.target.value }))
                         }
                         placeholder="e.g. Rohini"
-                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                       />
                     </div>
 
@@ -840,7 +840,7 @@ export default function JobsPage() {
                           }
                           inputMode="numeric"
                           placeholder="e.g. 1200"
-                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-10 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-10 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                         />
                       </div>
                     </div>
@@ -855,7 +855,7 @@ export default function JobsPage() {
                           setPostForm((p) => ({ ...p, duration: e.target.value }))
                         }
                         placeholder="e.g. 15 days / 3 months / ongoing"
-                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                        className="mt-2 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                       />
                     </div>
 
@@ -880,7 +880,7 @@ export default function JobsPage() {
                                         : p.requiredSkills.filter((x) => x !== s),
                                     }));
                                   }}
-                                  className="accent-[#F97316]"
+                                  className="accent-[#2563EB]"
                                 />
                                 {s}
                               </label>
@@ -902,7 +902,7 @@ export default function JobsPage() {
                             setPostForm((p) => ({ ...p, contactPhone: e.target.value }))
                           }
                           placeholder="e.g. +91 9xxxx xxxxx"
-                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-10 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                          className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-10 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                         />
                       </div>
                     </div>
@@ -929,7 +929,7 @@ export default function JobsPage() {
                           });
                         });
                       }}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold px-6 py-3 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-6 py-3 transition-colors"
                     >
                       <Briefcase className="w-4 h-4" />
                       Job Post Karo
@@ -976,7 +976,7 @@ export default function JobsPage() {
                     </span>
                   </div>
 
-                  <button className="mt-5 w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold py-3 transition-colors">
+                  <button className="mt-5 w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold py-3 transition-colors">
                     Accept Lead
                   </button>
                   <p className="mt-2 text-[11px] text-gray-500 dark:text-gray-400">
@@ -1027,10 +1027,10 @@ export default function JobsPage() {
                 <FadeUp key={c.title} delay={i * 0.06}>
                   <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-7 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
                     <div className="flex items-start justify-between">
-                      <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-900/20">
-                        <Icon className="w-6 h-6 text-[#F97316]" />
+                      <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/20">
+                        <Icon className="w-6 h-6 text-[#2563EB]" />
                       </span>
-                      <Badge tone="orange">Verified</Badge>
+                      <Badge tone="sky">Verified</Badge>
                     </div>
                     <h3 className="mt-4 text-lg font-bold text-gray-900 dark:text-white">
                       {c.title}
@@ -1038,7 +1038,7 @@ export default function JobsPage() {
                     <p className="mt-2 text-sm text-gray-500 dark:text-gray-400 flex-1">
                       {c.desc}
                     </p>
-                    <button className="mt-5 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] transition-colors">
+                    <button className="mt-5 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors">
                       Connect
                     </button>
                   </div>
@@ -1050,7 +1050,7 @@ export default function JobsPage() {
           <FadeUp className="mt-10 text-center">
             <p className="text-sm text-gray-500 dark:text-gray-400">
               Want to post jobs regularly?{" "}
-              <Link href="/support" className="text-[#F97316] font-semibold hover:underline">
+              <Link href="/support" className="text-[#2563EB] font-semibold hover:underline">
                 Talk to support
               </Link>
               .
@@ -1059,6 +1059,7 @@ export default function JobsPage() {
         </div>
       </section>
     </div>
+    
   );
 }
 

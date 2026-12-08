@@ -28,7 +28,7 @@ const RECENT_PLUMBERS = [
 ];
 
 const QUICK_LINKS = [
-  { label: "Find Plumber", href: "/find-plumber", icon: Search, color: "from-orange-500 to-amber-500" },
+  { label: "Find Plumber", href: "/find-plumber", icon: Search, color: "from-blue-500 to-amber-500" },
   { label: "Post a Job", href: "/jobs", icon: Wrench, color: "from-blue-500 to-cyan-500" },
   { label: "Community", href: "/community", icon: MessageCircle, color: "from-violet-500 to-purple-500" },
   { label: "Support", href: "/support", icon: Phone, color: "from-emerald-500 to-teal-500" },
@@ -52,9 +52,9 @@ export function CustomerDashboardView({
       >
         <Link
           href="/find-plumber"
-          className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:bg-orange-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg transition hover:bg-blue-50"
         >
-          <Search className="size-4 text-[#F97316]" />
+          <Search className="size-4 text-[#2563EB]" />
           Find a plumber
         </Link>
         <LogoutButton className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold backdrop-blur-sm transition hover:bg-white/20" />
@@ -84,7 +84,7 @@ export function CustomerDashboardView({
               <p className="font-semibold text-gray-900 dark:text-white">
                 {link.label}
               </p>
-              <ArrowRight className="mt-2 size-4 text-gray-400 transition group-hover:translate-x-1 group-hover:text-[#F97316]" />
+              <ArrowRight className="mt-2 size-4 text-gray-400 transition group-hover:translate-x-1 group-hover:text-[#2563EB]" />
             </Link>
           );
         })}
@@ -100,7 +100,7 @@ export function CustomerDashboardView({
           </div>
           <Link
             href="/find-plumber"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#F97316] hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:underline"
           >
             View all <ArrowRight className="size-4" />
           </Link>
@@ -112,7 +112,7 @@ export function CustomerDashboardView({
               className="rounded-2xl border border-gray-100 bg-gradient-to-b from-gray-50 to-white p-5 dark:border-gray-800 dark:from-gray-900 dark:to-gray-950"
             >
               <div className="flex items-start justify-between">
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-orange-500/10 text-lg font-bold text-[#F97316]">
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-blue-500/10 text-lg font-bold text-[#2563EB]">
                   {p.name.charAt(0)}
                 </div>
                 <span className="flex items-center gap-0.5 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700 dark:bg-amber-950/50 dark:text-amber-400">
@@ -124,7 +124,7 @@ export function CustomerDashboardView({
                 {p.name}
               </p>
               <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
-                <MapPin className="size-3 text-[#F97316]" />
+                <MapPin className="size-3 text-[#2563EB]" />
                 {p.city}
               </p>
               <p className="mt-2 text-xs text-gray-500">{p.jobs} jobs done</p>
@@ -140,7 +140,7 @@ export function CustomerDashboardView({
                 </span>
                 <Link
                   href="/find-plumber"
-                  className="text-xs font-semibold text-[#F97316] hover:underline"
+                  className="text-xs font-semibold text-[#2563EB] hover:underline"
                 >
                   Contact →
                 </Link>

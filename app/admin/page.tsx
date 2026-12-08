@@ -199,10 +199,10 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl border border-orange-200/40 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-xl sm:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-orange-500/20 blur-3xl" />
+      <section className="relative overflow-hidden rounded-3xl border border-blue-200/40 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-xl sm:p-8">
+        <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-blue-500/20 blur-3xl" />
         <div className="relative">
-          <span className="inline-flex rounded-full bg-orange-500/20 px-3 py-1 text-xs font-semibold text-orange-200">
+          <span className="inline-flex rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-200">
             Admin Dashboard
           </span>
           <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -222,7 +222,7 @@ export default function AdminDashboardPage() {
             label={meta.label}
             value={(statValues[meta.key] as number) ?? 0}
             icon={meta.icon}
-            accent={meta.color === "gray" ? "orange" : meta.color}
+            accent={meta.color === "gray" ? "blue" : meta.color}
           />
         ))}
       </div>
@@ -265,10 +265,10 @@ export default function AdminDashboardPage() {
                     type="monotone"
                     dataKey="count"
                     name="Registrations"
-                    stroke="#f97316"
+                    stroke="#2563EB"
                     strokeWidth={2}
                     dot={false}
-                    activeDot={{ r: 4, fill: "#f97316" }}
+                    activeDot={{ r: 4, fill: "#2563EB" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -540,9 +540,9 @@ export default function AdminDashboardPage() {
                 <Link
                   key={action.href}
                   href={action.href}
-                  className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50/80 p-4 text-sm font-semibold text-gray-800 transition-all hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-200 dark:hover:border-orange-900 dark:hover:bg-orange-950/30 dark:hover:text-orange-400"
+                  className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50/80 p-4 text-sm font-semibold text-gray-800 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-gray-800 dark:bg-gray-900/50 dark:text-gray-200 dark:hover:border-blue-900 dark:hover:bg-blue-950/30 dark:hover:text-blue-400"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-600">
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600">
                     <Icon className="size-4" />
                   </span>
                   {action.label}

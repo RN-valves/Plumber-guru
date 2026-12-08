@@ -145,7 +145,7 @@ export default function JobReportsPage() {
                   <Bar
                     dataKey="jobs"
                     name="Jobs"
-                    fill="#f97316"
+                    fill="#2563EB"
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>

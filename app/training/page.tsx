@@ -147,46 +147,17 @@ const GUIDE_PDFS = [
   { title: "Fake product identification", href: "/guides/fake-product-identification.pdf" },
 ];
 
-const CERTS = [
-  {
-    title: "Basic Plumber Certificate",
-    price: "Free",
-    meta: "10 videos • Quiz",
-    duration: "2–3 days",
-    icon: BadgeCheck,
-    syllabus: ["Leak basics", "Tools overview", "Joints & fittings", "Customer safety"],
-    cta: "Enroll Free",
-  },
-  {
-    title: "Advanced Plumber Certificate",
-    price: "₹499",
-    meta: "25 videos • Practical test",
-    duration: "1–2 weeks",
-    icon: GraduationCap,
-    syllabus: ["Bathroom fitting", "Pressure testing", "Material selection", "Quality checks"],
-    cta: "Enroll ₹499",
-  },
-  {
-    title: "Master Plumber Certificate",
-    price: "₹999",
-    meta: "50 videos • Live assessment",
-    duration: "2–4 weeks",
-    icon: Trophy,
-    syllabus: ["Large projects", "Team workflows", "Advanced troubleshooting", "Service excellence"],
-    cta: "Enroll ₹999",
-  },
-];
 
 function Badge({
   children,
   tone = "neutral",
 }: {
   children: React.ReactNode;
-  tone?: "neutral" | "orange" | "blue" | "green";
+  tone?: "neutral" | "blue" | "indigo" | "green";
 }) {
   const cls =
-    tone === "orange"
-      ? "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-800"
+    tone === "indigo"
+      ? "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-900/20 dark:text-indigo-300 dark:border-indigo-800"
       : tone === "blue"
         ? "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800"
         : tone === "green"
@@ -217,9 +188,9 @@ export default function TrainingPage() {
   }, [language, level, topic, query]);
 
   return (
-    <div className="bg-white dark:bg-gray-950">
+      <div className="bg-white dark:bg-gray-950">
       {/* 1. Page Header */}
-      <section className="relative overflow-hidden bg-[#F97316]">
+      <section className="relative overflow-hidden bg-[#2563EB]">
         <div className="absolute inset-0 opacity-15 pointer-events-none" aria-hidden="true">
           <svg width="100%" height="100%">
             <defs>
@@ -234,17 +205,17 @@ export default function TrainingPage() {
             <rect width="100%" height="100%" fill="url(#wrench-grid)" />
           </svg>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-300/20 via-transparent to-orange-900/25 pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-300/20 via-transparent to-blue-900/25 pointer-events-none" aria-hidden="true" />
 
         <div className="container-pg relative py-16 sm:py-20">
           <FadeUp className="text-white">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="max-w-2xl">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-                  Training &amp; Certification
+                  Training
                 </h1>
                 <p className="mt-3 text-white/90 text-base sm:text-lg">
-                  Professional plumber bano — free videos, guides aur certificates
+                  Professional plumber bano — free videos and guides
                 </p>
               </div>
               <div className="hidden md:flex items-center justify-center">
@@ -263,7 +234,7 @@ export default function TrainingPage() {
           <FadeUp>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
-                <Filter className="w-4 h-4 text-[#F97316]" />
+                <Filter className="w-4 h-4 text-[#2563EB]" />
                 Filters
               </div>
 
@@ -276,7 +247,7 @@ export default function TrainingPage() {
                     id="lang"
                     value={language}
                     onChange={(e) => setLanguage(e.target.value as Lang)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   >
                     <option value="all">Language: All</option>
                     <option value="Hindi">Hindi</option>
@@ -295,7 +266,7 @@ export default function TrainingPage() {
                     id="level"
                     value={level}
                     onChange={(e) => setLevel(e.target.value as Level)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   >
                     <option value="all">Level: All</option>
                     <option value="Beginner">Beginner</option>
@@ -313,7 +284,7 @@ export default function TrainingPage() {
                     id="topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value as Topic)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   >
                     <option value="all">Topic: All</option>
                     <option value="Leak Fix">Leak Fix</option>
@@ -335,7 +306,7 @@ export default function TrainingPage() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Video ya topic dhundo..."
-                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-11 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-orange-300"
+                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-11 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   />
                 </div>
               </div>
@@ -368,10 +339,10 @@ export default function TrainingPage() {
                   <div className="relative aspect-video bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                     <div className="absolute inset-0 bg-gradient-to-br from-black/0 via-black/0 to-black/10" />
                     <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white/80 dark:bg-gray-900/70 backdrop-blur border border-white/60 dark:border-gray-700">
-                      <Play className="w-5 h-5 text-[#F97316]" />
+                      <Play className="w-5 h-5 text-[#2563EB]" />
                     </span>
                     <div className="absolute top-3 left-3">
-                      <Badge tone="orange">{t.language}</Badge>
+                      <Badge tone="blue">{t.language}</Badge>
                     </div>
                   </div>
 
@@ -381,7 +352,7 @@ export default function TrainingPage() {
                     </h3>
 
                     <div className="flex flex-wrap gap-2">
-                      <Badge tone={t.level === "Beginner" ? "green" : t.level === "Intermediate" ? "blue" : "orange"}>
+                      <Badge tone={t.level === "Beginner" ? "green" : t.level === "Intermediate" ? "blue" : "indigo"}>
                         {t.level}
                       </Badge>
                       <Badge>{t.topic}</Badge>
@@ -398,7 +369,7 @@ export default function TrainingPage() {
                       </span>
                     </div>
 
-                    <button className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-2.5 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] transition-colors">
+                    <button className="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-700 py-2.5 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors">
                       Watch Now
                     </button>
                   </div>
@@ -422,87 +393,6 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      {/* 4. Certification Programs */}
-      <section className="py-16 bg-white dark:bg-gray-950">
-        <div className="container-pg">
-          <FadeUp className="mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-              Certification Programs
-            </h2>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              Earn verified certificates and improve trust + income.
-            </p>
-          </FadeUp>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {CERTS.map((c, i) => {
-              const Icon = c.icon;
-              return (
-                <FadeUp key={c.title} delay={i * 0.08}>
-                  <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm overflow-hidden">
-                    <div className="p-6">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-900/20">
-                              <Icon className="w-5 h-5 text-[#F97316]" />
-                            </span>
-                            <div>
-                              <h3 className="font-bold text-gray-900 dark:text-white">
-                                {c.title}
-                              </h3>
-                              <p className="text-xs text-gray-500 dark:text-gray-400">
-                                {c.meta} • {c.duration}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                        <span className="text-sm font-extrabold text-[#F97316] whitespace-nowrap">
-                          {c.price}
-                        </span>
-                      </div>
-
-                      <div className="mt-5 grid grid-cols-1 gap-3">
-                        <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800 p-4">
-                          <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-2">
-                            Syllabus preview
-                          </p>
-                          <ul className="space-y-1.5">
-                            {c.syllabus.map((s) => (
-                              <li key={s} className="text-xs text-gray-600 dark:text-gray-300 inline-flex items-center gap-2">
-                                <ShieldCheck className="w-3.5 h-3.5 text-[#F97316]" />
-                                {s}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
-                          <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 mb-2">
-                            Certificate preview
-                          </p>
-                          <div className="aspect-[16/10] rounded-lg bg-gray-200 dark:bg-gray-800 flex items-center justify-center">
-                            <span className="text-xs text-gray-500 dark:text-gray-400">
-                              Preview Image
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <button className="mt-5 w-full rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold py-3 transition-colors">
-                        {c.cta}
-                      </button>
-                      <p className="mt-3 text-[11px] text-gray-500 dark:text-gray-400">
-                        Certificate will show on your profile after passing.
-                      </p>
-                    </div>
-                  </div>
-                </FadeUp>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* 5. Step-by-step Guides */}
       <section className="py-16 bg-gray-50 dark:bg-gray-900">
@@ -529,14 +419,14 @@ export default function TrainingPage() {
                         PDF Download
                       </p>
                     </div>
-                    <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-900/20">
-                      <FileDown className="w-5 h-5 text-[#F97316]" />
+                    <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/20">
+                      <FileDown className="w-5 h-5 text-[#2563EB]" />
                     </span>
                   </div>
 
                   <a
                     href={g.href}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] transition-colors"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 py-3 text-sm font-semibold text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
                     download
                   >
                     <FileDown className="w-4 h-4" />
@@ -553,15 +443,15 @@ export default function TrainingPage() {
       <section className="py-16 bg-white dark:bg-gray-950">
         <div className="container-pg">
           <FadeUp>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gradient-to-br from-orange-50 via-white to-white dark:from-orange-900/15 dark:via-gray-900 dark:to-gray-900 p-8 sm:p-10 shadow-sm">
+            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gradient-to-br from-blue-50 via-white to-white dark:from-blue-900/15 dark:via-gray-900 dark:to-gray-900 p-8 sm:p-10 shadow-sm">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-orange-200 text-orange-700 bg-orange-50 dark:bg-orange-900/20 dark:text-orange-300 dark:border-orange-800">
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-200 text-blue-700 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800">
                     <HelpCircle className="w-4 h-4" />
                     TROUBLESHOOTING SUPPORT
                   </div>
                   <h2 className="mt-4 text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-                    Koi problem hai? <span className="text-[#F97316]">Expert se pucho</span>
+                    Koi problem hai? <span className="text-[#2563EB]">Expert se pucho</span>
                   </h2>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
                     Send a question, photos, or a short video — our support team will guide you.
@@ -571,14 +461,14 @@ export default function TrainingPage() {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
                     href="/support"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F97316] hover:bg-[#ea580c] text-white font-semibold px-6 py-3 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-6 py-3 transition-colors"
                   >
                     Ask Support
                     <Wrench className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/support"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 hover:border-[#F97316] hover:text-[#F97316] font-semibold px-6 py-3 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-100 hover:border-[#2563EB] hover:text-[#2563EB] font-semibold px-6 py-3 transition-colors"
                   >
                     View Help Center
                   </Link>
