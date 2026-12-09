@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Find Plumber", href: "/find-plumber" },
   { label: "Training", href: "/training" },
   { label: "Certification", href: "/certification" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Support", href: "/support" },
 ];

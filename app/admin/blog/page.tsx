@@ -55,8 +55,8 @@ function postSeoHealth(post: BlogPost): SeoHealth {
     metaTitle: post.metaTitle,
     metaDescription: post.metaDescription,
     focusKeyword: post.focusKeyword,
-    content: post.title + " " + post.metaDescription,
-    imageAlt: post.hasImageAlt ? "Featured image alt text" : "",
+    content: post.contentPreview || post.title + " " + post.metaDescription,
+    imageAlt: post.imageAlt || (post.hasImageAlt ? "Featured image alt text" : ""),
   }).score;
 }
 
@@ -144,6 +144,18 @@ export default function BlogPostsPage() {
                         <MoreHorizontal className="size-4" />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
+                        {post.status === "published" ? (
+                          <DropdownMenuItem>
+                            <Link
+                              href={`/blog/${post.slug}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full"
+                            >
+                              View live post
+                            </Link>
+                          </DropdownMenuItem>
+                        ) : null}
                         <DropdownMenuItem>
                           <Link href="/admin/blog/new" className="w-full">
                             Edit

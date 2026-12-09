@@ -1,3 +1,9 @@
+import {
+  BLOG_ARTICLES,
+  BLOG_CATEGORIES as SHARED_BLOG_CATEGORIES,
+  getArticlePlainText,
+} from "@/lib/blog-posts";
+
 export type ContentStatus = "published" | "draft";
 
 export type TrainingVideo = {
@@ -41,6 +47,9 @@ export type BlogPost = {
   focusKeyword: string;
   hasFeaturedImage: boolean;
   hasImageAlt: boolean;
+  featuredImageUrl?: string;
+  imageAlt?: string;
+  contentPreview?: string;
 };
 
 export const VIDEO_LANGUAGES = [
@@ -62,12 +71,7 @@ export const VIDEO_CATEGORIES = [
 
 export const VIDEO_LEVELS = ["Beginner", "Intermediate", "Advanced"];
 
-export const BLOG_CATEGORIES = [
-  "Tips",
-  "News",
-  "Product Review",
-  "Success Story",
-];
+export const BLOG_CATEGORIES = [...SHARED_BLOG_CATEGORIES];
 
 export const MOCK_TRAINING_VIDEOS: TrainingVideo[] = [
   {
@@ -201,70 +205,24 @@ export const MOCK_PODCAST_EPISODES: PodcastEpisode[] = [
   },
 ];
 
-export const MOCK_BLOG_POSTS: BlogPost[] = [
-  {
-    id: "bp-1",
-    title: "10 Pipe Leak Fixes Every Plumber Should Know",
-    slug: "10-pipe-leak-fixes-every-plumber-should-know",
-    language: "English",
-    status: "published",
-    views: 8420,
-    publishedDate: "28 May 2025",
-    category: "Tips",
-    metaTitle: "10 Pipe Leak Fixes | Plumber Guru Blog",
-    metaDescription:
-      "Essential pipe leak repair techniques for Indian plumbers. Step-by-step tips in Hindi and English.",
-    focusKeyword: "pipe leak fix",
-    hasFeaturedImage: true,
-    hasImageAlt: true,
-  },
-  {
-    id: "bp-2",
-    title: "Jaipur Plumber Earns ₹50,000/Month Using Plumber Guru",
-    slug: "jaipur-plumber-success-story",
-    language: "Hindi",
-    status: "published",
-    views: 12340,
-    publishedDate: "20 May 2025",
-    category: "Success Story",
-    metaTitle: "Plumber Success Story Jaipur",
-    metaDescription: "How a Jaipur plumber grew his business with Plumber Guru tools and training.",
-    focusKeyword: "plumber success",
-    hasFeaturedImage: true,
-    hasImageAlt: false,
-  },
-  {
-    id: "bp-3",
-    title: "Best Water Heater Brands in India 2025",
-    slug: "best-water-heater-brands-india-2025",
-    language: "English",
-    status: "draft",
-    views: 0,
-    publishedDate: "—",
-    category: "Product Review",
-    metaTitle: "Water Heater",
-    metaDescription: "Review.",
-    focusKeyword: "water heater",
-    hasFeaturedImage: false,
-    hasImageAlt: false,
-  },
-  {
-    id: "bp-4",
-    title: "Plumber Guru Launches Kannada Training Videos",
-    slug: "plumber-guru-kannada-training-launch",
-    language: "English",
-    status: "scheduled",
-    views: 0,
-    publishedDate: "5 Jun 2025",
-    category: "News",
-    metaTitle: "Kannada Training Videos Launch | Plumber Guru",
-    metaDescription:
-      "Plumber Guru expands training content with Kannada-language plumbing tutorials for South India.",
-    focusKeyword: "kannada training",
-    hasFeaturedImage: true,
-    hasImageAlt: true,
-  },
-];
+export const MOCK_BLOG_POSTS: BlogPost[] = BLOG_ARTICLES.map((article) => ({
+  id: article.id,
+  title: article.title,
+  slug: article.slug,
+  language: article.language,
+  status: article.status,
+  views: article.views,
+  publishedDate: article.publishedDate,
+  category: article.category,
+  metaTitle: article.metaTitle,
+  metaDescription: article.metaDescription,
+  focusKeyword: article.focusKeyword,
+  hasFeaturedImage: article.hasFeaturedImage,
+  hasImageAlt: article.hasImageAlt,
+  featuredImageUrl: article.featuredImage?.src,
+  imageAlt: article.featuredImage?.alt,
+  contentPreview: getArticlePlainText(article),
+}));
 
 export const CSV_VIDEO_TEMPLATE = `title_hi,title_en,youtube_url,language,category,level,status
 पाइप लीक,Pipe Leak Fix,https://youtube.com/watch?v=xxx,Hindi,Leak Fix,Beginner,draft

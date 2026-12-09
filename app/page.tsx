@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { HeroStatsBar } from "@/components/HeroStatsBar";
+import { HomeBlogSection } from "@/components/blog/HomeBlogSection";
 import {
   Wrench,
   GraduationCap,
@@ -500,6 +501,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── 6.5 LATEST BLOG GUIDES ────────────────────────────────────── */}
+      <HomeBlogSection />
 
       {/* ── 7. LANGUAGE BANNER ────────────────────────────────────────── */}
       <section className="py-16 bg-[#EFF6FF] dark:bg-slate-900 border-t border-blue-100 dark:border-slate-800">

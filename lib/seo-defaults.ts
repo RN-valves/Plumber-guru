@@ -32,6 +32,7 @@ export const SITE = {
 export type PageSeoKey =
   | "home"
   | "about"
+  | "blog"
   | "training"
   | "tools"
   | "findPlumber"
@@ -104,6 +105,21 @@ export const PAGE_SEO: Record<PageSeoKey, PageSeoEntry> = {
     ],
     priority: 0.7,
     changeFrequency: "monthly",
+  },
+  blog: {
+    title: `Plumbing Guides, Tips & Industry Blog — ${SITE.name}`,
+    description:
+      "Read expert plumbing guides, pipe leak repair tips, tool reviews, and plumber success stories across India. Practical field advice in English and Hindi.",
+    path: "/blog",
+    keywords: [
+      "plumbing blog India",
+      "pipe leak fix guide",
+      "plumber tips India",
+      "CPVC pipe repair tips",
+      "plumber success stories",
+    ],
+    priority: 0.8,
+    changeFrequency: "weekly",
   },
   training: {
     title: `Plumber Training Videos — ${SITE.name}`,
@@ -227,6 +243,7 @@ export const PAGE_SEO: Record<PageSeoKey, PageSeoEntry> = {
 export const PUBLIC_SITEMAP_PAGES: PublicPageSeoKey[] = [
   "home",
   "about",
+  "blog",
   "training",
   "tools",
   "findPlumber",

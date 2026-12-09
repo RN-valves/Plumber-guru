@@ -26,6 +26,7 @@ export const PUBLIC_PAGE_SEO_LABELS: Record<
 > = {
   home: { label: "Homepage", path: "/" },
   about: { label: "About", path: "/about" },
+  blog: { label: "Blog", path: "/blog" },
   training: { label: "Training", path: "/training" },
   tools: { label: "Tools", path: "/tools" },
   findPlumber: { label: "Find Plumber", path: "/find-plumber" },
