@@ -73,10 +73,14 @@ export function Footer() {
       <div className="container-pg pt-14 pb-8">
         {/* Brand + Tagline + Visible Contact Info */}
         <div className="mb-10 pb-8 border-b border-slate-800/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <Logo href="/" imageClassName="h-14 sm:h-16 sm:max-w-[320px]" />
-            <span className="hidden sm:block text-slate-700" aria-hidden="true">|</span>
-            <p className="text-slate-300 text-sm font-medium">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+            <Logo
+              href="/"
+              sizes="(max-width: 640px) 120px, 160px"
+              imageClassName="h-24 sm:h-28 lg:h-32 w-auto max-w-none drop-shadow-[0_6px_18px_rgba(37,99,235,0.28)]"
+            />
+            <span className="hidden sm:block h-10 w-px bg-slate-700/80" aria-hidden="true" />
+            <p className="text-slate-300 text-sm sm:text-base font-medium">
               Made for India&apos;s Plumbers — भारत के प्लंबरों के लिए बनाया गया
             </p>
           </div>

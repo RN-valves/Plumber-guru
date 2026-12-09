@@ -46,17 +46,25 @@ export function Navbar() {
   const pathname = usePathname();
   const { data: session, status } = useSession();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isPastHeroTop, setIsPastHeroTop] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const activeLangCode = activeLocaleFromPath(pathname);
+  const isHomePage = pathname === "/";
+  const showHeroOverhangLogo = isHomePage && !isPastHeroTop && !mobileOpen;
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 10);
+      setIsPastHeroTop(y > 80);
+    };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -82,7 +90,17 @@ export function Navbar() {
           <div className="flex h-16 items-center justify-between gap-4">
             <Logo
               priority
-              imageClassName="h-14 max-w-none sm:h-[3.75rem] lg:h-16"
+              sizes="(max-width: 640px) 128px, 180px"
+              className={`relative z-50 origin-left transition-transform duration-300 ease-out will-change-transform ${
+                showHeroOverhangLogo
+                  ? "translate-y-[26px] scale-[1.55] sm:translate-y-[30px] sm:scale-[1.7] lg:translate-y-[32px] lg:scale-[1.85]"
+                  : "translate-y-0 scale-100"
+              }`}
+              imageClassName={`h-14 max-w-none sm:h-[3.75rem] lg:h-16 transition-[filter] duration-300 ${
+                showHeroOverhangLogo
+                  ? "drop-shadow-[0_6px_14px_rgba(15,23,42,0.18)]"
+                  : ""
+              }`}
             />
 
             <nav

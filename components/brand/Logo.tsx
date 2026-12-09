@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-const LOGO_WIDTH = 805;
-const LOGO_HEIGHT = 235;
+const LOGO_WIDTH = 800;
+const LOGO_HEIGHT = 681;
 
 type LogoProps = {
   href?: string;
   className?: string;
   imageClassName?: string;
   priority?: boolean;
+  sizes?: string;
 };
 
 export function Logo({
@@ -17,6 +18,7 @@ export function Logo({
   className,
   imageClassName,
   priority = false,
+  sizes = "(max-width: 640px) 128px, 180px",
 }: LogoProps) {
   const image = (
     <Image
@@ -24,9 +26,10 @@ export function Logo({
       alt="Plumber Guru"
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
+      sizes={sizes}
       priority={priority}
       className={cn(
-        "h-12 w-auto max-w-[min(220px,52vw)] object-contain sm:h-14 sm:max-w-[260px] lg:h-[3.75rem] lg:max-w-[300px]",
+        "h-12 w-auto object-contain sm:h-14 lg:h-[3.75rem]",
         imageClassName
       )}
     />

@@ -188,7 +188,7 @@ export default function HomePage() {
         {/* Main Hero Area */}
         <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center lg:min-h-[clamp(520px,46vw,840px)]">
           {/* Left-aligned Hero Content */}
-          <div className="container-pg relative z-10 pt-12 pb-6 sm:pt-16 sm:pb-8 lg:py-16">
+          <div className="container-pg relative z-10 pt-16 pb-6 sm:pt-20 sm:pb-8 lg:py-16">
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
@@ -198,9 +198,9 @@ export default function HomePage() {
               <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-50/95 text-[#2563EB] border border-blue-200 tracking-wider uppercase">
                 India&apos;s #1 Plumber Platform
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-5">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.12] tracking-tight mb-5">
                 India ke Plumbers ka{" "}
-                <span className="text-[#2563EB]">Apna Platform</span>
+                <span className="text-gradient-blue">Apna Platform</span>
               </h1>
               <p className="text-base sm:text-lg lg:text-xl text-slate-700 max-w-lg mb-8 leading-relaxed">
                 Training, Certification, Tools aur Support — sab ek jagah
@@ -260,7 +260,7 @@ export default function HomePage() {
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3 text-balance">
               Plumbers ki Problems —{" "}
-              <span className="text-[#2563EB]">Hum Samajhte Hain</span>
+              <span className="text-gradient-blue text-gradient-blue-adaptive">Hum Samajhte Hain</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
               We built Plumber Guru because we heard these struggles, every day.
@@ -295,7 +295,8 @@ export default function HomePage() {
               Platform Solutions
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3 text-balance">
-              Plumber Guru <span className="text-[#2563EB]">kya deta hai?</span>
+              Plumber Guru{" "}
+              <span className="text-gradient-blue text-gradient-blue-adaptive">kya deta hai?</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
               Everything a plumber needs to grow — in one trusted platform.
@@ -388,7 +389,8 @@ export default function HomePage() {
               Trusted Across India
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
-              Plumbers Ki <span className="text-[#2563EB]">Kahaniyan</span>
+              Plumbers Ki{" "}
+              <span className="text-gradient-blue text-gradient-blue-adaptive">Kahaniyan</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-300">
               Real stories from verified plumbers across India.
@@ -443,7 +445,7 @@ export default function HomePage() {
                 NEW EPISODES
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                Plumber Guru <span className="text-blue-400">Podcast</span>
+                Plumber Guru <span className="text-gradient-blue-on-dark">Podcast</span>
               </h2>
               <p className="text-slate-300 mt-1 text-sm">
                 Plumbing ki duniya ki asli baatein — Hindi mein
@@ -508,7 +510,7 @@ export default function HomePage() {
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
               Available in{" "}
-              <span className="text-[#2563EB]">6 Languages</span>
+              <span className="text-gradient-blue text-gradient-blue-adaptive">6 Languages</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-300 mb-8 text-sm">
               Choose your preferred language and get the full experience.
@@ -544,10 +546,12 @@ export default function HomePage() {
 
         <div className="container-pg relative z-10 text-center">
           <FadeUp>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 leading-tight text-balance [text-shadow:0_2px_14px_rgba(255,255,255,0.95)]">
-              Aaj hi join karo —
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 leading-tight text-balance">
+              <span className="[text-shadow:0_2px_14px_rgba(255,255,255,0.95)]">
+                Aaj hi join karo —
+              </span>
               <br />
-              <span className="text-[#2563EB]">
+              <span className="text-gradient-blue">
                 India ke 50,000 plumbers ke saath
               </span>
             </h2>
