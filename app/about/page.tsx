@@ -102,9 +102,9 @@ const PROBLEMS = [
 ];
 
 const TIMELINE = [
-  { year: "2024", title: "Launch", desc: "Plumber Guru platform goes live." },
-  { year: "2025", title: "10k plumbers", desc: "Community growth across major cities." },
-  { year: "2027", title: "1 lakh plumbers", desc: "Training + certification becomes a nationwide engine." },
+  { year: "2026", title: "Launch", desc: "Plumber Guru platform goes live." },
+  { year: "2027", title: "10k plumbers", desc: "Community growth across major cities." },
+  { year: "2028", title: "1 lakh plumbers", desc: "Training + certification becomes a nationwide engine." },
   { year: "2030", title: "All India", desc: "Largest plumber network across India." },
 ];
 

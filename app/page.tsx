@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
+import { HeroStatsBar } from "@/components/HeroStatsBar";
 import {
   Wrench,
   GraduationCap,
@@ -12,9 +13,6 @@ import {
   MapPin,
   AlertTriangle,
   Play,
-  Users,
-  Building2,
-  Headphones,
   Globe,
   ChevronRight,
   CheckCircle2,
@@ -47,13 +45,6 @@ function FadeUp({
 }
 
 /* ─── Data ──────────────────────────────────────────────────────────────── */
-const STATS = [
-  { icon: Users, value: "50,000+", label: "Plumbers" },
-  { icon: Building2, value: "500+", label: "Cities" },
-  { icon: Headphones, value: "24×7", label: "Support" },
-  { icon: Globe, value: "6", label: "Languages" },
-];
-
 const PROBLEMS = [
   {
     title: "Delayed Payments",
@@ -193,28 +184,9 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden">
       {/* ── 1. HERO ───────────────────────────────────────────────────── */}
-      <section className="relative flex flex-col justify-between bg-white overflow-hidden border-b border-gray-100">
+      <section className="relative flex flex-col justify-between bg-gradient-to-b from-white via-[#F4F4EF] to-[#DCDAD3] lg:bg-[#DCDAD3] overflow-hidden border-b border-gray-100">
         {/* Main Hero Area */}
-        <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center lg:min-h-[500px] xl:min-h-[540px]">
-          {/* Desktop crisp right-aligned hero image (no overlay/blur) */}
-          <div
-            className="hidden lg:block absolute inset-0 pointer-events-none select-none"
-            aria-hidden="true"
-          >
-            <div className="relative mx-auto h-full max-w-[1440px]">
-              <Image
-                src="/hero-plumber.jpg"
-                alt="Plumber Guru professional plumber with tools"
-                fill
-                priority
-                unoptimized
-                quality={100}
-                sizes="(min-width: 1024px) 100vw, 0px"
-                className="object-contain object-right-bottom"
-              />
-            </div>
-          </div>
-
+        <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center lg:min-h-[clamp(520px,46vw,840px)]">
           {/* Left-aligned Hero Content */}
           <div className="container-pg relative z-10 pt-12 pb-6 sm:pt-16 sm:pb-8 lg:py-16">
             <motion.div
@@ -223,14 +195,14 @@ export default function HomePage() {
               transition={{ duration: 0.7, ease: "easeOut" }}
               className="max-w-xl lg:max-w-[48%] text-left"
             >
-              <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-[#2563EB] border border-blue-200 tracking-wider uppercase">
+              <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-50/95 text-[#2563EB] border border-blue-200 tracking-wider uppercase">
                 India&apos;s #1 Plumber Platform
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-5">
                 India ke Plumbers ka{" "}
                 <span className="text-[#2563EB]">Apna Platform</span>
               </h1>
-              <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-lg mb-8 leading-relaxed">
+              <p className="text-base sm:text-lg lg:text-xl text-slate-700 max-w-lg mb-8 leading-relaxed">
                 Training, Certification, Tools aur Support — sab ek jagah
               </p>
               <div className="flex flex-col sm:flex-row gap-3.5 sm:items-center">
@@ -242,12 +214,12 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/find-plumber"
-                  className="px-7 py-3.5 rounded-xl border-2 border-slate-300 bg-white hover:border-[#2563EB] hover:bg-blue-50 text-slate-800 hover:text-[#1E40AF] font-semibold text-base text-center transition-colors duration-200 cursor-pointer"
+                  className="px-7 py-3.5 rounded-xl border-2 border-slate-300 bg-white/95 hover:border-[#2563EB] hover:bg-blue-50 text-slate-800 hover:text-[#1E40AF] font-semibold text-base text-center transition-colors duration-200 cursor-pointer"
                 >
                   Find Plumber Near Me
                 </Link>
               </div>
-              <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-600">
+              <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-700">
                 {HERO_TRUST_POINTS.map((point) => (
                   <li key={point} className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" aria-hidden="true" />
@@ -258,40 +230,25 @@ export default function HomePage() {
             </motion.div>
           </div>
 
-          {/* Mobile & Tablet Hero Image (cropped cleanly to the right plumber subject) */}
-          <div className="relative lg:hidden w-full h-[270px] sm:h-[360px] mt-2 overflow-hidden">
-            <Image
-              src="/hero-plumber.jpg"
-              alt="Plumber Guru professional plumber with tools"
-              fill
-              priority
-              unoptimized
-              quality={100}
-              sizes="(max-width: 1023px) 100vw, 0px"
-              className="object-cover object-[85%_bottom] sm:object-right-bottom"
+          {/* Single responsive background video (below text on mobile, full-bleed on desktop) */}
+          <div
+            className="relative w-full h-[270px] sm:h-[360px] mt-2 overflow-hidden pointer-events-none select-none lg:mt-0 lg:h-full lg:absolute lg:inset-0"
+            aria-hidden="true"
+          >
+            <BackgroundVideo
+              src="/hero-bg.mp4"
+              poster="/hero-bg-poster.jpg"
+              className="h-full w-full object-cover object-[88%_68%] sm:object-[right_68%]"
             />
+            {/* Seamless mobile top blend */}
+            <div className="lg:hidden absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#DCDAD3] to-transparent" />
+            {/* Subtle desktop left-side scrim for crisp typography contrast */}
+            <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-white/75 via-white/35 to-transparent" />
           </div>
         </div>
 
         {/* Stats Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="relative z-10 border-t border-blue-900/40 bg-[#0B1730]"
-        >
-          <div className="container-pg py-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-800 text-center">
-              {STATS.map(({ icon: Icon, value, label }) => (
-                <div key={label} className="flex flex-col items-center gap-1 lg:px-6">
-                  <Icon className="w-5 h-5 text-blue-400 mb-1" aria-hidden="true" />
-                  <span className="text-2xl sm:text-3xl font-bold font-heading text-white">{value}</span>
-                  <span className="text-xs font-medium text-blue-200/80 uppercase tracking-wider">{label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        <HeroStatsBar />
       </section>
 
       {/* ── 2. PROBLEMS ───────────────────────────────────────────────── */}
@@ -575,19 +532,14 @@ export default function HomePage() {
       {/* ── 8. FINAL CTA BANNER ───────────────────────────────────────── */}
       <section className="relative flex items-center justify-center min-h-[340px] sm:min-h-[380px] lg:h-[440px] w-full py-10 overflow-hidden bg-white border-t border-slate-100">
         <div
-          className="absolute inset-0 pr-6 sm:pr-10 lg:pr-16 xl:pr-24 pointer-events-none select-none motion-reduce:hidden"
+          className="absolute inset-0 pr-6 sm:pr-10 lg:pr-16 xl:pr-24 pointer-events-none select-none"
           aria-hidden="true"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
+          <BackgroundVideo
+            src="/cta-bg.mp4"
+            lazy
             className="h-full w-full object-contain object-right-bottom"
-          >
-            <source src="/cta-bg.mp4" type="video/mp4" />
-          </video>
+          />
         </div>
 
         <div className="container-pg relative z-10 text-center">
