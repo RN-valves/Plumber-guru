@@ -243,7 +243,7 @@ export default function TrainingPage() {
                     id="lang"
                     value={language}
                     onChange={(e) => setLanguage(e.target.value as Lang)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-4 pr-10 py-3 text-base sm:text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   >
                     <option value="all">Language: All</option>
                     <option value="Hindi">Hindi</option>
@@ -262,7 +262,7 @@ export default function TrainingPage() {
                     id="level"
                     value={level}
                     onChange={(e) => setLevel(e.target.value as Level)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-4 pr-10 py-3 text-base sm:text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   >
                     <option value="all">Level: All</option>
                     <option value="Beginner">Beginner</option>
@@ -280,7 +280,7 @@ export default function TrainingPage() {
                     id="topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value as Topic)}
-                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                    className="w-full appearance-none rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-4 pr-10 py-3 text-base sm:text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   >
                     <option value="all">Topic: All</option>
                     <option value="Leak Fix">Leak Fix</option>
@@ -302,7 +302,7 @@ export default function TrainingPage() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Video ya topic dhundo..."
-                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-11 pr-4 py-3 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 pl-11 pr-4 py-3 text-base sm:text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
                   />
                 </div>
               </div>
@@ -439,7 +439,7 @@ export default function TrainingPage() {
       <section className="py-16 bg-white dark:bg-gray-950">
         <div className="container-pg">
           <FadeUp>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gradient-to-br from-blue-50 via-white to-white dark:from-blue-900/15 dark:via-gray-900 dark:to-gray-900 p-8 sm:p-10 shadow-sm">
+            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gradient-to-br from-blue-50 via-white to-white dark:from-blue-900/15 dark:via-gray-900 dark:to-gray-900 p-5 sm:p-8 lg:p-10 shadow-sm">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div className="max-w-2xl">
                   <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-200 text-blue-700 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800">

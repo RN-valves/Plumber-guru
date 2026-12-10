@@ -21,7 +21,7 @@ export default function ToolsPage() {
   ];
 
   return (
-      <div className="bg-gray-50 dark:bg-gray-900 min-h-[calc(100vh-4rem)] pb-10">
+      <div className="bg-gray-50 dark:bg-gray-900 min-h-[calc(100dvh-4rem)] pb-10">
       <section className="border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950">
         <div className="container-pg py-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -51,7 +51,7 @@ export default function ToolsPage() {
           </div>
 
           {/* Tool tabs */}
-          <div className="mt-6 inline-flex rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-1">
+          <div className="mt-6 flex w-full sm:w-auto sm:inline-flex max-w-full overflow-x-auto scroll-touch rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-1">
             {tabs.map((t) => {
               const Icon = t.icon;
               const active = tab === t.id;
@@ -59,7 +59,7 @@ export default function ToolsPage() {
                 <button
                   key={t.id}
                   onClick={() => setTab(t.id)}
-                  className={`relative inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`relative shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
                     active
                       ? "bg-white dark:bg-gray-950 text-gray-900 dark:text-white shadow-sm"
                       : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"

@@ -457,7 +457,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     ) : null}
 
                     {section.table ? (
-                      <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                      <div className="overflow-x-auto scroll-touch rounded-xl border border-slate-200 dark:border-slate-800">
                         <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                           <caption className="sr-only">
                             {section.table.caption}
@@ -518,7 +518,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                         key={faq.question}
                         className="group rounded-xl border border-slate-200 bg-[#F8FAFC] open:border-blue-300 open:bg-white transition-colors dark:border-slate-800 dark:bg-slate-900 dark:open:border-blue-800"
                       >
-                        <summary className="flex list-none items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-slate-900 dark:text-white cursor-pointer">
+                        <summary className="flex list-none items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-slate-900 dark:text-white cursor-pointer [&::-webkit-details-marker]:hidden">
                           <span>{faq.question}</span>
                           <ChevronDown
                             className="h-4 w-4 shrink-0 text-[#2563EB] transition-transform duration-200 group-open:rotate-180"

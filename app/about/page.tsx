@@ -231,7 +231,7 @@ export default function AboutPage() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {TIMELINE.map((t, i) => (
               <FadeUp key={t.year} delay={i * 0.06}>
                 <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6">
@@ -327,17 +327,17 @@ export default function AboutPage() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {stats.map((s, i) => {
               const Icon = s.icon;
               return (
                 <FadeUp key={s.label} delay={i * 0.06}>
-                  <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-6">
+                  <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 h-full">
                     <Icon className="w-5 h-5 text-[#2563EB]" />
-                    <p className="mt-3 text-3xl font-extrabold text-gray-900 dark:text-white">
+                    <p className="mt-3 text-xl min-[375px]:text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tabular-nums">
                       <AnimatedNumber value={s.value} suffix={s.suffix} />
                     </p>
-                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <p className="mt-1 text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       {s.label}
                     </p>
                   </div>
@@ -365,17 +365,17 @@ export default function AboutPage() {
               <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-7 shadow-sm">
                 <div className="space-y-3 text-sm text-gray-700 dark:text-gray-200">
                   <p className="flex items-start gap-2">
-                    <MapPin className="w-5 h-5 text-[#2563EB] mt-0.5" />
+                    <MapPin className="w-5 h-5 shrink-0 text-[#2563EB] mt-0.5" />
                     <span>
                       Plumber Guru (HQ) — Address placeholder, India
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <Mail className="w-5 h-5 text-[#2563EB] mt-0.5" />
-                    <span>support@plumber-guru.com</span>
+                    <Mail className="w-5 h-5 shrink-0 text-[#2563EB] mt-0.5" />
+                    <span className="break-all sm:break-normal">support@plumber-guru.com</span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <Phone className="w-5 h-5 text-[#2563EB] mt-0.5" />
+                    <Phone className="w-5 h-5 shrink-0 text-[#2563EB] mt-0.5" />
                     <span>+91 99999 99999</span>
                   </p>
                 </div>

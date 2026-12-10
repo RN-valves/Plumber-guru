@@ -126,7 +126,7 @@ export function CustomerDatabase() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm">
+      <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 sm:p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-4">
           <div>
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">
@@ -220,7 +220,7 @@ export function CustomerDatabase() {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm space-y-4">
+      <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-2">
             <div className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-900/20">
@@ -236,14 +236,14 @@ export function CustomerDatabase() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="relative flex-1 sm:flex-none min-w-0">
               <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name, phone, area..."
-                className="pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                className="w-full sm:w-auto pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
               />
             </div>
             <button
@@ -259,8 +259,8 @@ export function CustomerDatabase() {
           </div>
         </div>
 
-        <div className="overflow-x-auto -mx-2">
-          <table className="min-w-full text-[11px] border-collapse">
+        <div className="overflow-x-auto scroll-touch -mx-2">
+          <table className="min-w-[560px] w-full text-[11px] border-collapse">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-900">
                 <th className="px-3 py-2 text-left font-semibold text-gray-600 dark:text-gray-300">

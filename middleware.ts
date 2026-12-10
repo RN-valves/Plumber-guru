@@ -12,6 +12,10 @@ const SKIP_LOCALE_PREFIX = [
   "/api",
   "/_next",
   "/favicon.ico",
+  "/icon",
+  "/apple-icon",
+  "/opengraph-image",
+  "/manifest.webmanifest",
   "/auth",
   "/dashboard",
   "/admin",
@@ -102,6 +106,6 @@ export const config = {
     "/dashboard/:path*",
     "/admin",
     "/admin/:path*",
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|robots.txt|sitemap.xml|opengraph-image|icon$|apple-icon$|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|webmanifest)$).*)",
   ],
 };

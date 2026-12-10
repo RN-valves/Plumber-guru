@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Open_Sans, Poppins } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { SessionProvider } from "@/components/providers/SessionProvider";
@@ -27,6 +27,16 @@ const poppins = Poppins({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
+  ],
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   return getRootMetadata();
 }
@@ -53,7 +63,7 @@ export default async function RootLayout({
           ]}
         />
       </head>
-      <body className="min-h-screen flex flex-col">
+      <body className="min-h-screen min-h-[100dvh] flex flex-col">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

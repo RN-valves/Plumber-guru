@@ -257,7 +257,7 @@ export default function CommunityPage() {
                       }
                       required
                       placeholder="Naam"
-                      className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm"
+                      className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-base sm:text-sm"
                     />
                     <input
                       type="tel"
@@ -267,7 +267,7 @@ export default function CommunityPage() {
                       }
                       required
                       placeholder="Phone"
-                      className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm"
+                      className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-base sm:text-sm"
                     />
                     <input
                       value={womenForm.city}
@@ -276,7 +276,7 @@ export default function CommunityPage() {
                       }
                       required
                       placeholder="City"
-                      className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm"
+                      className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-base sm:text-sm"
                     />
                     <button
                       type="submit"
@@ -349,9 +349,9 @@ export default function CommunityPage() {
                     {p.name}
                   </p>
                   <p className="text-[11px] text-gray-500 dark:text-gray-400">{p.city}</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-0.5 rounded-full">
-                    <BadgeCheck className="w-3 h-3" />
-                    {p.cert}
+                  <span className="mt-2 inline-flex max-w-full items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-0.5 rounded-full">
+                    <BadgeCheck className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{p.cert}</span>
                   </span>
                 </div>
               </FadeUp>

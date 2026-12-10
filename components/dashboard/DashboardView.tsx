@@ -64,7 +64,7 @@ export function DashboardView({
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-col gap-8 lg:flex-row lg:gap-10">
         <aside className="lg:w-52 lg:shrink-0">
-          <nav className="sticky top-24 flex gap-2 overflow-x-auto rounded-2xl border border-gray-200/80 bg-white/80 p-1.5 shadow-sm backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/80 lg:flex-col lg:overflow-visible">
+          <nav className="sticky top-24 flex gap-2 overflow-x-auto scroll-touch rounded-2xl border border-gray-200/80 bg-white/80 p-1.5 shadow-sm backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/80 lg:flex-col lg:overflow-visible">
             {NAV.map((item) => (
               <a
                 key={item.id}
@@ -200,9 +200,9 @@ export function DashboardView({
               {INVOICES.map((inv) => (
                 <div
                   key={inv.id}
-                  className="flex items-center justify-between gap-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-900"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-50 p-4 dark:bg-gray-900"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-gray-900 dark:text-white">
                       {inv.id}
                     </p>
@@ -236,7 +236,7 @@ export function DashboardView({
                   <Link
                     key={tool.label}
                     href={tool.href}
-                    className="group rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
+                    className="group rounded-2xl border border-gray-200/80 bg-white p-4 sm:p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
                   >
                     <div className="flex size-11 items-center justify-center rounded-xl bg-blue-500/10 text-[#2563EB] transition group-hover:bg-[#2563EB] group-hover:text-white">
                       <Icon className="size-5" />

@@ -55,9 +55,9 @@ function StatBox({
   label: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-5">
+    <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-4 sm:p-5">
       <Icon className="w-5 h-5 text-sky-200" />
-      <p className="mt-3 text-2xl font-extrabold text-white">{value}</p>
+      <p className="mt-3 text-xl sm:text-2xl font-extrabold text-white">{value}</p>
       <p className="mt-1 text-xs text-white/70 uppercase tracking-wider">
         {label}
       </p>
@@ -105,7 +105,7 @@ function PriceCard({
             {title}
           </h3>
           <p
-            className={`mt-2 text-3xl font-extrabold ${
+            className={`mt-2 text-2xl sm:text-3xl font-extrabold ${
               highlight ? "text-sky-700" : "text-[#2563EB]"
             }`}
           >
@@ -290,7 +290,7 @@ export default function BrandsPage() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <FadeUp>
               <PriceCard
                 title="Basic"
@@ -348,7 +348,7 @@ export default function BrandsPage() {
           </FadeUp>
 
           <FadeUp>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-7">
+            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-5 sm:p-7">
               <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-gray-700 dark:text-gray-200">
@@ -525,7 +525,7 @@ export default function BrandsPage() {
           </FadeUp>
 
           <FadeUp>
-            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-7">
+            <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-5 sm:p-7">
               <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(
                   [

@@ -151,7 +151,7 @@ export default function LoginPage() {
   const phoneValid = normalizedPhone.length === 10;
 
   return (
-    <div className="min-h-[calc(100vh-8rem)] bg-gray-50 dark:bg-gray-900 py-10 px-4">
+    <div className="min-h-[calc(100dvh-8rem)] bg-gray-50 dark:bg-gray-900 py-10 px-4">
       <div className="max-w-md mx-auto">
         <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 sm:p-8 shadow-sm">
           <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white text-center">
@@ -213,10 +213,12 @@ export default function LoginPage() {
                   <Phone className="w-4 h-4 text-gray-400 absolute left-12 top-1/2 -translate-y-1/2" />
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
                     value={phone}
                     onChange={(e) => handlePhoneChange(e.target.value)}
                     placeholder="Apna mobile number daalo"
-                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-[4.5rem] pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40"
+                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 pl-[4.5rem] pr-4 py-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40"
                     disabled={loading}
                   />
                 </div>

@@ -183,39 +183,53 @@ const HERO_TRUST_POINTS = [
 /* ─── Page Component ────────────────────────────────────────────────────── */
 export default function HomePage() {
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
       {/* ── 1. HERO ───────────────────────────────────────────────────── */}
-      <section className="relative flex flex-col justify-between bg-gradient-to-b from-white via-[#F4F4EF] to-[#DCDAD3] lg:bg-[#DCDAD3] overflow-hidden border-b border-gray-100">
+      <section className="relative flex flex-col justify-between bg-[#DCDAD3] overflow-hidden border-b border-gray-100">
         {/* Main Hero Area */}
-        <div className="relative flex-1 flex flex-col lg:flex-row lg:items-center lg:min-h-[clamp(520px,46vw,840px)]">
+        <div className="relative flex-1 flex flex-col justify-center min-h-[500px] sm:min-h-[520px] md:min-h-[500px] lg:min-h-[clamp(520px,46vw,840px)]">
+          {/* Full-bleed responsive background video across all screen sizes */}
+          <div
+            className="absolute inset-0 overflow-hidden pointer-events-none select-none"
+            aria-hidden="true"
+          >
+            <BackgroundVideo
+              src="/hero-bg.mp4"
+              poster="/hero-bg-poster.jpg"
+              className="h-full w-full object-cover object-[78%_65%] sm:object-[82%_68%] md:object-[right_68%]"
+            />
+            {/* Contrast scrim: soft veil on mobile, left-side scrim on tablet & desktop */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/82 to-white/68 md:bg-gradient-to-r md:from-white/85 md:via-white/50 md:to-transparent lg:from-white/75 lg:via-white/35 lg:to-transparent" />
+          </div>
+
           {/* Left-aligned Hero Content */}
-          <div className="container-pg relative z-10 pt-16 pb-6 sm:pt-20 sm:pb-8 lg:py-16">
+          <div className="container-pg relative z-10 pt-16 pb-12 sm:pt-20 sm:pb-14 md:py-14 lg:py-16">
             <motion.div
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="max-w-xl lg:max-w-[48%] text-left"
+              className="max-w-xl md:max-w-[46%] lg:max-w-[48%] text-left"
             >
               <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-50/95 text-[#2563EB] border border-blue-200 tracking-wider uppercase">
                 India&apos;s #1 Plumber Platform
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.12] tracking-tight mb-5">
+              <h1 className="text-[2rem] min-[375px]:text-4xl sm:text-5xl md:text-[2.5rem] lg:text-6xl font-extrabold text-slate-900 leading-[1.12] tracking-tight mb-5">
                 India ke Plumbers ka{" "}
                 <span className="text-gradient-blue">Apna Platform</span>
               </h1>
-              <p className="text-base sm:text-lg lg:text-xl text-slate-700 max-w-lg mb-8 leading-relaxed">
+              <p className="text-base sm:text-lg md:text-base lg:text-xl text-slate-700 max-w-lg mb-8 leading-relaxed">
                 Training, Certification, Tools aur Support — sab ek jagah
               </p>
-              <div className="flex flex-col sm:flex-row gap-3.5 sm:items-center">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 sm:items-center">
                 <Link
                   href="/auth/register"
-                  className="px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-base text-center transition-colors duration-200 cursor-pointer"
+                  className="px-7 md:px-5 xl:px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-base whitespace-nowrap text-center transition-colors duration-200 cursor-pointer"
                 >
                   Register as Plumber
                 </Link>
                 <Link
                   href="/find-plumber"
-                  className="px-7 py-3.5 rounded-xl border-2 border-slate-300 bg-white/95 hover:border-[#2563EB] hover:bg-blue-50 text-slate-800 hover:text-[#1E40AF] font-semibold text-base text-center transition-colors duration-200 cursor-pointer"
+                  className="px-7 md:px-5 xl:px-7 py-3.5 rounded-xl border-2 border-slate-300 bg-white/95 hover:border-[#2563EB] hover:bg-blue-50 text-slate-800 hover:text-[#1E40AF] font-semibold text-base whitespace-nowrap text-center transition-colors duration-200 cursor-pointer"
                 >
                   Find Plumber Near Me
                 </Link>
@@ -229,22 +243,6 @@ export default function HomePage() {
                 ))}
               </ul>
             </motion.div>
-          </div>
-
-          {/* Single responsive background video (below text on mobile, full-bleed on desktop) */}
-          <div
-            className="relative w-full h-[270px] sm:h-[360px] mt-2 overflow-hidden pointer-events-none select-none lg:mt-0 lg:h-full lg:absolute lg:inset-0"
-            aria-hidden="true"
-          >
-            <BackgroundVideo
-              src="/hero-bg.mp4"
-              poster="/hero-bg-poster.jpg"
-              className="h-full w-full object-cover object-[88%_68%] sm:object-[right_68%]"
-            />
-            {/* Seamless mobile top blend */}
-            <div className="lg:hidden absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#DCDAD3] to-transparent" />
-            {/* Subtle desktop left-side scrim for crisp typography contrast */}
-            <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-white/75 via-white/35 to-transparent" />
           </div>
         </div>
 
@@ -349,7 +347,7 @@ export default function HomePage() {
             </p>
           </FadeUp>
 
-          <div className="relative flex flex-col lg:flex-row gap-8 lg:gap-0 items-start justify-center max-w-4xl mx-auto">
+          <div className="relative flex flex-col lg:flex-row gap-8 lg:gap-0 items-center lg:items-start justify-center max-w-4xl mx-auto">
             {/* Dashed connector line — desktop only */}
             <div
               className="hidden lg:block absolute top-9 left-[calc(16.7%+2rem)] right-[calc(16.7%+2rem)] border-t-2 border-dashed border-blue-300 dark:border-blue-800"
@@ -398,11 +396,11 @@ export default function HomePage() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {TESTIMONIALS.map((t, i) => (
               <FadeUp key={t.name} delay={i * 0.08}>
-                <article className="bg-[#F8FAFC] dark:bg-slate-900 rounded-2xl p-7 border border-slate-200/80 dark:border-slate-800 h-full flex flex-col gap-4">
-                  <div className="flex items-center gap-3">
+                <article className="bg-[#F8FAFC] dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 h-full flex flex-col gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
                     <div className="w-12 h-12 rounded-xl bg-[#1E40AF] flex items-center justify-center text-white font-heading font-bold text-sm shrink-0">
                       {t.initials}
                     </div>
@@ -452,7 +450,7 @@ export default function HomePage() {
                 Plumbing ki duniya ki asli baatein — Hindi mein
               </p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <a
                 href="https://open.spotify.com"
                 target="_blank"
@@ -473,7 +471,7 @@ export default function HomePage() {
             </div>
           </FadeUp>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {EPISODES.map((ep, i) => (
               <FadeUp key={ep.title} delay={i * 0.08}>
                 <div className="group bg-slate-900/90 hover:bg-slate-800/90 rounded-2xl p-6 border border-slate-800 hover:border-blue-500/60 transition-colors duration-200 flex flex-col gap-4 h-full">
@@ -538,19 +536,19 @@ export default function HomePage() {
       {/* ── 8. FINAL CTA BANNER ───────────────────────────────────────── */}
       <section className="relative flex items-center justify-center min-h-[340px] sm:min-h-[380px] lg:h-[440px] w-full py-10 overflow-hidden bg-white border-t border-slate-100">
         <div
-          className="absolute inset-0 pr-6 sm:pr-10 lg:pr-16 xl:pr-24 pointer-events-none select-none"
+          className="absolute inset-0 pr-0 sm:pr-10 lg:pr-16 xl:pr-24 pointer-events-none select-none"
           aria-hidden="true"
         >
           <BackgroundVideo
             src="/cta-bg.mp4"
             lazy
-            className="h-full w-full object-contain object-right-bottom"
+            className="h-full w-full object-contain object-right-bottom opacity-35 sm:opacity-65 lg:opacity-100"
           />
         </div>
 
         <div className="container-pg relative z-10 text-center">
           <FadeUp>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 leading-tight text-balance">
+            <h2 className="text-2xl min-[375px]:text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 leading-tight text-balance">
               <span className="[text-shadow:0_2px_14px_rgba(255,255,255,0.95)]">
                 Aaj hi join karo —
               </span>
@@ -559,19 +557,19 @@ export default function HomePage() {
                 India ke 50,000 plumbers ke saath
               </span>
             </h2>
-            <p className="text-slate-700 font-medium text-lg mb-10 max-w-xl mx-auto [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
+            <p className="text-slate-700 font-medium text-base sm:text-lg mb-8 sm:mb-10 max-w-xl mx-auto [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
               Free registration. Instant access to training, certification, tools and 24×7 support.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center">
               <Link
                 href="/auth/register"
-                className="px-10 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-base transition-colors duration-200 cursor-pointer shadow-md shadow-blue-600/20"
+                className="px-6 sm:px-10 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-base transition-colors duration-200 cursor-pointer shadow-md shadow-blue-600/20"
               >
                 Register as Plumber — Free
               </Link>
               <Link
                 href="/find-plumber"
-                className="px-10 py-4 rounded-xl border-2 border-slate-300 bg-white/95 text-slate-900 hover:border-[#2563EB] hover:text-[#1E40AF] font-semibold text-base transition-colors duration-200 cursor-pointer"
+                className="px-6 sm:px-10 py-4 rounded-xl border-2 border-slate-300 bg-white/95 text-slate-900 hover:border-[#2563EB] hover:text-[#1E40AF] font-semibold text-base transition-colors duration-200 cursor-pointer"
               >
                 Find a Plumber
               </Link>

@@ -73,8 +73,16 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
   }
 
   h1,
@@ -92,8 +100,61 @@
     @apply outline-none ring-2 ring-[#2563EB] ring-offset-2 ring-offset-background;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* Responsive media safety */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  /* Apple / iOS touch feel & zero 300ms tap delay */
+  a,
+  button,
+  summary,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Prevent unwanted text selection on interactive controls */
+  button,
+  [role="button"],
+  [role="tab"],
+  summary {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Hide native Safari disclosure marker when using custom icons */
+  summary.list-none::-webkit-details-marker,
+  summary.list-none::marker {
+    display: none;
+  }
+
+  /* Normalize Safari search/date input quirks */
+  input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="date"],
+  input[type="time"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Prevent iOS Safari automatic zoom when focusing form controls < 16px */
+  @supports (-webkit-touch-callout: none) {
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: max(16px, 1rem) !important;
+      }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -125,6 +186,7 @@
     background-image: linear-gradient(105deg, #3b82f6 0%, #2563eb 38%, #1e3a8a 75%, #0b1730 100%);
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
@@ -138,14 +200,44 @@
     background-image: linear-gradient(105deg, #7dd3fc 0%, #3b82f6 55%, #1d4ed8 100%);
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
 
-  /* Container max width */
+  /* Container max width with iPhone landscape safe-area insets */
   .container-pg {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  @media (min-width: 640px) {
+    .container-pg {
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-pg {
+      padding-left: max(2rem, env(safe-area-inset-left));
+      padding-right: max(2rem, env(safe-area-inset-right));
+    }
+  }
+
+  /* Apple Safe Area & Touch Scroll Helpers */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .scroll-touch {
+    -webkit-overflow-scrolling: touch;
   }
 
   @keyframes shake {

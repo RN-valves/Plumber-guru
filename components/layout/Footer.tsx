@@ -70,7 +70,7 @@ function InstagramIcon({ className }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="bg-[#0B1730] text-white border-t border-blue-900/40" aria-label="Site footer">
-      <div className="container-pg pt-14 pb-8">
+      <div className="container-pg pt-14 pb-[max(2rem,env(safe-area-inset-bottom))]">
         {/* Brand + Tagline + Visible Contact Info */}
         <div className="mb-10 pb-8 border-b border-slate-800/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-5">
@@ -94,9 +94,9 @@ export function Footer() {
             </a>
             <a
               href="mailto:support@plumber-guru.com"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-slate-200 hover:border-blue-400 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex max-w-full items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-slate-200 hover:border-blue-400 hover:text-white transition-colors cursor-pointer break-all sm:break-normal"
             >
-              <Mail className="w-4 h-4 text-blue-400" aria-hidden="true" />
+              <Mail className="w-4 h-4 shrink-0 text-blue-400" aria-hidden="true" />
               support@plumber-guru.com
             </a>
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500/15 border border-blue-400/30 px-3 py-2 text-blue-200 font-medium">
@@ -118,7 +118,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-300 hover:text-blue-400 transition-colors cursor-pointer"
+                      className="inline-block py-0.5 text-sm text-slate-300 hover:text-blue-400 transition-colors cursor-pointer"
                       {...(link.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {link.label}
@@ -138,13 +138,13 @@ export function Footer() {
           </p>
 
           {/* Social Icons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1">
             <a
               href="https://wa.me/919999999999"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="text-slate-400 hover:text-green-400 transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-400 hover:text-green-400 transition-colors cursor-pointer"
             >
               <WhatsAppIcon className="w-5 h-5" />
             </a>
@@ -153,7 +153,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube"
-              className="text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
             >
               <YouTubeIcon className="w-5 h-5" />
             </a>
@@ -162,7 +162,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="text-slate-400 hover:text-pink-500 transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-400 hover:text-pink-500 transition-colors cursor-pointer"
             >
               <InstagramIcon className="w-5 h-5" />
             </a>

@@ -217,11 +217,14 @@ export function createRootMetadata(ctx: SeoContext = DEFAULT_CTX): Metadata {
     },
     icons: {
       icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+        { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+        { url: "/favicon-144x144.png", sizes: "144x144", type: "image/png" },
         { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+        { url: "/favicon.ico", sizes: "any" },
       ],
-      shortcut: ["/favicon.ico"],
+      shortcut: [{ url: "/favicon.ico" }],
       apple: [
         { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
       ],
@@ -246,13 +249,19 @@ export async function getRootMetadata(): Promise<Metadata> {
 }
 
 export function organizationJsonLd(ctx: SeoContext = DEFAULT_CTX) {
-  const logo = ctx.ogImageUrl || `${ctx.siteUrl}/opengraph-image`;
+  const logoUrl = `${ctx.siteUrl}/icon-512.png`;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: ctx.siteName,
     url: ctx.siteUrl,
-    logo,
+    logo: {
+      "@type": "ImageObject",
+      url: logoUrl,
+      width: 512,
+      height: 512,
+    },
+    image: logoUrl,
     description: ctx.description,
     email: ctx.email,
     telephone: ctx.phone,
@@ -283,6 +292,12 @@ export function websiteJsonLd(ctx: SeoContext = DEFAULT_CTX) {
       "@type": "Organization",
       name: ctx.siteName,
       url: ctx.siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${ctx.siteUrl}/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
     },
   };
 }

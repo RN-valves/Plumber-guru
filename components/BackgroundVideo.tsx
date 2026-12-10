@@ -31,6 +31,11 @@ export function BackgroundVideo({
     const video = videoRef.current;
     if (!video) return;
 
+    // Ensure iOS Safari recognizes muted/inline playback after SSR hydration
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute("webkit-playsinline", "true");
+
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const syncPlayback = () => {
@@ -79,6 +84,7 @@ export function BackgroundVideo({
     <video
       ref={videoRef}
       src={activeSrc}
+      autoPlay
       loop
       muted
       playsInline

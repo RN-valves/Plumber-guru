@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
@@ -52,9 +52,23 @@ export function Navbar() {
   const [langOpen, setLangOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const activeLangCode = activeLocaleFromPath(pathname);
   const isHomePage = pathname === "/";
   const showHeroOverhangLogo = isHomePage && !isPastHeroTop && !mobileOpen;
+
+  const closeAllDropdowns = () => {
+    setMoreOpen(false);
+    setLangOpen(false);
+    setAccountOpen(false);
+  };
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMoreOpen(false);
+    setLangOpen(false);
+    setAccountOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,26 +89,56 @@ export function Navbar() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    const handlePointerDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        closeAllDropdowns();
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeAllDropdowns();
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   const langButtonLabel =
     activeLangCode === "en" ? "EN" : activeLangCode.toUpperCase();
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b ${
+        ref={headerRef}
+        className={`fixed top-0 left-0 right-0 z-50 pt-safe transition-all duration-200 border-b ${
           isScrolled
             ? "bg-white/95 backdrop-blur-md border-slate-200 shadow-sm dark:bg-slate-950/95 dark:border-slate-800"
             : "bg-white border-slate-100 dark:bg-slate-950 dark:border-slate-800/80"
         }`}
       >
         <div className="container-pg">
-          <div className="flex h-16 items-center justify-between gap-4">
+          <div className="flex h-16 items-center justify-between gap-2 lg:gap-3 xl:gap-4">
             <Logo
               priority
               sizes="(max-width: 640px) 128px, 180px"
               className={`relative z-50 origin-left transition-transform duration-300 ease-out will-change-transform ${
                 showHeroOverhangLogo
-                  ? "translate-y-[26px] scale-[1.55] sm:translate-y-[30px] sm:scale-[1.7] lg:translate-y-[32px] lg:scale-[1.85]"
+                  ? "translate-y-[18px] scale-[1.32] min-[375px]:translate-y-[24px] min-[375px]:scale-[1.5] sm:translate-y-[30px] sm:scale-[1.7] lg:translate-y-[32px] lg:scale-[1.85]"
                   : "translate-y-0 scale-100"
               }`}
               imageClassName={`h-14 max-w-none sm:h-[3.75rem] lg:h-16 transition-[filter] duration-300 ${
@@ -105,7 +149,7 @@ export function Navbar() {
             />
 
             <nav
-              className="hidden lg:flex items-center gap-1"
+              className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0"
               aria-label="Main navigation"
             >
               {NAV_LINKS.map((link) => {
@@ -116,7 +160,7 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+                    className={`whitespace-nowrap px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-medium rounded-lg transition-colors cursor-pointer ${
                       isActive
                         ? "bg-blue-50 text-[#1E40AF] font-semibold dark:bg-blue-950/60 dark:text-blue-300"
                         : "text-slate-700 hover:text-[#2563EB] hover:bg-blue-50/70 dark:text-slate-200 dark:hover:bg-slate-800"
@@ -129,8 +173,13 @@ export function Navbar() {
 
               <div className="relative">
                 <button
-                  onClick={() => setMoreOpen((v) => !v)}
-                  className="flex items-center gap-0.5 px-2.5 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-[#2563EB] hover:bg-blue-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen((v) => !v);
+                    setLangOpen(false);
+                    setAccountOpen(false);
+                  }}
+                  className="flex items-center gap-0.5 whitespace-nowrap px-2 xl:px-2.5 py-2 text-[13px] xl:text-sm font-medium text-gray-700 rounded-md hover:text-[#2563EB] hover:bg-blue-50 transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
                   aria-haspopup="menu"
                   aria-expanded={moreOpen}
                 >
@@ -145,14 +194,13 @@ export function Navbar() {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
                       className="absolute left-0 mt-1 w-48 rounded-lg border border-gray-100 bg-white py-1 shadow-lg dark:bg-gray-900 dark:border-gray-700 z-50"
-                      onMouseLeave={() => setMoreOpen(false)}
                     >
                       {MORE_LINKS.map((link) => (
                         <li key={link.href}>
                           <Link
                             href={link.href}
                             onClick={() => setMoreOpen(false)}
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] dark:text-gray-200 dark:hover:bg-gray-800"
+                            className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] dark:text-gray-200 dark:hover:bg-gray-800"
                           >
                             {link.label}
                           </Link>
@@ -164,11 +212,16 @@ export function Navbar() {
               </div>
             </nav>
 
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
               <div className="relative">
                 <button
-                  onClick={() => setLangOpen((v) => !v)}
-                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:border-gray-700"
+                  type="button"
+                  onClick={() => {
+                    setLangOpen((v) => !v);
+                    setMoreOpen(false);
+                    setAccountOpen(false);
+                  }}
+                  className="flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:border-gray-700"
                   aria-haspopup="listbox"
                   aria-expanded={langOpen}
                 >
@@ -220,15 +273,20 @@ export function Navbar() {
 
               <Link
                 href="/training"
-                className="px-4 py-2 text-sm font-semibold text-white rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors shadow-sm"
+                className="whitespace-nowrap px-3.5 xl:px-4 py-2 text-sm font-semibold text-white rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors shadow-sm"
               >
                 Explore
               </Link>
 
               <div className="relative">
                 <button
-                  onClick={() => setAccountOpen((v) => !v)}
-                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:border-gray-700"
+                  type="button"
+                  onClick={() => {
+                    setAccountOpen((v) => !v);
+                    setMoreOpen(false);
+                    setLangOpen(false);
+                  }}
+                  className="flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 text-sm font-medium text-gray-700 rounded-md border border-gray-200 hover:border-blue-300 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:border-gray-700"
                   aria-haspopup="menu"
                   aria-expanded={accountOpen}
                 >
@@ -243,7 +301,6 @@ export function Navbar() {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.15 }}
                       className="absolute right-0 mt-1 w-48 rounded-lg border border-gray-100 bg-white py-1 shadow-lg dark:bg-gray-900 dark:border-gray-700 z-50"
-                      onMouseLeave={() => setAccountOpen(false)}
                     >
                       {status === "authenticated" ? (
                         <>
@@ -322,7 +379,8 @@ export function Navbar() {
             </div>
 
             <button
-              className="lg:hidden p-2 rounded-md text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
+              type="button"
+              className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-md text-gray-700 hover:bg-blue-50 hover:text-[#2563EB] transition-colors dark:text-gray-200 dark:hover:bg-gray-800"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
@@ -344,7 +402,7 @@ export function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "tween", duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-white dark:bg-gray-900 flex flex-col pt-16 lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 h-[100dvh] bg-white dark:bg-gray-900 flex flex-col pt-[calc(4rem+env(safe-area-inset-top))] lg:hidden overflow-y-auto overscroll-contain scroll-touch"
           >
             <nav className="flex flex-col px-6 pt-6 gap-1 flex-1">
               <Link
@@ -412,7 +470,7 @@ export function Navbar() {
               </div>
             </nav>
 
-            <div className="px-6 pb-8 flex flex-col gap-3">
+            <div className="px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 flex flex-col gap-3">
               <Link
                 href="/training"
                 onClick={() => setMobileOpen(false)}
@@ -472,7 +530,7 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      <div className="h-16" aria-hidden="true" />
+      <div className="h-[calc(4rem+env(safe-area-inset-top))]" aria-hidden="true" />
     </>
   );
 }

@@ -129,7 +129,7 @@ export default function CertificationPage() {
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {CERTS.map((c, i) => {
               const Icon = c.icon;
               return (
@@ -170,7 +170,7 @@ export default function CertificationPage() {
                         </ul>
                       </div>
                       
-                      <div className="mt-4 pt-4 border-t border-gray-150 dark:border-gray-800 text-[11px] text-gray-500 dark:text-gray-400 flex items-center justify-between">
+                      <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-500 dark:text-gray-400 flex items-center justify-between">
                         <span>Auto-awarded</span>
                         <span className="font-semibold text-emerald-600">Free</span>
                       </div>

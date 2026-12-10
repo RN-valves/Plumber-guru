@@ -127,7 +127,7 @@ export default async function BlogIndexPage() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:justify-end gap-3 lg:col-span-5">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap lg:justify-end gap-3 lg:col-span-5">
               <Link
                 href="/training"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] cursor-pointer"

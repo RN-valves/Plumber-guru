@@ -142,9 +142,9 @@ export default function SupportPage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
               <span className="relative inline-flex rounded-full h-3 w-3 bg-white" />
             </span>
-            <div className="flex items-center gap-2">
-              <Headphones className="w-5 h-5" />
-              <p className="text-lg sm:text-xl font-extrabold tracking-tight">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Headphones className="w-5 h-5 shrink-0" />
+              <p className="text-base sm:text-xl font-extrabold tracking-tight">
                 24×7 Helpline:{" "}
                 <a href="tel:18000000000" className="underline underline-offset-4">
                   1800-XXX-XXXX
@@ -210,7 +210,7 @@ export default function SupportPage() {
           <FadeUp>
             <div className="rounded-3xl border-2 border-dashed border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-900/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div className="flex items-start gap-4">
-                <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-600 text-white">
+                <span className="flex shrink-0 items-center justify-center w-14 h-14 rounded-2xl bg-emerald-600 text-white">
                   <MessageCircle className="w-7 h-7" />
                 </span>
                 <div>

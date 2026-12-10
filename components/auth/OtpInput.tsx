@@ -42,7 +42,25 @@ export function OtpInput({
   };
 
   const handleChange = (index: number, raw: string) => {
-    const char = raw.replace(/\D/g, "").slice(-1);
+    const digits = raw.replace(/\D/g, "");
+    // Support iOS Safari SMS AutoFill & multi-digit paste into input 0
+    if (digits.length > 1) {
+      const sliced = digits.slice(0, length);
+      const next = Array(length).fill("");
+      sliced.split("").forEach((c, i) => {
+        next[i] = c;
+      });
+      valuesRef.current = next;
+      next.forEach((c, i) => {
+        const el = inputsRef.current[i];
+        if (el) el.value = c;
+      });
+      focusInput(Math.min(sliced.length, length - 1));
+      tryComplete(next);
+      return;
+    }
+
+    const char = digits.slice(-1);
     if (!char) {
       setDigit(index, "");
       return;
@@ -99,7 +117,7 @@ export function OtpInput({
     <div className="space-y-2">
       <div
         className={cn(
-          "flex gap-2 sm:gap-3 justify-center",
+          "flex gap-1.5 min-[375px]:gap-2 sm:gap-3 justify-center",
           hasError && "animate-shake"
         )}
       >
@@ -112,7 +130,7 @@ export function OtpInput({
             type="text"
             inputMode="numeric"
             autoComplete={i === 0 ? "one-time-code" : "off"}
-            maxLength={1}
+            maxLength={i === 0 ? length : 1}
             disabled={isLoading}
             defaultValue=""
             onChange={(e) => handleChange(i, e.target.value)}
@@ -120,7 +138,7 @@ export function OtpInput({
             onPaste={handlePaste}
             aria-invalid={hasError || undefined}
             className={cn(
-              "w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl border bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 disabled:opacity-50 transition-colors",
+              "w-10 h-11 min-[375px]:w-11 min-[375px]:h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl border bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 disabled:opacity-50 transition-colors",
               hasError
                 ? "border-red-500 ring-2 ring-red-500/20"
                 : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"

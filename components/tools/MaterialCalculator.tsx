@@ -49,7 +49,7 @@ export function MaterialCalculator() {
   );
 
   return (
-    <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm space-y-6">
+    <div className="rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 sm:p-6 shadow-sm space-y-6">
       <div className="flex items-start gap-3">
         <div className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-blue-50 dark:bg-blue-900/20">
           <Calculator className="w-5 h-5 text-[#2563EB]" />
@@ -99,7 +99,7 @@ export function MaterialCalculator() {
           <label className="text-xs font-semibold text-gray-700 dark:text-gray-200">
             Work type
           </label>
-          <div className="mt-1 flex gap-2">
+          <div className="mt-1 flex flex-wrap gap-2">
             {(["Bathroom", "Kitchen", "Full house"] as WorkType[]).map((t) => (
               <button
                 key={t}

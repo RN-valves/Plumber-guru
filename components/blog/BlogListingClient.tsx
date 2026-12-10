@@ -167,7 +167,7 @@ export function BlogListingClient({ posts }: BlogListingClientProps) {
 
       {/* Filter & Search Bar */}
       <section aria-label="Filter blog articles" className="space-y-6">
-        <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 md:flex-row md:items-center md:justify-between dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Blog categories">
             {categories.map((cat) => {
               const active = selectedCategory === cat;
@@ -190,7 +190,7 @@ export function BlogListingClient({ posts }: BlogListingClientProps) {
             })}
           </div>
 
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full md:w-72">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
@@ -201,7 +201,7 @@ export function BlogListingClient({ posts }: BlogListingClientProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search pipe fixes, tips, stories..."
               aria-label="Search blog articles"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E40AF] focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E40AF] focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
             {query ? (
               <button

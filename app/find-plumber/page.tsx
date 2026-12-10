@@ -59,18 +59,20 @@ function PlumberCard({
   return (
     <article className="rounded-2xl border border-gray-100 dark:border-gray-800 p-5 hover:border-blue-200 dark:hover:border-blue-800 transition-colors bg-white dark:bg-gray-900 flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <div className="w-11 h-11 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-700 dark:text-blue-300 font-bold text-sm shrink-0">
             {initials(plumber.name)}
           </div>
-          <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white leading-tight">
+          <div className="min-w-0">
+            <h3 className="font-semibold text-gray-900 dark:text-white leading-tight truncate">
               {plumber.name}
             </h3>
-            <p className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              <MapPin className="w-3 h-3" />
-              {plumber.city}
-              {plumber.state ? `, ${plumber.state}` : ""}
+            <p className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">
+              <MapPin className="w-3 h-3 shrink-0" />
+              <span className="truncate">
+                {plumber.city}
+                {plumber.state ? `, ${plumber.state}` : ""}
+              </span>
             </p>
           </div>
         </div>
@@ -82,7 +84,7 @@ function PlumberCard({
         )}
       </div>
 
-      <div className="flex items-center gap-3 text-sm">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span className="flex items-center gap-1 text-amber-600">
           <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
           {plumber.rating > 0 ? plumber.rating.toFixed(1) : "New"}
@@ -194,7 +196,7 @@ export default function FindPlumberPage() {
   }
 
   return (
-    <main className="pb-16">
+    <div className="pb-16">
       {/* Hero / Search */}
       <section className="bg-gradient-to-br from-blue-50 to-white dark:from-gray-900 dark:to-gray-950 py-12 sm:py-16">
         <div className="container-pg">
@@ -308,6 +310,6 @@ export default function FindPlumberPage() {
           </Link>
         </p>
       </section>
-    </main>
+    </div>
   );
 }

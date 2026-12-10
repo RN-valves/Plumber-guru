@@ -25,7 +25,7 @@ export function AdminShell({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#f8fafc] dark:bg-gray-950">
+    <div className="flex min-h-[100dvh] bg-[#f8fafc] dark:bg-gray-950">
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(37,99,235,0.08),_transparent_50%),radial-gradient(ellipse_at_bottom_left,_rgba(59,130,246,0.05),_transparent_50%)]"
         aria-hidden
@@ -51,7 +51,7 @@ export function AdminShell({
         </SheetContent>
       </Sheet>
 
-      <div className="relative z-10 flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[260px]">
+      <div className="relative z-10 flex min-h-[100dvh] min-w-0 flex-1 flex-col lg:pl-[260px]">
         <TopBar
           onMenuClick={() => setMobileNavOpen(true)}
           adminName={adminName}
@@ -60,7 +60,7 @@ export function AdminShell({
         <Suspense fallback={null}>
           <LoginSuccessBanner />
         </Suspense>
-        <main className="flex-1 overflow-y-auto p-4 md:p-8">{children}</main>
+        <main className="flex-1 overflow-x-clip overflow-y-auto p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:p-8">{children}</main>
       </div>
     </div>
   );

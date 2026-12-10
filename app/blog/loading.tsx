@@ -1,6 +1,6 @@
 export default function BlogLoading() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950">
+    <div className="min-h-[100dvh] bg-[#F8FAFC] dark:bg-slate-950">
       <div className="border-b border-blue-100 bg-[#EFF6FF] py-14 dark:border-slate-800 dark:bg-slate-900">
         <div className="container-pg space-y-4">
           <div className="h-5 w-32 animate-pulse rounded-full bg-blue-200/70 dark:bg-slate-800" />

@@ -7,7 +7,22 @@ export const alt = `${SITE.name} — ${SITE.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...Array.from(bytes.subarray(i, i + chunkSize)));
+  }
+  return btoa(binary);
+}
+
+export default async function OpenGraphImage() {
+  const logoBuffer = await fetch(
+    new URL("../public/icon-192.png", import.meta.url)
+  ).then((res) => res.arrayBuffer());
+  const logoSrc = `data:image/png;base64,${arrayBufferToBase64(logoBuffer)}`;
+
   return new ImageResponse(
     (
       <div
@@ -22,24 +37,23 @@ export default function OpenGraphImage() {
           color: "white",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logoSrc}
+            width={96}
+            height={96}
+            alt={SITE.name}
             style={{
-              width: 72,
-              height: 72,
-              borderRadius: 18,
-              background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 32,
-              fontWeight: 800,
+              width: 96,
+              height: 96,
+              borderRadius: 20,
+              background: "white",
+              padding: 4,
             }}
-          >
-            PG
-          </div>
+          />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 36, fontWeight: 800 }}>{SITE.name}</div>
+            <div style={{ fontSize: 38, fontWeight: 800 }}>{SITE.name}</div>
             <div style={{ fontSize: 22, color: "#60A5FA", fontWeight: 600 }}>
               {SITE.tagline}
             </div>

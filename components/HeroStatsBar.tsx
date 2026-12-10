@@ -82,7 +82,7 @@ export function HeroStatsBar() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3, duration: 0.5 }}
-      className="relative z-10 border-t border-blue-900/40 bg-[#0B1730]"
+      className="relative z-10 overflow-x-clip border-t border-blue-900/40 bg-[#0B1730]"
     >
       <div className="container-pg py-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-800 text-center">

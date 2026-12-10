@@ -568,7 +568,7 @@ function SaveBar({
   label: string;
 }) {
   return (
-    <div className="sticky bottom-0 flex justify-end border-t border-border bg-gray-50/95 py-4 backdrop-blur dark:bg-gray-900/95">
+    <div className="sticky bottom-0 flex justify-end border-t border-border bg-gray-50/95 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur dark:bg-gray-900/95">
       <Button className="gap-2" onClick={onSave} disabled={saving}>
         {saving ? (
           <Loader2 className="size-4 animate-spin" />

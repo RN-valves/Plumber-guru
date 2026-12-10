@@ -81,7 +81,7 @@ export function QuotationTemplate() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8">
       {/* Form side */}
-      <div className="no-print rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm space-y-6">
+      <div className="no-print rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 sm:p-6 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">
             Quotation Template
@@ -229,10 +229,10 @@ export function QuotationTemplate() {
       </div>
 
       {/* Preview side */}
-      <div className="rounded-3xl border border-dashed border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm">
+      <div className="rounded-3xl border border-dashed border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 sm:p-6 shadow-sm">
         <div className="max-w-lg mx-auto text-[11px]">
-          <header className="border-b border-gray-200 dark:border-gray-800 pb-4 mb-4 flex items-start justify-between gap-3">
-            <div>
+          <header className="border-b border-gray-200 dark:border-gray-800 pb-4 mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
               <h1 className="text-lg font-extrabold tracking-tight text-gray-900 dark:text-white">
                 QUOTATION
               </h1>
@@ -240,7 +240,7 @@ export function QuotationTemplate() {
                 Generated via Plumber Guru
               </p>
             </div>
-            <div className="text-right">
+            <div className="text-left sm:text-right min-w-0 break-words">
               <p className="font-semibold text-gray-900 dark:text-white">
                 For: {customerName || "Customer"}
               </p>
@@ -253,7 +253,8 @@ export function QuotationTemplate() {
             </div>
           </header>
 
-          <table className="w-full text-[11px] border-collapse mb-4">
+          <div className="overflow-x-auto scroll-touch mb-4">
+          <table className="w-full min-w-[280px] text-[11px] border-collapse">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-900">
                 <th className="border border-gray-200 dark:border-gray-800 px-2 py-1 text-left">
@@ -293,6 +294,7 @@ export function QuotationTemplate() {
               })}
             </tbody>
           </table>
+          </div>
 
           <div className="flex flex-col items-end text-xs mb-4">
             <div className="flex justify-between gap-6 w-full max-w-xs border-t border-gray-200 dark:border-gray-800 pt-1 mt-1">

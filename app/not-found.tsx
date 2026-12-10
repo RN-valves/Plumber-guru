@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function NotFound() {
   return (
-    <main className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-20 text-center">
+    <div className="min-h-[60dvh] flex flex-col items-center justify-center px-4 py-20 text-center">
       <span className="flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-500 mb-6">
         <Wrench className="w-8 h-8 text-white" strokeWidth={2.5} />
       </span>
@@ -46,6 +46,6 @@ export default function NotFound() {
           Admin
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

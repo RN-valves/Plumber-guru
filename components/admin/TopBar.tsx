@@ -132,7 +132,7 @@ export function TopBar({ onMenuClick, adminName, adminImage }: TopBarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-gray-200/80 bg-white/80 px-4 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-950/80 md:gap-4 md:px-8">
+    <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center gap-3 border-b border-gray-200/80 bg-white/80 px-4 pt-safe backdrop-blur-xl dark:border-gray-800 dark:bg-gray-950/80 md:gap-4 md:px-8">
       <Button
         type="button"
         variant="ghost"
@@ -214,7 +214,7 @@ export function TopBar({ onMenuClick, adminName, adminImage }: TopBarProps) {
             {NOTIFICATIONS.length}
           </Badge>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-80">
+        <DropdownMenuContent align="end" className="w-[min(20rem,calc(100vw-1.5rem))]">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Notifications</DropdownMenuLabel>
           </DropdownMenuGroup>

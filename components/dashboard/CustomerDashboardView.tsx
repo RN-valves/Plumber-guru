@@ -88,7 +88,7 @@ export function CustomerDashboardView({
       </div>
 
       <section className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-950 sm:p-8">
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">
               Recommended plumbers
@@ -102,7 +102,7 @@ export function CustomerDashboardView({
             View all <ArrowRight className="size-4" />
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {RECENT_PLUMBERS.map((p) => (
             <div
               key={p.name}

@@ -92,7 +92,7 @@ export function InvoiceGenerator() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8">
       {/* Form */}
-      <div className="no-print rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm space-y-6">
+      <div className="no-print rounded-3xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 sm:p-6 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">
             Invoice Generator
@@ -325,10 +325,10 @@ export function InvoiceGenerator() {
       </div>
 
       {/* Preview */}
-      <div className="rounded-3xl border border-dashed border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm print:w-full print:border-none print:shadow-none">
+      <div className="rounded-3xl border border-dashed border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 sm:p-6 shadow-sm print:w-full print:border-none print:shadow-none">
         <div className="max-w-lg mx-auto print:max-w-full print:text-black">
-          <header className="border-b border-gray-200 dark:border-gray-800 pb-4 mb-4 flex items-start justify-between gap-3">
-            <div>
+          <header className="border-b border-gray-200 dark:border-gray-800 pb-4 mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
               <h1 className="text-lg font-extrabold tracking-tight text-gray-900 dark:text-white">
                 TAX INVOICE
               </h1>
@@ -336,14 +336,14 @@ export function InvoiceGenerator() {
                 Generated via Plumber Guru Digital Tools
               </p>
             </div>
-            <div className="text-right text-xs">
+            <div className="text-left sm:text-right text-xs min-w-0 break-words">
               <p className="font-bold text-gray-900 dark:text-white">{plumberName}</p>
               <p className="text-gray-600 dark:text-gray-300">{plumberPhone}</p>
             </div>
           </header>
 
-          <section className="grid grid-cols-2 gap-4 text-xs mb-4">
-            <div>
+          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-4">
+            <div className="min-w-0 break-words">
               <p className="font-semibold text-gray-800 dark:text-gray-100">
                 Bill To:
               </p>
@@ -359,7 +359,7 @@ export function InvoiceGenerator() {
                 </p>
               )}
             </div>
-            <div className="text-right">
+            <div className="text-left sm:text-right">
               <p className="font-semibold text-gray-800 dark:text-gray-100">
                 Invoice Date
               </p>
@@ -372,7 +372,8 @@ export function InvoiceGenerator() {
             </div>
           </section>
 
-          <table className="w-full text-[11px] border-collapse mb-4">
+          <div className="overflow-x-auto scroll-touch mb-4">
+          <table className="w-full min-w-[280px] text-[11px] border-collapse">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-900">
                 <th className="border border-gray-200 dark:border-gray-800 px-2 py-1 text-left">
@@ -412,6 +413,7 @@ export function InvoiceGenerator() {
               })}
             </tbody>
           </table>
+          </div>
 
           <div className="flex flex-col items-end text-xs gap-1 mb-4">
             <div className="flex justify-between gap-6 w-full max-w-xs">

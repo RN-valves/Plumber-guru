@@ -309,7 +309,7 @@ export default function RegisterPage() {
     );
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-slate-50/70 dark:bg-slate-950 py-10 sm:py-14 px-4">
+    <div className="min-h-[calc(100dvh-4rem)] bg-slate-50/70 dark:bg-slate-950 py-10 sm:py-14 px-4">
       <div className="mx-auto w-full max-w-[440px]">
         <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
           {/* Minimal Header */}
