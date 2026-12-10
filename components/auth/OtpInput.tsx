@@ -111,24 +111,29 @@ export function OtpInput({
             }}
             type="text"
             inputMode="numeric"
+            autoComplete={i === 0 ? "one-time-code" : "off"}
             maxLength={1}
             disabled={isLoading}
             defaultValue=""
             onChange={(e) => handleChange(i, e.target.value)}
             onKeyDown={(e) => handleKeyDown(i, e)}
             onPaste={handlePaste}
+            aria-invalid={hasError || undefined}
             className={cn(
-              "w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl border bg-white dark:bg-gray-950 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-300 disabled:opacity-50 transition-colors",
+              "w-11 h-12 sm:w-12 sm:h-14 text-center text-lg font-bold rounded-xl border bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 disabled:opacity-50 transition-colors",
               hasError
-                ? "border-red-500 ring-red-200"
-                : "border-gray-200 dark:border-gray-700"
+                ? "border-red-500 ring-2 ring-red-500/20"
+                : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
             )}
             aria-label={`OTP digit ${i + 1}`}
           />
         ))}
       </div>
       {errorMessage && (
-        <p className="text-center text-sm text-red-600 dark:text-red-400">
+        <p
+          role="alert"
+          className="text-center text-sm font-medium text-red-600 dark:text-red-400"
+        >
           {errorMessage}
         </p>
       )}
