@@ -55,6 +55,10 @@ export default async function RootLayout({
       className={`${openSans.variable} ${poppins.variable}`}
     >
       <head>
+        <meta
+          name="google-site-verification"
+          content="JulE9y7Zxa34giZI3nrx0Mh4r0u-kCTydiUutCbI6XE"
+        />
         <JsonLd
           data={[
             organizationJsonLd(ctx),
