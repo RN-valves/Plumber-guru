@@ -276,6 +276,49 @@
     animation-iteration-count: infinite;
     will-change: transform;
   }
+
+  .pg-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0.75rem;
+    border: 1px solid hsl(var(--border));
+    margin: 1.5rem 0;
+  }
+
+  .pg-blog-html .pg-table-scroll table {
+    width: 100%;
+    min-width: 500px;
+    margin: 0;
+    border-collapse: collapse;
+  }
+
+  .pg-blog-html .pg-table-scroll th {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .dark .pg-blog-html .pg-table-scroll th {
+    background-color: rgb(15 23 42);
+    color: rgb(147 197 253);
+  }
+
+  .pg-blog-html .pg-table-scroll td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid hsl(var(--border));
+  }
+
+  .pg-blog-html blockquote {
+    border-left: 3px solid #2563eb;
+    background-color: rgba(37, 99, 235, 0.06);
+    border-radius: 0 0.75rem 0.75rem 0;
+    padding: 0.875rem 1.125rem;
+    font-style: normal;
+  }
 }
 
 @media print {

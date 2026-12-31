@@ -2,16 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { recordAdminAction, requireAdminPermission } from "@/lib/admin-auth";
 import { getDb } from "@/lib/mongodb";
 import {
-  BLOG_CATEGORIES,
   EDITORIAL_AUTHORS,
   authorInitials,
   estimateReadTimeMinutes,
   type BlogAuthor,
-  type BlogCategory,
   type BlogContentStatus,
   type BlogFaq,
   type BlogImage,
 } from "@/lib/blog-posts";
+import { analyzeBlogSeo, stripTagsToText } from "@/lib/blog-seo-analyzer";
+import { sanitizeHtmlContent } from "@/lib/html-sanitizer";
 import {
   BLOG_COLLECTION,
   ensureBlogSeeded,
@@ -142,7 +142,12 @@ export async function GET(req: NextRequest) {
     const baseFilter: Record<string, unknown> = { deleted: { $ne: true } };
     const filter: Record<string, unknown> = { ...baseFilter };
 
-    if (status === "published" || status === "draft" || status === "scheduled") {
+    if (
+      status === "published" ||
+      status === "draft" ||
+      status === "scheduled" ||
+      status === "pending_review"
+    ) {
       filter.status = status;
     }
     if (category !== "all" && category) {
@@ -227,25 +232,26 @@ export async function POST(req: NextRequest) {
   const status: BlogContentStatus =
     body.status === "published" ||
     body.status === "draft" ||
-    body.status === "scheduled"
+    body.status === "scheduled" ||
+    body.status === "pending_review"
       ? body.status
       : "draft";
 
-  const category: BlogCategory =
-    typeof body.category === "string" &&
-    (BLOG_CATEGORIES as readonly string[]).includes(body.category)
-      ? (body.category as BlogCategory)
+  const category =
+    typeof body.category === "string" && body.category.trim()
+      ? body.category.trim()
       : "Tips";
 
   const rawSlug = typeof body.slug === "string" ? body.slug.trim() : "";
   let slug = sanitizeSlug(rawSlug, title);
 
-  const content = typeof body.content === "string" ? body.content.trim() : "";
+  const rawContent = typeof body.content === "string" ? body.content.trim() : "";
+  const content = sanitizeHtmlContent(rawContent);
   const excerptInput =
     typeof body.excerpt === "string" ? body.excerpt.trim() : "";
   const excerpt =
     excerptInput ||
-    content
+    stripTagsToText(content)
       .replace(/[#*_`>\-|[\]()]/g, " ")
       .replace(/\s+/g, " ")
       .trim()
@@ -262,6 +268,12 @@ export async function POST(req: NextRequest) {
   const focusKeyword =
     typeof body.focusKeyword === "string" ? body.focusKeyword.trim() : "";
   const secondaryKeywords = parseStringArray(body.secondaryKeywords);
+  const canonicalUrl =
+    typeof body.canonicalUrl === "string" ? body.canonicalUrl.trim() : "";
+  const robots =
+    typeof body.robots === "string" && body.robots.trim()
+      ? body.robots.trim()
+      : "index, follow";
   const tags = parseStringArray(body.tags);
   const keyTakeaways = parseStringArray(body.keyTakeaways);
   const faqs = parseFaqs(body.faqs);
@@ -272,6 +284,15 @@ export async function POST(req: NextRequest) {
       ? body.language.trim()
       : "English";
   const featured = Boolean(body.featured);
+
+  const customPubAtRaw =
+    typeof body.publishedAt === "string" && body.publishedAt.trim()
+      ? new Date(body.publishedAt)
+      : null;
+  const customPubAt =
+    customPubAtRaw && !Number.isNaN(customPubAtRaw.getTime())
+      ? customPubAtRaw
+      : null;
 
   const scheduledAtRaw =
     typeof body.scheduledAt === "string" && body.scheduledAt.trim()
@@ -306,21 +327,39 @@ export async function POST(req: NextRequest) {
     const now = new Date();
     const publishedAt =
       status === "published"
-        ? now
+        ? customPubAt ?? now
         : status === "scheduled" && scheduledAt
           ? scheduledAt
-          : null;
+          : customPubAt;
     const publishedDate =
       status === "published"
-        ? formatPublishedLabel(now)
+        ? formatPublishedLabel(publishedAt ?? now)
         : status === "scheduled" && scheduledAt
           ? formatPublishedLabel(scheduledAt)
           : "—";
 
+    const analysis = analyzeBlogSeo({
+      title,
+      seoTitle: metaTitle,
+      slug,
+      focusKeyword,
+      metaDescription,
+      summary: excerpt,
+      contentHtml: content,
+      canonicalUrl,
+      robots,
+      publishedAt: (publishedAt ?? now).toISOString().slice(0, 10),
+      author: author.name,
+      category,
+      tags: tags.join(", "),
+      image: featuredImage?.src || "",
+      imageAlt: featuredImage?.alt || "",
+    });
+
     const plainForReadTime = [
       title,
       excerpt,
-      content,
+      stripTagsToText(content),
       ...keyTakeaways,
       ...faqs.map((f) => `${f.question} ${f.answer}`),
     ].join(" ");
@@ -347,6 +386,14 @@ export async function POST(req: NextRequest) {
       metaDescription,
       focusKeyword,
       secondaryKeywords,
+      canonicalUrl,
+      robots,
+      seoScore:
+        typeof body.seoScore === "number" ? body.seoScore : analysis.seoScore,
+      readabilityScore:
+        typeof body.readabilityScore === "number"
+          ? body.readabilityScore
+          : analysis.readabilityScore,
       keyTakeaways,
       sections: [],
       faqs,

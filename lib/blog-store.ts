@@ -3,7 +3,6 @@ import { ObjectId, type Db, type Document } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import {
   BLOG_ARTICLES,
-  BLOG_CATEGORIES,
   EDITORIAL_AUTHORS,
   authorInitials,
   estimateReadTimeMinutes,
@@ -37,17 +36,19 @@ function formatPublishedLabel(dateInput?: Date | string | null): string {
 }
 
 function normalizeCategory(value: unknown): BlogCategory {
-  if (
-    typeof value === "string" &&
-    (BLOG_CATEGORIES as readonly string[]).includes(value)
-  ) {
-    return value as BlogCategory;
+  if (typeof value === "string" && value.trim()) {
+    return value.trim();
   }
   return "Tips";
 }
 
 function normalizeStatus(value: unknown): BlogContentStatus {
-  if (value === "published" || value === "draft" || value === "scheduled") {
+  if (
+    value === "published" ||
+    value === "draft" ||
+    value === "scheduled" ||
+    value === "pending_review"
+  ) {
     return value;
   }
   return "draft";
@@ -191,6 +192,17 @@ export function serializeBlogDoc(doc: Document): BlogArticle {
       typeof doc.metaDescription === "string" ? doc.metaDescription : "",
     focusKeyword: typeof doc.focusKeyword === "string" ? doc.focusKeyword : "",
     secondaryKeywords,
+    canonicalUrl:
+      typeof doc.canonicalUrl === "string" ? doc.canonicalUrl : "",
+    robots:
+      typeof doc.robots === "string" && doc.robots.trim()
+        ? doc.robots.trim()
+        : "index, follow",
+    seoScore: typeof doc.seoScore === "number" ? doc.seoScore : undefined,
+    readabilityScore:
+      typeof doc.readabilityScore === "number"
+        ? doc.readabilityScore
+        : undefined,
     keyTakeaways,
     sections,
     faqs,

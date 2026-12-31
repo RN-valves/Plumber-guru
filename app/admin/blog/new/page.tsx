@@ -1,5 +1,5 @@
-import { BlogEditorForm } from "@/components/admin/blog/BlogEditorForm";
+import { BlogSeoEditor } from "@/components/admin/blog/BlogSeoEditor";
 
 export default function NewBlogPostPage() {
-  return <BlogEditorForm mode="create" />;
+  return <BlogSeoEditor mode="create" />;
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Loader2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BlogEditorForm } from "@/components/admin/blog/BlogEditorForm";
+import { BlogSeoEditor } from "@/components/admin/blog/BlogSeoEditor";
 import type { BlogArticle } from "@/lib/blog-posts";
 
 export default function EditBlogPostPage() {
@@ -21,7 +21,9 @@ export default function EditBlogPostPage() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`/api/admin/blog/${encodeURIComponent(id)}`);
+      const res = await fetch(`/api/admin/blog/${encodeURIComponent(id)}`, {
+        cache: "no-store",
+      });
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || "Failed to load blog post");
@@ -44,7 +46,9 @@ export default function EditBlogPostPage() {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
         <Loader2 className="size-7 animate-spin text-primary" />
-        <p className="text-sm text-muted-foreground">Loading blog post…</p>
+        <p className="text-sm text-muted-foreground">
+          Loading Blog SEO Studio…
+        </p>
       </div>
     );
   }
@@ -61,7 +65,7 @@ export default function EditBlogPostPage() {
         <div className="flex items-center gap-2">
           <Button variant="outline" render={<Link href="/admin/blog" />}>
             <ArrowLeft className="size-4" />
-            Back to Blog Panel
+            Back to Blogs
           </Button>
           <Button onClick={loadPost} className="gap-1.5">
             <RefreshCw className="size-4" />
@@ -72,5 +76,5 @@ export default function EditBlogPostPage() {
     );
   }
 
-  return <BlogEditorForm mode="edit" initialPost={post} />;
+  return <BlogSeoEditor mode="edit" initialBlog={post} />;
 }

@@ -2,17 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { recordAdminAction, requireAdminPermission } from "@/lib/admin-auth";
 import { getDb } from "@/lib/mongodb";
 import {
-  BLOG_CATEGORIES,
   EDITORIAL_AUTHORS,
   authorInitials,
   estimateReadTimeMinutes,
-  sectionsToMarkdown,
+  sectionsToHtml,
   type BlogAuthor,
-  type BlogCategory,
   type BlogContentStatus,
   type BlogFaq,
   type BlogImage,
 } from "@/lib/blog-posts";
+import { stripTagsToText } from "@/lib/blog-seo-analyzer";
+import { sanitizeHtmlContent } from "@/lib/html-sanitizer";
 import {
   BLOG_COLLECTION,
   buildBlogLookupFilter,
@@ -128,9 +128,9 @@ export async function GET(_req: NextRequest, { params }: RouteContext) {
     }
 
     const serialized = serializeBlogDoc(doc);
-    // If legacy seeded post has structured sections but no markdown yet, populate markdown for the editor
+    // If legacy seeded post has structured sections but no HTML yet, populate rich HTML for the visual editor
     if (!serialized.content && serialized.sections.length > 0) {
-      serialized.content = sectionsToMarkdown(serialized.sections);
+      serialized.content = sectionsToHtml(serialized.sections);
     }
 
     return NextResponse.json(serialized);
@@ -206,8 +206,8 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
     }
 
     if (typeof body.content === "string") {
-      updates.content = body.content.trim();
-      // When edited in the Markdown editor, render from Markdown going forward
+      updates.content = sanitizeHtmlContent(body.content.trim());
+      // When edited in the Blog SEO Studio, render from rich HTML/content going forward
       updates.sections = [];
     }
 
@@ -215,11 +215,8 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
       updates.language = body.language.trim();
     }
 
-    if (
-      typeof body.category === "string" &&
-      (BLOG_CATEGORIES as readonly string[]).includes(body.category)
-    ) {
-      updates.category = body.category as BlogCategory;
+    if (typeof body.category === "string" && body.category.trim()) {
+      updates.category = body.category.trim();
     }
 
     if (typeof body.featured === "boolean") {
@@ -236,6 +233,22 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
 
     if (typeof body.focusKeyword === "string") {
       updates.focusKeyword = body.focusKeyword.trim();
+    }
+
+    if (typeof body.canonicalUrl === "string") {
+      updates.canonicalUrl = body.canonicalUrl.trim();
+    }
+
+    if (typeof body.robots === "string" && body.robots.trim()) {
+      updates.robots = body.robots.trim();
+    }
+
+    if (typeof body.seoScore === "number") {
+      updates.seoScore = body.seoScore;
+    }
+
+    if (typeof body.readabilityScore === "number") {
+      updates.readabilityScore = body.readabilityScore;
     }
 
     if ("secondaryKeywords" in body) {
@@ -265,18 +278,30 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
       updates.hasImageAlt = Boolean(img?.alt);
     }
 
+    const customPubAtRaw =
+      typeof body.publishedAt === "string" && body.publishedAt.trim()
+        ? new Date(body.publishedAt)
+        : null;
+    const customPubAt =
+      customPubAtRaw && !Number.isNaN(customPubAtRaw.getTime())
+        ? customPubAtRaw
+        : null;
+
     if (
       body.status === "published" ||
       body.status === "draft" ||
-      body.status === "scheduled"
+      body.status === "scheduled" ||
+      body.status === "pending_review"
     ) {
       const nextStatus: BlogContentStatus = body.status;
       updates.status = nextStatus;
 
       if (nextStatus === "published") {
-        const pubDate = existing.publishedAt
-          ? new Date(existing.publishedAt as Date | string)
-          : now;
+        const pubDate =
+          customPubAt ??
+          (existing.publishedAt
+            ? new Date(existing.publishedAt as Date | string)
+            : now);
         updates.publishedAt = pubDate;
         updates.publishedDate = formatPublishedLabel(pubDate);
         updates.scheduledAt = null;
@@ -298,7 +323,14 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
         updates.publishedDate = formatPublishedLabel(schedRaw);
       } else {
         updates.scheduledAt = null;
+        if (customPubAt) {
+          updates.publishedAt = customPubAt;
+          updates.publishedDate = formatPublishedLabel(customPubAt);
+        }
       }
+    } else if (customPubAt) {
+      updates.publishedAt = customPubAt;
+      updates.publishedDate = formatPublishedLabel(customPubAt);
     }
 
     // Recompute read time if content/title/excerpt/faqs changed
@@ -312,7 +344,9 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
       const combined = [
         (updates.title as string) ?? (existing.title as string) ?? "",
         (updates.excerpt as string) ?? (existing.excerpt as string) ?? "",
-        (updates.content as string) ?? (existing.content as string) ?? "",
+        stripTagsToText(
+          (updates.content as string) ?? (existing.content as string) ?? ""
+        ),
         ...((updates.keyTakeaways as string[]) ??
           (existing.keyTakeaways as string[]) ??
           []),

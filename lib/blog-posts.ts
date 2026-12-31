@@ -1,6 +1,10 @@
-export type BlogContentStatus = "published" | "draft" | "scheduled";
+export type BlogContentStatus =
+  | "published"
+  | "draft"
+  | "scheduled"
+  | "pending_review";
 
-export type BlogCategory = "Tips" | "News" | "Product Review" | "Success Story";
+export type BlogCategory = string;
 
 export type BlogAuthor = {
   name: string;
@@ -65,6 +69,10 @@ export type BlogArticle = {
   metaDescription: string;
   focusKeyword: string;
   secondaryKeywords: string[];
+  canonicalUrl?: string;
+  robots?: string;
+  seoScore?: number;
+  readabilityScore?: number;
   keyTakeaways: string[];
   sections: BlogSection[];
   faqs: BlogFaq[];
@@ -72,11 +80,15 @@ export type BlogArticle = {
   hasImageAlt: boolean;
 };
 
-export const BLOG_CATEGORIES: BlogCategory[] = [
+export const BLOG_CATEGORIES: string[] = [
   "Tips",
   "News",
   "Product Review",
   "Success Story",
+  "Plumbing Guides",
+  "Pipe & Fittings",
+  "Bathroom & Kitchen",
+  "Business & GST",
 ];
 
 export const BLOG_LANGUAGES = [
@@ -567,6 +579,53 @@ export function authorInitials(name: string): string {
   if (parts.length === 0) return "PG";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export function sectionsToHtml(sections: BlogSection[]): string {
+  if (!sections.length) return "";
+  const esc = (s: string) =>
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  return sections
+    .map((section) => {
+      const parts: string[] = [`<h2>${esc(section.heading)}</h2>`];
+      for (const p of section.paragraphs) {
+        parts.push(`<p>${esc(p)}</p>`);
+      }
+      if (section.bullets?.length) {
+        parts.push(
+          `<ul>${section.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
+        );
+      }
+      if (section.image) {
+        parts.push(
+          `<p><img src="${esc(section.image.src)}" alt="${esc(section.image.alt)}" /></p>`
+        );
+      }
+      if (section.callout) {
+        parts.push(
+          `<blockquote><strong>${esc(section.callout.title)}:</strong> ${esc(section.callout.body)}</blockquote>`
+        );
+      }
+      if (section.table) {
+        const head = `<thead><tr>${section.table.headers
+          .map((h) => `<th>${esc(h)}</th>`)
+          .join("")}</tr></thead>`;
+        const body = `<tbody>${section.table.rows
+          .map(
+            (r) =>
+              `<tr>${r.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`
+          )
+          .join("")}</tbody>`;
+        parts.push(`<table>${head}${body}</table>`);
+      }
+      return parts.join("\n");
+    })
+    .join("\n\n");
 }
 
 export function sectionsToMarkdown(sections: BlogSection[]): string {

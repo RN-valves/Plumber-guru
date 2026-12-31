@@ -35,6 +35,10 @@ import {
   getRelatedBlogPostsFromDb,
   incrementBlogPostViews,
 } from "@/lib/blog-store";
+import {
+  isLikelyHtml,
+  prepareHtmlForArticleRender,
+} from "@/lib/html-sanitizer";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { articleJsonLd, faqJsonLd } from "@/lib/seo-article";
 import { getSeoContext } from "@/lib/site-settings";
@@ -75,7 +79,8 @@ export async function generateMetadata({
 
   const ctx = await getSeoContext();
   const siteUrl = ctx.siteUrl.replace(/\/$/, "");
-  const canonicalUrl = `${siteUrl}/blog/${post.slug}`;
+  const canonicalUrl =
+    post.canonicalUrl?.trim() || `${siteUrl}/blog/${post.slug}`;
   const fallbackOg = ctx.ogImageUrl || `${siteUrl}/opengraph-image`;
   const ogImageUrl = resolveOgImageUrl(
     post.featuredImage?.src,
@@ -92,6 +97,12 @@ export async function generateMetadata({
     ])
   );
 
+  const robotsDirective = (post.robots || "index, follow").toLowerCase();
+  const allowIndex =
+    post.status === "published" && !robotsDirective.includes("noindex");
+  const allowFollow =
+    post.status === "published" && !robotsDirective.includes("nofollow");
+
   return {
     title: post.metaTitle,
     description: post.metaDescription,
@@ -100,19 +111,18 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
-    robots:
-      post.status === "published"
-        ? {
+    robots: allowIndex
+      ? {
+          index: true,
+          follow: allowFollow,
+          googleBot: {
             index: true,
-            follow: true,
-            googleBot: {
-              index: true,
-              follow: true,
-              "max-image-preview": "large",
-              "max-snippet": -1,
-            },
-          }
-        : { index: false, follow: false },
+            follow: allowFollow,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        }
+      : { index: false, follow: allowFollow },
     openGraph: {
       type: "article",
       url: canonicalUrl,
@@ -164,8 +174,13 @@ export default async function BlogPostPage({ params }: PageProps) {
   const siteUrl = ctx.siteUrl.replace(/\/$/, "");
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
   const wordCount = getArticleWordCount(post);
-  const useMarkdownBody =
+  const hasRawContent =
     post.sections.length === 0 && Boolean(post.content?.trim());
+  const useHtmlBody = hasRawContent && isLikelyHtml(post.content);
+  const useMarkdownBody = hasRawContent && !useHtmlBody;
+  const preparedHtml = useHtmlBody
+    ? prepareHtmlForArticleRender(post.content ?? "")
+    : null;
 
   const schemaImage =
     post.featuredImage?.src && !post.featuredImage.src.startsWith("data:")
@@ -210,12 +225,14 @@ export default async function BlogPostPage({ params }: PageProps) {
     schemas.push(faqJsonLd(post.faqs));
   }
 
-  const bodyTocItems = useMarkdownBody
-    ? extractMarkdownHeadings(post.content ?? "")
-    : post.sections.map((section) => ({
-        id: section.id,
-        label: section.heading,
-      }));
+  const bodyTocItems = useHtmlBody
+    ? preparedHtml?.tocItems ?? []
+    : useMarkdownBody
+      ? extractMarkdownHeadings(post.content ?? "")
+      : post.sections.map((section) => ({
+          id: section.id,
+          label: section.heading,
+        }));
 
   const tocItems = [
     ...bodyTocItems,
@@ -405,8 +422,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </section>
               ) : null}
 
-              {/* Article Body (Markdown or Structured Sections) */}
-              {useMarkdownBody ? (
+              {/* Article Body (Rich HTML, Markdown, or Structured Sections) */}
+              {useHtmlBody && preparedHtml ? (
+                <div
+                  className="pg-blog-html prose prose-slate max-w-none dark:prose-invert prose-headings:font-heading prose-headings:scroll-mt-24 prose-a:text-[#1E40AF] dark:prose-a:text-blue-400 prose-img:rounded-2xl prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800"
+                  dangerouslySetInnerHTML={{ __html: preparedHtml.html }}
+                />
+              ) : useMarkdownBody ? (
                 <MarkdownContent content={post.content ?? ""} />
               ) : (
                 <div className="space-y-10">

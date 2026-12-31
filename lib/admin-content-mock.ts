@@ -38,7 +38,7 @@ export type BlogPost = {
   title: string;
   slug: string;
   language: string;
-  status: ContentStatus | "scheduled";
+  status: ContentStatus | "scheduled" | "pending_review";
   views: number;
   publishedDate: string;
   category: string;
