@@ -83,6 +83,10 @@ export function BlogListingClient({ posts }: BlogListingClientProps) {
                     width={featuredPost.featuredImage.width}
                     height={featuredPost.featuredImage.height}
                     priority
+                    unoptimized={
+                      featuredPost.featuredImage.src.startsWith("data:") ||
+                      featuredPost.featuredImage.src.startsWith("http")
+                    }
                     sizes="(max-width: 1024px) 100vw, 600px"
                     className="h-full w-full object-cover"
                   />

@@ -9,13 +9,17 @@ import {
 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BlogListingClient } from "@/components/blog/BlogListingClient";
-import { getPublishedBlogPosts } from "@/lib/blog-posts";
+import { getPublishedBlogPostsFromDb } from "@/lib/blog-store";
 import { blogCollectionJsonLd } from "@/lib/seo-article";
 import { getSeoContext } from "@/lib/site-settings";
 
+export const revalidate = 60;
+
 export default async function BlogIndexPage() {
-  const ctx = await getSeoContext();
-  const posts = getPublishedBlogPosts();
+  const [ctx, posts] = await Promise.all([
+    getSeoContext(),
+    getPublishedBlogPostsFromDb(),
+  ]);
 
   const collectionSchema = blogCollectionJsonLd(
     posts.map((post) => ({

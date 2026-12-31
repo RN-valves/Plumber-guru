@@ -5,6 +5,7 @@ import Link from "next/link";
 import useSWR from "swr";
 import {
   Download,
+  Edit3,
   Headphones,
   MessageSquare,
   RefreshCw,
@@ -524,8 +525,9 @@ export default function AdminDashboardPage() {
           <CardDescription>Common admin tasks</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
+              { href: "/admin/blog", icon: Edit3, label: "Manage Blog Posts" },
               { href: "/admin/training", icon: Video, label: "Add Training Video" },
               { href: "/admin/notifications", icon: MessageSquare, label: "Send Bulk SMS" },
               { href: "/admin/plumbers", icon: Download, label: "Export Plumbers" },

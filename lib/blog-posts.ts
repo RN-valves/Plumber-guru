@@ -47,6 +47,7 @@ export type BlogArticle = {
   title: string;
   slug: string;
   excerpt: string;
+  content?: string;
   language: string;
   status: BlogContentStatus;
   featured?: boolean;
@@ -54,6 +55,7 @@ export type BlogArticle = {
   publishedDate: string;
   publishedAt?: string; // ISO 8601
   updatedAt?: string; // ISO 8601
+  scheduledAt?: string; // ISO 8601
   readTimeMinutes: number;
   category: BlogCategory;
   tags: string[];
@@ -77,6 +79,34 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   "Success Story",
 ];
 
+export const BLOG_LANGUAGES = [
+  "English",
+  "Hindi",
+  "Telugu",
+  "Tamil",
+  "Kannada",
+  "Marathi",
+  "Bengali",
+] as const;
+
+export const BLOG_GALLERY_IMAGES: { label: string; src: string; alt: string }[] = [
+  {
+    label: "Pipe Leak Fixes Hero",
+    src: "/blog/pipe-leak-fixes-hero.jpg",
+    alt: "Certified Indian plumber performing a brass and CPVC pipe leak fix beneath a bathroom sink",
+  },
+  {
+    label: "Plumbing Tools Checklist",
+    src: "/blog/pipe-leak-tools-checklist.jpg",
+    alt: "Flat-lay checklist of plumbing pipe leak fix tools including CPVC fittings, pipe wrench, and PTFE Teflon tape",
+  },
+  {
+    label: "Jaipur Plumber Success Story",
+    src: "/blog/jaipur-plumber-success.jpg",
+    alt: "Verified Indian plumber holding a smartphone and tool bag",
+  },
+];
+
 const EDITORIAL_TEAM: Record<string, BlogAuthor> = {
   vikram: {
     name: "Vikram Deshmukh",
@@ -94,7 +124,17 @@ const EDITORIAL_TEAM: Record<string, BlogAuthor> = {
     city: "Jaipur",
     experience: "8+ yrs",
   },
+  editorial: {
+    name: "Plumber Guru Editorial",
+    role: "Technical & Field Editorial Team",
+    bio: "Practical guides, standards checklists, and platform updates reviewed by certified Indian master plumbers.",
+    initials: "PG",
+    city: "India",
+    experience: "15+ yrs",
+  },
 };
+
+export const EDITORIAL_AUTHORS: BlogAuthor[] = Object.values(EDITORIAL_TEAM);
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
@@ -484,6 +524,7 @@ export function getArticlePlainText(article: BlogArticle): string {
   const parts: string[] = [
     article.title,
     article.excerpt,
+    article.content ?? "",
     ...article.keyTakeaways,
     ...article.sections.flatMap((section) => [
       section.heading,
@@ -497,7 +538,180 @@ export function getArticlePlainText(article: BlogArticle): string {
 }
 
 export function getArticleWordCount(article: BlogArticle): number {
-  const text = getArticlePlainText(article).trim();
+  const text = getArticlePlainText(article)
+    .replace(/[#*_`>\-|[\]()]/g, " ")
+    .trim();
   if (!text) return 0;
-  return text.split(/\s+/).length;
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+export function slugifyBlog(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function estimateReadTimeMinutes(text: string): number {
+  const clean = text.replace(/[#*_`>\-|[\]()]/g, " ").trim();
+  if (!clean) return 1;
+  const words = clean.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+export function authorInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "PG";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export function sectionsToMarkdown(sections: BlogSection[]): string {
+  if (!sections.length) return "";
+  return sections
+    .map((section) => {
+      const blocks: string[] = [`## ${section.heading}`];
+      for (const p of section.paragraphs) {
+        blocks.push(p);
+      }
+      if (section.bullets?.length) {
+        blocks.push(section.bullets.map((b) => `- ${b}`).join("\n"));
+      }
+      if (section.image) {
+        blocks.push(`![${section.image.alt}](${section.image.src})`);
+      }
+      if (section.callout) {
+        blocks.push(`> **${section.callout.title}:** ${section.callout.body}`);
+      }
+      if (section.table) {
+        const headerRow = `| ${section.table.headers.join(" | ")} |`;
+        const sepRow = `| ${section.table.headers.map(() => "---").join(" | ")} |`;
+        const bodyRows = section.table.rows
+          .map((row) => `| ${row.join(" | ")} |`)
+          .join("\n");
+        blocks.push(`${headerRow}\n${sepRow}\n${bodyRows}`);
+      }
+      return blocks.join("\n\n");
+    })
+    .join("\n\n");
+}
+
+export function extractMarkdownHeadings(
+  markdown: string
+): { id: string; label: string }[] {
+  if (!markdown) return [];
+  const headings: { id: string; label: string }[] = [];
+  const seen = new Map<string, number>();
+  const lines = markdown.split(/\r?\n/);
+  let inCodeBlock = false;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (line.startsWith("```")) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+    if (inCodeBlock) continue;
+    const match = /^##\s+(.+?)\s*#*$/.exec(line);
+    if (match) {
+      const label = match[1].replace(/[*_`]/g, "").trim();
+      const baseId = slugifyBlog(label) || `section-${headings.length + 1}`;
+      const count = seen.get(baseId) ?? 0;
+      seen.set(baseId, count + 1);
+      const id = count === 0 ? baseId : `${baseId}-${count + 1}`;
+      headings.push({ id, label });
+    }
+  }
+  return headings;
+}
+
+export type BlogSeoStatus = "good" | "warning" | "poor";
+
+export function computeBlogSeoHealth(fields: {
+  title: string;
+  excerpt?: string;
+  metaTitle: string;
+  metaDescription: string;
+  focusKeyword: string;
+  content: string;
+  imageAlt: string;
+  hasFeaturedImage?: boolean;
+}): {
+  score: BlogSeoStatus;
+  percentage: number;
+  checks: { label: string; detail: string; status: BlogSeoStatus }[];
+} {
+  const kw = fields.focusKeyword.trim().toLowerCase();
+  const titleLower = fields.title.toLowerCase();
+  const contentLower = fields.content.toLowerCase();
+  const words = fields.content
+    .replace(/[#*_`>\-|[\]()]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  const pick = (good: boolean, ok: boolean): BlogSeoStatus =>
+    good ? "good" : ok ? "warning" : "poor";
+
+  const checks: { label: string; detail: string; status: BlogSeoStatus }[] = [
+    {
+      label: "Meta title length",
+      detail: `${fields.metaTitle.trim().length}/60 chars (ideal 45–60)`,
+      status: pick(
+        fields.metaTitle.trim().length >= 45 && fields.metaTitle.trim().length <= 65,
+        fields.metaTitle.trim().length >= 25 && fields.metaTitle.trim().length <= 75
+      ),
+    },
+    {
+      label: "Meta description length",
+      detail: `${fields.metaDescription.trim().length}/160 chars (ideal 130–160)`,
+      status: pick(
+        fields.metaDescription.trim().length >= 130 &&
+          fields.metaDescription.trim().length <= 165,
+        fields.metaDescription.trim().length >= 80 &&
+          fields.metaDescription.trim().length <= 185
+      ),
+    },
+    {
+      label: "Focus keyword usage",
+      detail: kw ? `Checking "${fields.focusKeyword.trim()}"` : "Add a focus keyword",
+      status: pick(
+        kw.length > 0 && (contentLower.includes(kw) || titleLower.includes(kw)),
+        kw.length > 0 &&
+          (contentLower.includes(kw.split(" ")[0]) || titleLower.includes(kw.split(" ")[0]))
+      ),
+    },
+    {
+      label: "Featured image & alt text",
+      detail: fields.imageAlt.trim().length >= 10 ? "Alt text looks descriptive" : "Add descriptive alt text",
+      status: pick(
+        (fields.hasFeaturedImage ?? true) && fields.imageAlt.trim().length >= 10,
+        fields.imageAlt.trim().length >= 3
+      ),
+    },
+    {
+      label: "Article depth",
+      detail: `${words} words (300+ recommended)`,
+      status: pick(words >= 300, words >= 120),
+    },
+  ];
+
+  const points = checks.reduce(
+    (sum, c) => sum + (c.status === "good" ? 1 : c.status === "warning" ? 0.5 : 0),
+    0
+  );
+  const percentage = Math.round((points / checks.length) * 100);
+  const poor = checks.filter((c) => c.status === "poor").length;
+  const warning = checks.filter((c) => c.status === "warning").length;
+  const score: BlogSeoStatus =
+    percentage >= 80 && poor === 0
+      ? "good"
+      : percentage >= 50 || (poor <= 1 && warning >= 1)
+        ? "warning"
+        : "poor";
+
+  return { score, percentage, checks };
 }

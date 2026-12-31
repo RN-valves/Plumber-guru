@@ -217,3 +217,20 @@ export type PodcastListResponse = {
   page: number;
   limit: number;
 };
+
+export type AdminBlogStats = {
+  total: number;
+  published: number;
+  drafts: number;
+  scheduled: number;
+  totalViews: number;
+};
+
+export type AdminBlogListResponse = {
+  posts: import("@/lib/blog-posts").BlogArticle[];
+  stats: AdminBlogStats;
+  totalCount: number;
+  totalPages: number;
+  page: number;
+  limit: number;
+};

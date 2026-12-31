@@ -1,10 +1,33 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { getPublishedBlogPosts } from "@/lib/blog-posts";
+import { getPublishedBlogPosts, type BlogArticle } from "@/lib/blog-posts";
 import { BlogCard } from "@/components/blog/BlogCard";
 
 export function HomeBlogSection() {
-  const posts = getPublishedBlogPosts().slice(0, 3);
+  const [posts, setPosts] = useState<BlogArticle[]>(() =>
+    getPublishedBlogPosts().slice(0, 3)
+  );
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/blog?limit=3")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { posts?: BlogArticle[] } | null) => {
+        if (active && data?.posts && data.posts.length > 0) {
+          setPosts(data.posts.slice(0, 3));
+        }
+      })
+      .catch(() => {
+        // Keep static fallback posts
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   if (posts.length === 0) return null;
 
   return (
@@ -43,7 +66,11 @@ export function HomeBlogSection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 ${
+            posts.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"
+          } gap-6`}
+        >
           {posts.map((post) => (
             <BlogCard key={post.id} post={post} />
           ))}

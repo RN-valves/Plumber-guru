@@ -20,6 +20,10 @@ export function BlogCard({ post }: BlogCardProps) {
             alt={post.featuredImage.alt}
             width={post.featuredImage.width}
             height={post.featuredImage.height}
+            unoptimized={
+              post.featuredImage.src.startsWith("data:") ||
+              post.featuredImage.src.startsWith("http")
+            }
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
             className="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-95"
           />

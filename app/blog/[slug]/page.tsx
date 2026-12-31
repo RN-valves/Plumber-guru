@@ -23,16 +23,24 @@ import {
 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { MarkdownContent } from "@/components/blog/MarkdownContent";
 import { SharePostButton } from "@/components/blog/SharePostButton";
 import {
+  extractMarkdownHeadings,
   getArticleWordCount,
-  getBlogPostBySlug,
   getPublishedBlogPosts,
-  getRelatedBlogPosts,
 } from "@/lib/blog-posts";
+import {
+  getBlogPostBySlugFromDb,
+  getRelatedBlogPostsFromDb,
+  incrementBlogPostViews,
+} from "@/lib/blog-store";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { articleJsonLd, faqJsonLd } from "@/lib/seo-article";
 import { getSeoContext } from "@/lib/site-settings";
+
+export const revalidate = 60;
+export const dynamicParams = true;
 
 type PageProps = {
   params: { slug: string };
@@ -44,10 +52,20 @@ export function generateStaticParams() {
   }));
 }
 
+function resolveOgImageUrl(
+  src: string | undefined,
+  siteUrl: string,
+  fallbackUrl: string
+): string {
+  if (!src || src.startsWith("data:")) return fallbackUrl;
+  if (src.startsWith("http://") || src.startsWith("https://")) return src;
+  return `${siteUrl}${src.startsWith("/") ? src : `/${src}`}`;
+}
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const post = getBlogPostBySlug(params.slug);
+  const post = await getBlogPostBySlugFromDb(params.slug);
   if (!post) {
     return {
       title: "Article Not Found — Plumber Guru",
@@ -58,9 +76,12 @@ export async function generateMetadata({
   const ctx = await getSeoContext();
   const siteUrl = ctx.siteUrl.replace(/\/$/, "");
   const canonicalUrl = `${siteUrl}/blog/${post.slug}`;
-  const ogImageUrl = post.featuredImage?.src
-    ? `${siteUrl}${post.featuredImage.src}`
-    : ctx.ogImageUrl || `${siteUrl}/opengraph-image`;
+  const fallbackOg = ctx.ogImageUrl || `${siteUrl}/opengraph-image`;
+  const ogImageUrl = resolveOgImageUrl(
+    post.featuredImage?.src,
+    siteUrl,
+    fallbackOg
+  );
   const ogImageAlt = post.featuredImage?.alt || post.title;
   const keywords = Array.from(
     new Set([
@@ -129,16 +150,27 @@ export async function generateMetadata({
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
-  const post = getBlogPostBySlug(params.slug);
+  const post = await getBlogPostBySlugFromDb(params.slug);
   if (!post || post.status !== "published") {
     notFound();
   }
 
-  const ctx = await getSeoContext();
+  void incrementBlogPostViews(post.slug);
+
+  const [ctx, relatedPosts] = await Promise.all([
+    getSeoContext(),
+    getRelatedBlogPostsFromDb(post.slug, 2),
+  ]);
   const siteUrl = ctx.siteUrl.replace(/\/$/, "");
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
-  const relatedPosts = getRelatedBlogPosts(post.slug, 2);
   const wordCount = getArticleWordCount(post);
+  const useMarkdownBody =
+    post.sections.length === 0 && Boolean(post.content?.trim());
+
+  const schemaImage =
+    post.featuredImage?.src && !post.featuredImage.src.startsWith("data:")
+      ? post.featuredImage.src
+      : undefined;
 
   const schemas: Record<string, unknown>[] = [
     articleJsonLd(
@@ -146,7 +178,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         title: post.title,
         description: post.metaDescription,
         slug: post.slug,
-        image: post.featuredImage?.src,
+        image: schemaImage,
         imageWidth: post.featuredImage?.width,
         imageHeight: post.featuredImage?.height,
         imageAlt: post.featuredImage?.alt,
@@ -178,11 +210,15 @@ export default async function BlogPostPage({ params }: PageProps) {
     schemas.push(faqJsonLd(post.faqs));
   }
 
+  const bodyTocItems = useMarkdownBody
+    ? extractMarkdownHeadings(post.content ?? "")
+    : post.sections.map((section) => ({
+        id: section.id,
+        label: section.heading,
+      }));
+
   const tocItems = [
-    ...post.sections.map((section) => ({
-      id: section.id,
-      label: section.heading,
-    })),
+    ...bodyTocItems,
     ...(post.faqs.length > 0
       ? [{ id: "frequently-asked-questions", label: "Frequently Asked Questions" }]
       : []),
@@ -315,6 +351,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                 width={post.featuredImage.width}
                 height={post.featuredImage.height}
                 priority
+                unoptimized={
+                  post.featuredImage.src.startsWith("data:") ||
+                  post.featuredImage.src.startsWith("http")
+                }
                 sizes="(max-width: 1024px) 100vw, 1024px"
                 className="aspect-[16/9] w-full object-cover"
               />
@@ -365,9 +405,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </section>
               ) : null}
 
-              {/* Article Sections */}
-              <div className="space-y-10">
-                {post.sections.map((section) => (
+              {/* Article Body (Markdown or Structured Sections) */}
+              {useMarkdownBody ? (
+                <MarkdownContent content={post.content ?? ""} />
+              ) : (
+                <div className="space-y-10">
+                  {post.sections.map((section) => (
                   <section
                     key={section.id}
                     id={section.id}
@@ -497,7 +540,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                     ) : null}
                   </section>
                 ))}
-              </div>
+                </div>
+              )}
 
               {/* FAQ Section (matches FAQPage JSON-LD) */}
               {post.faqs.length > 0 ? (
